@@ -1,5 +1,20 @@
 # Agent handoff
 
+## 2026-12-09 evening — Claude (Taktak): PPP imagery removed, pages checked
+
+Merged the ChatGPT doc commits (deb33d8…0e282a5) into the branch without rewriting history.
+
+Done and verified locally (tsc 0 errors, eslint 0 errors, vitest 289 passed / 14 skipped, vite build OK; pages / /menu /offers /rewards /order /contact /about return 200 on the dev server; rendered text of the home page has no PPP, pizza, rotisserie, Montréal-Nord or Sainte-Catherine):
+- The 12 legacy PPP stock images in `src/assets` were overwritten with a neutral "PHOTO À VENIR" placeholder (same file names so imports keep working). No food photo is shown from them.
+- Clover photos: 312 files of non-O’oeuf items deleted from `public/menu/clover`; only the 12 v3 O’oeuf item photos remain (their provenance as owner-approved O’oeuf photography is NOT verified — Matt must confirm). `photos.generated.ts` lists those 12.
+- PPP sample social posts are no longer served (`getSocialPosts` returns []); the home band hides itself when there is nothing. Story band no longer tells the PPP Montréal-Nord history.
+- Icons: `public/icons/ooeuf-512.png`, `public/favicon.png` generated from the typographic mark (not an official logo).
+
+Not changed, needs Matt: official logo; real O’oeuf photos; Clover v3 items/prices approval (the Clover inventory snapshot of 2026-10-29 still lists 178 items; the site shows only the 12 v3 items); social links, Google rating, Skip/Birdeye URLs; Hochelaga kitchen entry in `brands.ts` with postal code H1W 2E6 vs H1W 3E4 (left as is, flagged); Coolify deploy, /healthz commit check and a controlled order path.
+
+Not verified: CI for this latest push, any live site, payments, Clover writes.
+
+
 ## 2026-12-09 13:28 EST — audit continuation
 
 Branch `clone/pppmtl-structure`; PR #2 head at audit start: `b159a5a31f1430a82f706818365979ce4d9d1ba2`. PR remains draft/open and unmerged.
