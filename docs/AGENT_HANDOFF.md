@@ -1,5 +1,9 @@
 # Agent handoff
 
+## 2026-12-10 morning — Claude (Taktak): competitor analysis completed
+
+Re-read WORKLOG, handoff, task queue and Drive (the Drive connected to this session only shows my own journal doc; the older OOEUF Drive files are not found). Consulted the official competitor site notreboeufdegrace.ca and its restomontreal.ca listing; rewrote docs/COMPETITOR-notre-boeuf-de-grace.md with verified facts only. CI: runs 48529021259 (1e2a074), 48529008875 (e6a374a), 48500295066 (69a3be1) all SUCCESS; af05431 is an ancestor of the head. Still blocked on Matt: logo, real photos, Clover v3 approval, socials/Google rating/Skip/Birdeye, Hochelaga postal code, Coolify/PostgreSQL access. No deploy, no live check.
+
 ## 2026-12-09 evening — Claude (Taktak): PPP imagery removed, pages checked
 
 Merged the ChatGPT doc commits (deb33d8…0e282a5) into the branch without rewriting history.

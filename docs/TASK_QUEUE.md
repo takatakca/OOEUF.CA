@@ -7,4 +7,4 @@
 5. Hochelaga postal code conflict (H1W 2E6 vs H1W 3E4) — Matt to confirm.
 6. Public pppmtl repo tracks invoice emails (QUADRO-HOLDING, 412 files) — not copied here; Matt to decide on that repo.
 7. Deploy on Coolify (PostgreSQL only), set env from .env.example, verify /healthz commit and an order path live.
-8. Competitor analysis of one direct competitor (requested 2026-12-06).
+8. Competitor analysis (Notre-Boeuf-de-Grâce): DONE 2026-12-10, see docs/COMPETITOR-notre-boeuf-de-grace.md; its follow-ups wait on Matt (rating, socials, menu labels).
