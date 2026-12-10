@@ -15,3 +15,5 @@ Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 2026-12-10 | ChatGPT | clone/pppmtl-structure → PR #2 | blocked: asset approval and LIVE prerequisites | CI 48416466983 and 48500295066 SUCCESS; Canva candidate designs found; Drive access restored | inspect Canva designs and match approved v3 items; confirm locations and merchant mappings before staging
 
 2026-12-10 | ChatGPT | clone/pppmtl-structure → PR #2 | blocked: image bytes unavailable | CI 48544362155 SUCCESS; alternate Canva page API returned URL only, download rejected | authorized Work browser or actual image exports
+
+2026-12-10 | ChatGPT | clone/pppmtl-structure → PR #2 | matrix complete; project NON FINALISÉ | CI 48548389268 SUCCESS; 12 product rows and 3 logo pages with preview references, proposed export names and empty checks | Work authenticated Canva visual inspection, then Matt approval; no integration
