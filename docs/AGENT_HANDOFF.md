@@ -12,7 +12,7 @@ Done and verified locally (tsc 0 errors, eslint 0 errors, vitest 289 passed / 14
 
 Not changed, needs Matt: official logo; real O’oeuf photos; Clover v3 items/prices approval (the Clover inventory snapshot of 2026-10-29 still lists 178 items; the site shows only the 12 v3 items); social links, Google rating, Skip/Birdeye URLs; Hochelaga kitchen entry in `brands.ts` with postal code H1W 2E6 vs H1W 3E4 (left as is, flagged); Coolify deploy, /healthz commit check and a controlled order path.
 
-Not verified: CI for this latest push, any live site, payments, Clover writes.
+CI: GitHub Actions run 48447702987 on PR head dd7c31b completed SUCCESS (checked 2026-12-10 via the REST API). Not verified: any live site, production secrets/database, payments, Clover writes, Coolify deploy.
 
 
 ## 2026-12-09 13:28 EST — audit continuation
