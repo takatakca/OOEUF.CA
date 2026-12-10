@@ -116,3 +116,36 @@ CI 48539038546 on 8016fa1e SUCCESS. GitHub and Drive notes reread. 12/12 textual
 
 ## 2026-12-10 — preview access retry
 Re-read GitHub handoff/worklog/task queue and Drive journal. CI 48544362155 for 94a02bbb SUCCESS. Alternative Canva get_design_pages for Big Matt DAHLxaataQw returned page 1 metadata (1600x1200, thumbnail 516x387) and a signed URL, not image bytes. Runtime download rejected URL as not previously viewed; private connector URL not sent to public web search. Available browser connector is read-only tab text, not graphical control. Visual inspection remains 0/12; textual mapping 12/12 unchanged. Next use authorized Work browser or upload actual Canva exports to inspect all 12. No merchant write, payment, fusion or deployment. NON FINALISÉ.
+
+
+# OOEuf — Matrice de certification Canva–Clover
+
+2026-12-10. CI 48548389268 SUCCESS sur 592b9cc3. Correspondances textuelles 12/12; inspection 0/12; approbation 0/12. Liens de consultation Canva précédemment retournés, page 1 pour chaque produit; ouvrir avec session authentifiée. Noms de fichiers proposés pour exports de contrôle uniquement, aucun fichier créé ni intégré. Les URL signées temporaires ne sont pas conservées.
+
+| Produit | Clover ID | Canva design ID | Aperçu | Export attendu | Visuel | Approbation |
+|---|---|---|---|---|---|---|
+| Big Matt | GEXZQ53GK93C0 | DAHLxaataQw | [Page 1](https://www.canva.com/d/da_YVltynuN_oL7) | GEXZQ53GK93C0.png | ☐ | ☐ |
+| Cheeseburger | HM49MB9XYVMWT | DAHLxwyAID0 | [Page 1](https://www.canva.com/d/glHet_nPxhnMySH) | HM49MB9XYVMWT.png | ☐ | ☐ |
+| Hamburger | TNHW4S2PJPDET | DAHL35WfPqI | [Page 1](https://www.canva.com/d/cUEUaIGsUinhyPs) | TNHW4S2PJPDET.png | ☐ | ☐ |
+| Philly Burger | 8RRW243269DSP | DAHL32H1mGc | [Page 1](https://www.canva.com/d/jqRNcjErlhykpkB) | 8RRW243269DSP.png | ☐ | ☐ |
+| Sloppy Joe | DRWRTRPHWEBSG | DAHL3_PJX74 | [Page 1](https://www.canva.com/d/4GCfg1ugCMV73yF) | DRWRTRPHWEBSG.png | ☐ | ☐ |
+| Burger poisson | QXSABG94QS1F0 | DAHLxpyDKFg | [Page 1](https://www.canva.com/d/JEnvl1GXiq6ClC6) | QXSABG94QS1F0.png | ☐ | ☐ |
+| Hot-dog Michigan | BCFQM8RZZ9GMP | DAHL-0jrggc | [Page 1](https://www.canva.com/d/se8r9lBSu6fDp4d) | BCFQM8RZZ9GMP.png | ☐ | ☐ |
+| Hot-dog suprême | 43472J9YW6ZA0 | DAHL_GVu_R8 | [Page 1](https://www.canva.com/d/V_vfD-5nnjvOY2f) | 43472J9YW6ZA0.png | ☐ | ☐ |
+| Hot-dog toasté | H22MA0YY0R4TW | DAHL_P_Q9Ro | [Page 1](https://www.canva.com/d/jw-IVAqhrpNJ7Dh) | H22MA0YY0R4TW.png | ☐ | ☐ |
+| Poutine classique | 7BF0CQ2WDEY2R | DAHMRYQGuAM | [Page 1](https://www.canva.com/d/-6Fj5jyMaTKQ0-H) | 7BF0CQ2WDEY2R.png | ☐ | ☐ |
+| Poutine bacon | 0JWAY1VMJ2M2J | DAHMRKtfqEY | [Page 1](https://www.canva.com/d/_Kot_3mLj-vv7h2) | 0JWAY1VMJ2M2J.png | ☐ | ☐ |
+| Rondelles d'oignon | RT6HGTMYT1F6E | DAGfP8wPn_s | [Page 1](https://www.canva.com/d/IF6IgSqJngMD7Cr) | RT6HGTMYT1F6E.png | ☐ | ☐ |
+
+## Logo — inventaire des trois pages
+
+Design DAGCWyqLhVc, [consultation](https://www.canva.com/d/gqdI8R9aTQ7VjSU), 940 × 788 par page selon métadonnées antérieures. Aucun choix de logo.
+
+| Page | Page ID | Export attendu | Visuel | Approbation Matt |
+|---|---|---|---|---|
+| 1 | PBls471rSSzPl7C4 | ooeuf-logo-p01.png | ☐ | ☐ |
+| 2 | PBmt5hXlByTS6sn1 | ooeuf-logo-p02.png | ☐ | ☐ |
+| 3 | PBm3r7HrnjQgMHw1 | ooeuf-logo-p03.png | ☐ | ☐ |
+
+## Protocole Work
+Ouvrir chaque référence, afficher la vraie image, comparer au nom et à la variante Clover, vérifier absence de prix/adresse obsolètes, logo tiers et accompagnements non inclus; noter anomalies, date, examinateur et preuve/export. Cocher visuel seulement après examen réel et conformité; approbation uniquement sur décision Matt documentée. Ne pas intégrer, fusionner, déployer, payer ni écrire dans Clover. Logo: examiner chaque page séparément, laisser choix à Matt. Projet NON FINALISÉ.
