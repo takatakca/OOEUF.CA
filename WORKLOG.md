@@ -23,3 +23,5 @@ Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 2026-12-10 | ChatGPT | clone/pppmtl-structure → PR #2 | blocked: graphical Work access | CI 48550112181 SUCCESS 2/2; no Canva tab, no graphical control; matrix unchanged | actual authenticated Work browser, stop if login required
 
 2026-12-10 | ChatGPT 15:28 EST | clone/pppmtl-structure → PR #2 | blocked: originating browser context | CI 48592918746 SUCCESS 2/2; browser access returned context error; 0/12 photos, 0/3 logo pages inspected | use authenticated graphical Work browser; stop if authentication required
+
+2026-12-10 | ChatGPT 15:32 EST | clone/pppmtl-structure → PR #2 | blocked: originating browser context | CI 48640470001 SUCCESS 2/2; single retry same context error; matrix unchanged | real Work graphical browser; stop for Matt on authentication; no further Chat retry loops
