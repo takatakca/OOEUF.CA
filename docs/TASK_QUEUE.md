@@ -8,3 +8,6 @@
 6. Public pppmtl repo tracks invoice emails (QUADRO-HOLDING, 412 files) — not copied here; Matt to decide on that repo.
 7. Deploy on Coolify (PostgreSQL only), set env from .env.example, verify /healthz commit and an order path live.
 8. Competitor analysis (Notre-Boeuf-de-Grâce): DONE 2026-12-10, see docs/COMPETITOR-notre-boeuf-de-grace.md; its follow-ups wait on Matt (rating, socials, menu labels).
+
+9. Uber Eats listing "O'OEUFS EXPRESS (NDG)" (linked from the site) shows hours 16:30–3:15, postal code H4B 2V5 and "Delivery unavailable" (read 2026-12-10). Our canonical data is 11 h–23 h and H3X 2B6 (COMPANY-INFORMATION.md). Matt must correct the platform listing or confirm; the site data was not changed. DoorDash/Uber links return 403 to scripted checks, so their availability is unverified.
+10. Sibling brands of the shared code base (pizza, shawarma, etc.) are hidden on this site: /marques and /marques/* redirect to the home page, links and sitemap entries removed (2026-12-10).

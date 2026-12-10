@@ -297,7 +297,6 @@ export function llmsTxt(brand: Brand): string {
   }
   lines.push("", "## Pages");
   lines.push(`- Accueil et menu : ${origin}/`);
-  lines.push(`- Tous les restaurants de la même cuisine : ${origin}/marques`);
   lines.push(`- Menu complet et commande : ${origin}/order`);
   lines.push(`- Cartes-cadeaux : ${origin}/gift-cards`);
   return `${lines.join("\n")}\n`;

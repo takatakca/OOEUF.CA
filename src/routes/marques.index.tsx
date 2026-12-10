@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, redirect } from "@tanstack/react-router";
 import { FranchiseShell } from "@/components/franchise/franchise-shell";
 import { KitchenView } from "@/components/franchise/brand-store";
 import { KITCHENS, defaultKitchen, listKitchens, type KitchenId } from "@/config/brands";
@@ -11,6 +11,10 @@ import { currentOrigin } from "@/lib/brand/current";
 
 /** Every restaurant of a kitchen in one list (?cuisine=ndg | st-leonard | hochelaga). */
 export const Route = createFileRoute("/marques/")({
+  // O’oeuf site: the other brands of the shared code base are not published here.
+  beforeLoad: () => {
+    throw redirect({ href: "/", statusCode: 302 });
+  },
   validateSearch: (search: Record<string, unknown>): { cuisine?: KitchenId | undefined } => ({
     cuisine:
       search["cuisine"] === "st-leonard" ||

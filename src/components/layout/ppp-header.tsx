@@ -139,12 +139,6 @@ export function PPPHeader() {
             >
               {tr("navigation.giftCards")}
             </Link>
-            <Link
-              to="/marques"
-              className="font-display text-sm uppercase tracking-wide text-muted-foreground transition-colors hover:text-foreground focus-ppp"
-            >
-              {t("Our restaurants", "Nos restaurants", "Restaurantes")}
-            </Link>
             {(isPPP ? navItems : []).map((item) => (
               <a
                 key={item.key + item.href}
@@ -242,13 +236,6 @@ export function PPPHeader() {
                 {tr(item.key)}
               </Link>
             ))}
-            <Link
-              to="/marques"
-              onClick={() => setOpen(false)}
-              className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
-            >
-              {t("Our restaurants", "Nos restaurants", "Restaurantes")}
-            </Link>
             {(isPPP ? mobileLinks : []).map((item) => (
               <a
                 key={item.key + item.href}

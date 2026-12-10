@@ -16,6 +16,8 @@ function findBrand(id: string): Brand | undefined {
  */
 export const Route = createFileRoute("/marques/$brandId")({
   beforeLoad: ({ params }) => {
+    // O’oeuf site: the other brands of the shared code base are not published here.
+    if (params.brandId) throw redirect({ href: "/", statusCode: 302 });
     if (params.brandId === "ppp") {
       throw redirect({ href: brandOrigin(getBrand("ppp")) + "/", statusCode: 301 });
     }

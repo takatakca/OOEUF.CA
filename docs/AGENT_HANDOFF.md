@@ -1,5 +1,9 @@
 # Agent handoff
 
+## 2026-12-10 11:30 EST — Claude (Taktak): built-site audit
+
+PR #2 re-read after the last push: draft, open, mergeable; CI SUCCESS on the heads checked (af05431, 1e2a074, 56105b9, 6bed34c). Audit on the dev server (21 pages crawled, 23 images): no non-200 page, no broken image, no PPP/pizza/shawarma/Montréal-Nord/Sainte-Catherine/Hochelaga/O’Crêpe/514 text. Defect fixed: the /marques pages (other brands of the shared code, with pizza dishes, other-brand external links and the Hochelaga address) were reachable from the header, sitemap and llms.txt — now hidden (redirect to /). Local checks after fix: tsc 0 errors, eslint 0 errors, vitest 289 passed / 14 skipped. Found, not fixable by me: Uber Eats listing hours/postal code conflict (TASK_QUEUE item 9). Nothing deployed, merged or invented.
+
 ## 2026-12-10 morning — Claude (Taktak): competitor analysis completed
 
 Re-read WORKLOG, handoff, task queue and Drive (the Drive connected to this session only shows my own journal doc; the older OOEUF Drive files are not found). Consulted the official competitor site notreboeufdegrace.ca and its restomontreal.ca listing; rewrote docs/COMPETITOR-notre-boeuf-de-grace.md with verified facts only. CI: runs 48529021259 (1e2a074), 48529008875 (e6a374a), 48500295066 (69a3be1) all SUCCESS; af05431 is an ancestor of the head. Still blocked on Matt: logo, real photos, Clover v3 approval, socials/Google rating/Skip/Birdeye, Hochelaga postal code, Coolify/PostgreSQL access. No deploy, no live check.
