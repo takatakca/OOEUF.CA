@@ -171,6 +171,14 @@ describe("domain → brand", () => {
 });
 
 describe("links and facts", () => {
+  it("does not advertise the inactive O'oeuf NDG DoorDash store", () => {
+    const ooeuf = BRANDS.find((b) => b.id === "ppp")!;
+    const doorDash = ooeuf.kitchens
+      .find((k) => k.kitchen === "ndg")
+      ?.orderLinks.find((link) => link.platform === "doordash");
+    expect(doorDash).toMatchObject({ store: "34525477", live: false });
+  });
+
   it("builds the Uber Eats store id from the store uuid", () => {
     expect(uuidToBase64Url("3ca49ac1-fb4c-562d-b066-0389875f24eb")).toBe("PKSawftMVi2wZgOJh18k6w");
     expect(uuidToBase64Url("6cbb374c-c3a2-5951-b88c-11142bd5121a")).toBe("bLs3TMOiWVG4jBEUK9USGg");
