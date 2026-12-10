@@ -1,5 +1,16 @@
 # Agent handoff
 
+## 2026-12-10 — ChatGPT: finalization audit and bounded source correction
+
+- Re-read the canonical GitHub project notes and checked PR #2, current branch head, branch history, workflow definitions and Actions runs before changing application code. Current code/test commit: `a8a764833f67235849c243cbb94af441c5029c1a`; PR #2 remains draft/open/unmerged against `main`.
+- The code fix is limited to NDG DoorDash: the live public DoorDash page for store `34525477` states OOeuf is not active, so `src/config/brands.ts` now marks that order destination `live: false`. Added a focused regression assertion in `src/lib/brand/__tests__/brands.test.ts`. This change is on the PR branch only; it does not alter the production site until an approved merge/deploy.
+- Actions run `48658604038` was triggered for the source/test commit and was in progress at the time of this handoff update. The latest run on the final documentation commit must be checked before closure.
+- Fresh public-site observations: breakfast positioning conflicts with the broad live menu; location block shows 6241 boul. Léger (which the company master records only as tax-file address) rather than canonical NDG 6280 av. Somerled; page phone is 514-458-4587 while 450-999-4999 is presented as WhatsApp; the NDG Uber Eats listing shows delivery unavailable, H4B 2V5 and 16:30–03:15; DoorDash store 34525477 is inactive. These are owner-data conflicts; no guessing or broad data rewrite.
+- Competitor benchmark addendum covers Allô mon Coco and L'Oeufrier using official public pages. Recommended product improvements are conditional on brand/menu approval and accurate local data.
+- Matt-only blockers remain: confirm restaurant address/location identity, intended breakfast vs casse-croûte positioning and current v3 catalogue/prices, direct voice phone and actual hours, location postal codes and active provider links/mappings, official logo/photos and approvals, social/rating/Skip/Birdeye identities, and production Coolify/PostgreSQL plus safe rollback/verification access.
+- Google Drive is not available in this session (no Drive connector); GitHub remains the only project record updated here. No purchase, payment, Clover write, real order, external communication, secret access, merge or deployment occurred. Project remains NON FINALISÉ.
+
+
 ## 2026-12-10 11:30 EST — Claude (Taktak): built-site audit
 
 PR #2 re-read after the last push: draft, open, mergeable; CI SUCCESS on the heads checked (af05431, 1e2a074, 56105b9, 6bed34c). Audit on the dev server (21 pages crawled, 23 images): no non-200 page, no broken image, no PPP/pizza/shawarma/Montréal-Nord/Sainte-Catherine/Hochelaga/O’Crêpe/514 text. Defect fixed: the /marques pages (other brands of the shared code, with pizza dishes, other-brand external links and the Hochelaga address) were reachable from the header, sitemap and llms.txt — now hidden (redirect to /). Local checks after fix: tsc 0 errors, eslint 0 errors, vitest 289 passed / 14 skipped. Found, not fixable by me: Uber Eats listing hours/postal code conflict (TASK_QUEUE item 9). Nothing deployed, merged or invented.

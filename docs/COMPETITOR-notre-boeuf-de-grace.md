@@ -31,3 +31,25 @@ Updated 2026-12-10 (first version 2026-12-06 was search-only). Sources actually 
 5. Claim/complete the restomontreal.ca and Google listings (restomontreal offers "claim this listing").
 
 No code change was made because of this analysis.
+
+
+---
+
+## Direct breakfast-segment benchmark addendum — 2026-12-10
+
+The following comparison was checked against official competitor websites on 2026-12-10, in addition to the existing Notre-Boeuf-de-Grâce comfort-food benchmark.
+
+### Allô mon Coco
+Official FAQ: https://allomoncoco.com/en/frequently-asked-questions/
+- Its site describes a breakfast/brunch proposition, restaurant locator with 49+ locations, and per-location opening-hour pages.
+- It explicitly surfaces a kids' menu (10 and under), nutrition/allergen information, healthy menu choices, online ordering for takeout/delivery (own site and marketplace options), social channels/newsletter, and physical/electronic gift cards.
+- Competitive lesson: make verified store details easy to locate, keep breakfast/menu content coherent, and surface only confirmed family, nutrition, ordering and gift-card features.
+
+### L'Oeufrier
+Official site: https://www.loeufrier.ca/
+- Its navigation clearly separates regular breakfast, lunch, kids' menu, beverages and an early-bird menu.
+- It surfaces a store locator, online ordering, gift cards and a loyalty-points programme.
+- Competitive lesson: clear menu architecture and visible location/loyalty/order journeys help customers understand the offer quickly.
+
+### O'oeuf disposition
+The current live O'oeuf home page advertises breakfast, while the public catalogue includes many unrelated/legacy categories; the PR branch currently models a 12-item burger/hot-dog/poutine assortment. This is a material positioning/menu conflict, not a safe copy-edit. Matt must decide which approved menu and brand proposition is authoritative before publication. Do not invent kids' dishes, allergen claims, dietary labels, hours, locations, promotions or loyalty benefits. The code already contains a rewards area; verify it against the actual approved programme before promoting it.
