@@ -293,7 +293,7 @@ export const BRANDS: Brand[] = [
           slug: "ooeufs-express-ndg",
           live: true,
         },
-        { platform: "doordash", store: "34525477", live: true },
+        { platform: "doordash", store: "34525477", live: false, note: "inactive on the public storefront, verified 2026-12-10" },
       ],
       [
         {
