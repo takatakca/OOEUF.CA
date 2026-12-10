@@ -2,6 +2,7 @@
 
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+2026-12-10 | ChatGPT | clone/pppmtl-structure → PR #2 | blocked: preview access | CI 48539038546 SUCCESS; 12/12 Canva textual matches, 0/12 visual inspection | obtain accessible previews and compare; approval deferred
 2026-12-10 | ChatGPT | clone/pppmtl-structure → PR #2 | blocked: visual approval | CI 48529021259 and 48531730828 SUCCESS; 12/12 Clover IDs matched; 4/12 textual Canva candidates, 0/12 certified | search remaining 8 and inspect visuals; obtain approval
 2026-12-10 | Claude (Taktak) | clone/pppmtl-structure → PR #2 | blocked: Matt (same list) | Competitor analysis done from the competitor’s official site + restomontreal.ca (docs/COMPETITOR-notre-boeuf-de-grace.md); CI on 1e2a074 SUCCESS | Matt supplies blocked items; then staging + /healthz
 2026-12-09 | ChatGPT | clone/pppmtl-structure → PR #2 | blocked: Matt/provider + production prerequisites; Drive unavailable | Found official takatakca/OOEUF.CA; read canonical Company Information v3 and handoff docs; Saint-Léonard menu unpublished and ordering mappings null; CI run 48447702987 SUCCESS (2/2 jobs) on tested head dd7c31b; UE/DD scripts not executed; no code/live changes | Matt confirms hours/phone, Clover + UE/DD mappings, v3 approvals/assets; then stage-test and verify Coolify /healthz; Drive note inaccessible this session.
