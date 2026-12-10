@@ -37,14 +37,14 @@ export function StoryBand() {
             {t("The O’oeuf story", "L'histoire de O’oeuf")}
           </p>
           <h2 className="mt-2 font-display text-4xl uppercase leading-[0.88] sm:text-6xl">
-            {t("Montréal-Nord to", "De Montréal-Nord")}
+            {t("Two kitchens,", "Deux cuisines,")}
             <br />
-            <span className="text-flame">{t("the next chapter", "au prochain chapitre")}</span>
+            <span className="text-flame">{t("one neighbourhood menu", "un menu de quartier")}</span>
           </h2>
           <p className="mt-3 max-w-xl text-sm text-muted-foreground">
             {t(
-              "O’oeuf started as one kitchen in Montréal-Nord. That original store is closed today, but the recipes moved with us — first to NDG, then Sainte-Catherine E, and now toward a handful of new neighbourhoods.",
-              "O’oeuf est né d'une seule cuisine à Montréal-Nord. Ce premier commerce est fermé aujourd'hui, mais les recettes nous ont suivis — d'abord à NDG, puis Sainte-Catherine E, et maintenant vers de nouveaux quartiers.",
+              "O’oeuf déjeuner cooks burgers, hot dogs and poutine at 6280 Av. Somerled in NDG and 5839 Rue Jean-Talon E in Saint-Léonard.",
+              "O’oeuf déjeuner cuisine burgers, hot-dogs et poutine au 6280 av. Somerled à NDG et au 5839 rue Jean-Talon E à Saint-Léonard.",
             )}
           </p>
           <Link

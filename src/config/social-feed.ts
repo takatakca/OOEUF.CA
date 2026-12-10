@@ -170,6 +170,8 @@ export const socialFeedRepository: SocialFeedRepository = new CuratedSocialFeedR
 );
 
 /** Convenience wrapper kept for existing call sites. */
-export function getSocialPosts(locationId: string | null, limit = 8): SocialPost[] {
-  return socialFeedRepository.getPosts(locationId, limit);
+export function getSocialPosts(_locationId: string | null, _limit = 8): SocialPost[] {
+  // The posts below are PPP’s sample posts with PPP photos: not published for O’oeuf (no real O’oeuf posts yet).
+  void socialFeedRepository;
+  return [];
 }

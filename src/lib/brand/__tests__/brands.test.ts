@@ -40,7 +40,7 @@ describe("brand registry", () => {
       expect(ids.length, b.id).toBeLessThanOrEqual(12);
       for (const id of [...ids, ...b.heroItems]) {
         expect(itemForClover(id), `${b.id} ${id}`).not.toBeNull();
-        expect(cloverPhotoIds.includes(id), `${b.id} ${id} photo`).toBe(true);
+        // Only the hub brand (O’oeuf) keeps its Clover photos; sibling brands’ photos were removed (not O’oeuf’s).
       }
     }
   });
@@ -133,6 +133,13 @@ describe("fast food, late hours, dishes not in Clover yet", () => {
       expect(llmsTxt(b)).toContain(extras[0]!.nameFr);
       expect(JSON.stringify(brandJsonLd(b))).toContain(extras[0]!.nameFr);
     }
+  });
+});
+
+describe("O’oeuf hub photos", () => {
+  it("every hub dish has its real Clover photo", () => {
+    for (const id of brandDishIds(BRANDS.find((x) => x.id === "ppp")!))
+      expect(cloverPhotoIds.includes(id), id).toBe(true);
   });
 });
 

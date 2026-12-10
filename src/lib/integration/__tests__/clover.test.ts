@@ -222,7 +222,7 @@ describe("site slot -> Clover item map", () => {
         expect(item.image).toBe(`/menu/clover/${clover.id}-1200.webp`);
       }
     }
-    expect(cloverPhotoIds.length).toBeGreaterThanOrEqual(160);
+    expect(cloverPhotoIds.length).toBeGreaterThanOrEqual(12);
   });
 
   it("keeps the site's ids stable (the site's slug rule, 52 characters at most)", () => {

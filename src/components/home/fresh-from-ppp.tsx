@@ -14,6 +14,8 @@ export function FreshFromPPP() {
   const posts = getSocialPosts(location.id, 8);
 
   const socials = pppSocials.filter((s) => Object.values(social).includes(s.href));
+  // No real O’oeuf posts or photos yet: show nothing rather than PPP content.
+  if (posts.length === 0 && socials.length === 0) return null;
 
   return (
     <section className="mx-auto max-w-[110rem] px-3 py-10 sm:px-6 lg:py-14">
