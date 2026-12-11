@@ -24,7 +24,7 @@ const order = (id: string) => ({
 });
 
 vi.mock("@/lib/orders/order-service", () => ({
-  validateOrder: () => ({ valid: true, errors: [] }),
+  validateStorefrontOrder: () => ({ valid: true, errors: [] }),
   createOrder: (request: unknown, scope: string) => {
     calls.created.push({ request, scope });
     return { ok: true, data: order("ord_phone12345") };

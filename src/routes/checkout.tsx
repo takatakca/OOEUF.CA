@@ -34,7 +34,7 @@ import {
 } from "@/lib/security/takatak-auth.functions";
 import { getInteracOption } from "@/lib/payments/interac.functions";
 import { cartTotals, selectionLabels } from "@/lib/cart";
-import { menuRepository } from "@/lib/menu-repository";
+import { getHubItem } from "@/lib/menu-repository";
 import {
   DELIVERY_FEE_CENTS,
   deliveryAddressLine,
@@ -352,7 +352,7 @@ function CheckoutPage() {
   const lines = useMemo(
     () =>
       cart.map((line) => {
-        const item = menuRepository.getItem(line.itemId);
+        const item = getHubItem(line.itemId);
         return {
           id: line.lineId,
           quantity: line.quantity,

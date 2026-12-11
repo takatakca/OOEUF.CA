@@ -12,6 +12,7 @@ import {
   defaultKitchen,
 } from "@/config/brands";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
+import { locationBySlug } from "@/config/locations";
 import {
   brandExtras,
   brandSeo,
@@ -219,8 +220,29 @@ describe("links and facts", () => {
     expect(JSON.stringify(brandJsonLd(popoulet))).not.toContain("clover.com");
   });
 
-  it("lists every franchise brand in O’oeuf's llms.txt", () => {
+  it("limits O’oeuf's public llms.txt to its own locations and pages", () => {
     const hub = hubLlmsTxt();
-    for (const b of franchise) expect(hub).toContain(`https://${b.domain}/`);
+    for (const b of franchise) expect(hub).not.toContain(b.domain);
+    expect(hub).not.toMatch(/Hochelaga|Sainte-Catherine|6241|clover\.com|34525477|33597929/i);
+    for (const slug of ["ndg", "saint-leonard"]) {
+      expect(hub).toContain(`https://ooeuf.ca/locations/${slug}`);
+      expect(hub).toContain(locationBySlug(slug)!.address);
+    }
+  });
+
+  it("publishes the 12 menu items and the order link for NDG only", () => {
+    const sections = hubLlmsTxt().split("\n## ");
+    const ndg = sections.find((s) => s.includes("/locations/ndg)"))!;
+    const sl = sections.find((s) => s.includes("/locations/saint-leonard)"))!;
+    expect(ndg).toContain("https://ooeuf.ca/order");
+    expect(ndg).toContain("https://ooeuf.ca/menu");
+    expect(sl).not.toMatch(/\/(order|menu)\b/);
+    const ids = brandDishIds(BRANDS.find((b) => b.id === "ppp")!);
+    expect(ids).toHaveLength(12);
+    for (const id of ids) {
+      const line = `- ${itemForClover(id)!.nameFr}`;
+      expect(ndg.split("\n")).toContain(line);
+      expect(sl.split("\n")).not.toContain(line);
+    }
   });
 });

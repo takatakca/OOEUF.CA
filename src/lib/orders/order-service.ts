@@ -13,7 +13,8 @@
  */
 
 import { randomUUID } from "node:crypto";
-import { restaurantLocations } from "@/config/locations";
+import { canOrder, locationById, restaurantLocations } from "@/config/locations";
+import { isHubItemId } from "@/lib/hub-menu";
 import { mappingForLocation } from "@/config/integration-locations";
 import { menuRepository } from "@/lib/menu-repository";
 import { checkSelections, chosenOptions } from "@/lib/modifiers";
@@ -216,6 +217,23 @@ function deliveryCheck(request: CheckoutRequest): OrderErrorCode | null {
   if (!websiteDeliveryAt(request.locationId)) return "unsupported_order_type";
   if (!request.deliveryAddress?.trim()) return "missing_address";
   return deliversTo(postalCodeOf(request.deliveryAddress)) ? null : "outside_delivery_area";
+}
+
+/** Both public checkouts must reject a forged or stale line from the shared catalogue. */
+export function validateStorefrontOrder(request: CheckoutRequest): ValidationReport {
+  if (
+    !hasCheckoutPayloadShape(request) ||
+    request.lines.some((line) => !isHubItemId(line.itemId))
+  ) {
+    return { valid: false, errors: [orderError("menu_changed")] };
+  }
+  const location = locationById(request.locationId);
+  if (!location) return { valid: false, errors: [orderError("no_location")] };
+  if (location.menuScope !== "verified" || !location.ordering.direct) {
+    return { valid: false, errors: [orderError("location_not_mapped")] };
+  }
+  if (!canOrder(location)) return { valid: false, errors: [orderError("location_closed")] };
+  return validateOrder(request);
 }
 
 /** 1 — VALIDATE. Pure inputs in, human errors out. */

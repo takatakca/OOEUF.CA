@@ -1,9 +1,8 @@
 import { MapPin, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
-import { pppBusiness } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
-import { canOrder, locationSocial } from "@/config/locations";
+import { canOrder, locationSocial, type RestaurantLocation } from "@/config/locations";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
@@ -38,15 +37,18 @@ const helpLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.myOrders", href: "/orders" },
 ];
 
-/** O’oeuf's footer on ooeuf.ca; the franchise footer (its own kitchens and links) on a brand domain. */
-export function PPPFooter() {
+type FooterProps = { pageLocation?: RestaurantLocation };
+
+/** Use the location being viewed on detail pages, without changing the customer's cart. */
+export function PPPFooter(props: FooterProps) {
   const brand = useBrand();
-  return brand.id === "ppp" ? <PPPOwnFooter /> : <BrandFooter />;
+  return brand.id === "ppp" ? <PPPOwnFooter {...props} /> : <BrandFooter />;
 }
 
-function PPPOwnFooter() {
+function PPPOwnFooter({ pageLocation }: FooterProps) {
   const { t, tr, openOrderSheet } = usePPP();
-  const location = useSelectedRestaurantLocation();
+  const selected = useSelectedRestaurantLocation();
+  const location = pageLocation ?? selected;
   const social = locationSocial(location);
   const orderable = canOrder(location);
 
@@ -67,7 +69,9 @@ function PPPOwnFooter() {
         <div className="grid gap-8 lg:grid-cols-[1fr_2fr]">
           <div>
             <p className="text-[0.55rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-              {t("Selected location", "Emplacement sélectionné", "Sucursal seleccionada")}
+              {pageLocation
+                ? t("Location", "Emplacement", "Sucursal")
+                : t("Selected location", "Emplacement sélectionné", "Sucursal seleccionada")}
             </p>
             <p className="mt-1 font-display text-2xl uppercase leading-none">
               {location.neighborhood}
@@ -174,14 +178,16 @@ function PPPOwnFooter() {
                 {tr("navigation.order")}
               </h3>
               <ul className="mt-3 space-y-2">
-                <li>
-                  <Link
-                    to="/order"
-                    className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
-                  >
-                    {t("O’oeuf Direct", "O’oeuf Direct")}
-                  </Link>
-                </li>
+                {orderable && (
+                  <li>
+                    <Link
+                      to="/order"
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
+                    >
+                      {t("O’oeuf Direct", "O’oeuf Direct")}
+                    </Link>
+                  </li>
+                )}
                 {locationChannels.length > 0 ? (
                   locationChannels.map((c) => {
                     const meta = channelMeta[c.id];
@@ -201,7 +207,13 @@ function PPPOwnFooter() {
                   })
                 ) : (
                   <li className="text-sm text-muted-foreground">
-                    {t("O’oeuf Direct only", "O’oeuf Direct seulement", "Solo O’oeuf Direct")}
+                    {orderable
+                      ? t("O’oeuf Direct only", "O’oeuf Direct seulement", "Solo O’oeuf Direct")
+                      : t(
+                          "Online ordering unavailable",
+                          "Commande en ligne indisponible",
+                          "Pedidos en línea no disponibles",
+                        )}
                   </li>
                 )}
               </ul>
@@ -276,7 +288,7 @@ function PPPOwnFooter() {
           <LanguageSwitcher variant="compact" />
         </div>
         <p className="border-t border-border py-5 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
-          © {new Date().getFullYear()} {pppBusiness.displayName}
+          © {new Date().getFullYear()} {location.displayName}
         </p>
       </div>
     </footer>

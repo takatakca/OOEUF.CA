@@ -200,9 +200,15 @@ function LocationDetailPage() {
               )}
             </div>
 
-            {!isClosed && marketplaces.length === 0 && (
+            {loc.lifecycleStatus === "open" && marketplaces.length === 0 && (
               <p className="mt-4 text-xs uppercase tracking-widest text-muted-foreground">
-                {t("O’oeuf Direct only", "O’oeuf Direct seulement")}
+                {orderable
+                  ? t("O’oeuf Direct only", "O’oeuf Direct seulement", "Solo O’oeuf Direct")
+                  : t(
+                      "Online ordering unavailable",
+                      "Commande en ligne indisponible",
+                      "Pedidos en línea no disponibles",
+                    )}
               </p>
             )}
 
@@ -297,7 +303,7 @@ function LocationDetailPage() {
           </div>
         </div>
       </main>
-      <PPPFooter />
+      <PPPFooter pageLocation={loc} />
       <MobileOrderBar />
       <SearchOverlay />
       <LocationSheet />

@@ -20,6 +20,7 @@ import {
   type KitchenId,
 } from "@/config/brands";
 import { cloverItemMap } from "@/config/clover-item-map";
+import { canOrder, openLocations } from "@/config/locations";
 import { menuRepository } from "@/lib/menu-repository";
 import type { MenuItem } from "@/data/menu";
 
@@ -302,19 +303,22 @@ export function llmsTxt(brand: Brand): string {
   return `${lines.join("\n")}\n`;
 }
 
-/** llms.txt on O’oeuf's domain: O’oeuf first, then every brand of the group with its own site. */
+/** List only O’oeuf locations and the menu each location publishes. */
 export function hubLlmsTxt(): string {
-  const ppp = BRANDS.find((b) => b.id === "ppp")!;
-  const lines = [
-    llmsTxt(ppp).trimEnd(),
-    "",
-    "## Les restaurants de nos cuisines (NDG et Saint-Léonard)",
-  ];
-  for (const b of BRANDS.filter((x) => x.id !== "ppp")) {
-    const where = b.kitchens.map((k) => KITCHENS[k.kitchen].labelFr).join(" et ");
-    lines.push(
-      `- ${b.name} (${b.cuisine.fr.join(", ")}) · ${where} : ${brandOrigin(b)}/ · ${brandOrigin(b)}/llms.txt`,
-    );
+  const hub = BRANDS.find((b) => b.id === "ppp")!;
+  const origin = brandOrigin(hub);
+  const lines = [`# ${hub.name}`, "", `[Accueil](${origin}/)`];
+  for (const loc of openLocations) {
+    const address = [loc.address, loc.city, loc.province, loc.postalCode]
+      .filter(Boolean)
+      .join(", ");
+    lines.push("", `## ${loc.neighborhood}`, "", `- [${address}](${origin}/locations/${loc.slug})`);
+    if (loc.phone) lines.push(`- Téléphone : ${loc.phone.display}`);
+    if (!canOrder(loc)) continue;
+    const items = menuRepository.getItems(loc.id);
+    if (!items.length) continue;
+    lines.push(`- [Menu](${origin}/menu)`, `- [Commander](${origin}/order)`);
+    for (const item of items) lines.push(`- ${item.nameFr}`);
   }
   return `${lines.join("\n")}\n`;
 }

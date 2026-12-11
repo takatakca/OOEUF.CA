@@ -2,7 +2,7 @@ import { useNavigate } from "@tanstack/react-router";
 import { useRef } from "react";
 import { Minus, Phone, Plus, ShoppingBag, Trash2, X } from "lucide-react";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
-import { menuRepository } from "@/lib/menu-repository";
+import { getHubItem } from "@/lib/menu-repository";
 import { cartTotals, selectionLabels } from "@/lib/cart";
 import { marketplaceChannels } from "@/lib/channels";
 import { track } from "@/lib/analytics";
@@ -70,7 +70,7 @@ export function CartPanel() {
           ) : (
             <ul className="space-y-3">
               {cart.map((line, i) => {
-                const item = menuRepository.getItem(line.itemId);
+                const item = getHubItem(line.itemId);
                 const name = item ? (lang === "fr" ? item.nameFr : item.nameEn) : line.itemId;
                 const options = selectionLabels(item, line.selections ?? {}, lang === "fr");
                 return (

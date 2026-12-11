@@ -1,5 +1,4 @@
 import {
-  categories as staticCategories,
   locations as staticLocations,
   menuItems as staticItems,
   offers as staticOffers,
@@ -13,21 +12,12 @@ import {
 import { searchMenu, type SearchResults } from "@/lib/search";
 import { featuredItemIds, mostOrderedItemIds } from "@/data/collections.generated";
 import type { ModifierGroup } from "@/data/catalog-types";
-import { brandDishIds, DEFAULT_BRAND_ID, getBrand } from "@/config/brands";
-import { cloverItemMap } from "@/config/clover-item-map";
+import { hubCategoriesFor, hubItemsFor } from "@/lib/hub-menu";
 
-/**
- * This site sells its own brand's menu only (the hub brand's rails in config/brands.ts). The shared catalog keeps
- * every item so sister brands and orders keep working; only what the customer sees is narrowed here.
- */
-const hubSiteIds: Set<string> = (() => {
-  const siteByClover = new Map(cloverItemMap.map((s) => [s.clover, s.site]));
-  return new Set(
-    brandDishIds(getBrand(DEFAULT_BRAND_ID))
-      .map((c) => siteByClover.get(c))
-      .filter((id): id is string => Boolean(id)),
-  );
-})();
+/** Use this for guest-facing lookups. getItem also resolves the shared registry for brand facts. */
+export function getHubItem(itemId: string, locationId: string | null = null): MenuItem | null {
+  return hubItemsFor(locationId).find((item) => item.id === itemId) ?? null;
+}
 
 export interface MenuCollection {
   id: string;
@@ -66,15 +56,6 @@ export interface MenuRepository {
   findMenuItems(input: FindMenuItemsInput): MenuItem[];
 }
 
-function availableItems(locationId: string | null) {
-  return staticItems.filter(
-    (i) =>
-      i.isAvailable &&
-      (hubSiteIds.size === 0 || hubSiteIds.has(i.id)) &&
-      (!locationId || i.locationIds.includes(locationId)),
-  );
-}
-
 /** Deterministic "complete your order" pairings, by category. Real catalog only. */
 const CROSS_SELL: Record<string, string[]> = {
   "cat-pizza": ["cat-fries-poutine", "cat-drinks", "cat-desserts"],
@@ -97,46 +78,38 @@ const CROSS_SELL: Record<string, string[]> = {
 };
 
 export const staticMenuRepository: MenuRepository = {
-  getCategories: (locationId) => {
-    const items = availableItems(locationId);
-    return [...staticCategories]
-      .filter((c) => items.some((i) => i.categoryId === c.id))
-      .sort((a, b) => a.sortOrder - b.sortOrder);
-  },
-  getItems: (locationId) => availableItems(locationId),
+  getCategories: hubCategoriesFor,
+  getItems: hubItemsFor,
   getItemsInCategory: (categoryId, locationId) =>
-    availableItems(locationId).filter((i) => i.categoryId === categoryId),
+    hubItemsFor(locationId).filter((i) => i.categoryId === categoryId),
   getItem: (itemId) => staticItems.find((i) => i.id === itemId) ?? null,
-  getModifierGroups: (itemId) => staticItems.find((i) => i.id === itemId)?.modifierGroups ?? [],
-  getCollections: () => [
-    {
-      id: "most-ordered",
-      labelEn: "Most ordered",
-      labelFr: "Les plus commandés",
-      itemIds: mostOrderedItemIds,
-    },
-    ...(featuredItemIds.length > 0
-      ? [
-          {
-            id: "featured",
-            labelEn: "Featured",
-            labelFr: "En vedette",
-            itemIds: featuredItemIds,
-          },
-        ]
-      : []),
-  ],
+  getModifierGroups: (itemId) => getHubItem(itemId)?.modifierGroups ?? [],
+  getCollections: () =>
+    [
+      {
+        id: "most-ordered",
+        labelEn: "Most ordered",
+        labelFr: "Les plus commandés",
+        itemIds: mostOrderedItemIds.filter((id) => getHubItem(id)),
+      },
+      {
+        id: "featured",
+        labelEn: "Featured",
+        labelFr: "En vedette",
+        itemIds: featuredItemIds.filter((id) => getHubItem(id)),
+      },
+    ].filter((collection) => collection.itemIds.length > 0),
   getPopularItems: (locationId, limit = 8) => {
-    const available = availableItems(locationId);
+    const available = hubItemsFor(locationId);
     return mostOrderedItemIds
       .map((id) => available.find((i) => i.id === id))
       .filter((i): i is MenuItem => Boolean(i))
       .slice(0, limit);
   },
   getRelatedItems: (itemId, locationId, limit = 6) => {
-    const source = staticItems.find((i) => i.id === itemId);
+    const source = getHubItem(itemId, locationId);
     if (!source) return [];
-    const available = availableItems(locationId);
+    const available = hubItemsFor(locationId);
     const wanted = CROSS_SELL[source.categoryId] ?? ["cat-drinks"];
     const out: MenuItem[] = [];
     for (const catId of wanted) {
@@ -158,7 +131,9 @@ export const staticMenuRepository: MenuRepository = {
   getOffers: (locationId, mode) =>
     staticOffers.filter(
       (o) =>
-        (!locationId || o.locationIds.includes(locationId)) && (!mode || o.modes.includes(mode)),
+        getHubItem(o.itemId, locationId) &&
+        (locationId === null || o.locationIds.includes(locationId)) &&
+        (!mode || o.modes.includes(mode)),
     ),
   getLocations: () => staticLocations,
   getLocation: (locationId) => staticLocations.find((l) => l.id === locationId) ?? null,

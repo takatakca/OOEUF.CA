@@ -8,7 +8,7 @@ import { useCustomerSession } from "@/lib/customer/session";
 import { pppBusiness } from "@/config/business";
 import type { RestaurantCustomer } from "@/lib/customer/types";
 import { listMyOrders, type OrderView } from "@/lib/orders/orders.functions";
-import { menuRepository } from "@/lib/menu-repository";
+import { getHubItem } from "@/lib/menu-repository";
 import { localizedName } from "@/lib/search";
 
 export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) {
@@ -33,7 +33,7 @@ export function MemberDashboard({ customer }: { customer: RestaurantCustomer }) 
   }, [customer.id, customer.phone]);
 
   const favouriteItems = favourites
-    .map((id) => menuRepository.getItem(id))
+    .map((id) => getHubItem(id))
     .filter((item): item is NonNullable<typeof item> => item !== null);
 
   const handleReorder = (order: OrderView) => {

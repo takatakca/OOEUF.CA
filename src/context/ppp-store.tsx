@@ -20,7 +20,7 @@ import {
 } from "@/lib/cart";
 import { useBrand } from "@/context/brand";
 import { keepKnownSelections } from "@/lib/modifiers";
-import { menuRepository } from "@/lib/menu-repository";
+import { getHubItem } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
 import { translate, type TranslationKey } from "@/i18n";
 
@@ -169,7 +169,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
           const savedCart = stored.cart;
           const recovery = reconcileSavedCart(
             savedCart,
-            menuRepository.getItem,
+            getHubItem,
             stored.locationId ?? defaults.locationId,
           );
           stored.cart = recovery.lines;
@@ -236,7 +236,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       },
       clearRecentSearches: () => persist({ ...state, recentSearches: [] }),
       addToCart: (itemId, quantity, instructions, selections) => {
-        const item = menuRepository.getItem(itemId);
+        const item = getHubItem(itemId);
         if (!item || !canAddCartLine(item, quantity, selections ?? {}, state.locationId)) return;
         track("cart_item_added", { itemId, quantity });
         persist({
@@ -284,7 +284,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         return en;
       },
       addFavourite: (itemId) => {
-        if (state.favourites.includes(itemId)) return;
+        if (!getHubItem(itemId, state.locationId) || state.favourites.includes(itemId)) return;
         track("favourite_added", { itemId });
         persist({ ...state, favourites: [...state.favourites, itemId] });
       },
@@ -309,7 +309,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         const added: string[] = [];
         const cart = [...state.cart];
         for (const line of lines) {
-          const item = menuRepository.getItem(line.itemId);
+          const item = getHubItem(line.itemId);
           if (!item) continue;
           const selections = keepKnownSelections(item.modifierGroups ?? [], line.selections ?? {});
           if (!canAddCartLine(item, line.quantity, selections, state.locationId)) continue;

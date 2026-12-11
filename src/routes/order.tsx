@@ -12,7 +12,7 @@ import { AllCategoriesSheet } from "@/components/order/all-categories-sheet";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { DeliveryAddressSheet } from "@/components/order/delivery-address-sheet";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
-import { menuRepository } from "@/lib/menu-repository";
+import { getHubItem, menuRepository } from "@/lib/menu-repository";
 import { cartTotals } from "@/lib/cart";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
 import type { MenuItem } from "@/data/menu";
@@ -56,7 +56,8 @@ function OrderPage() {
   const navigate = useNavigate({ from: "/order" });
   const location = useSelectedLocation();
   const categories = menuRepository.getCategories(locationId);
-  const [activeCategory, setActiveCategory] = useState(search.category || categories[0]?.id || "");
+  const linkedCategory = categories.find((category) => category.id === search.category)?.id;
+  const [activeCategory, setActiveCategory] = useState(linkedCategory ?? categories[0]?.id ?? "");
   const [query, setQuery] = useState(search.q ?? "");
   const [filter, setFilter] = useState<"all" | "popular" | "deals">("all");
   const [selected, setSelected] = useState<MenuItem | null>(null);
@@ -68,16 +69,14 @@ function OrderPage() {
 
   /* Deep links: /order?item=… opens the item, /order?category=… jumps to it. */
   useEffect(() => {
-    if (search.category) setActiveCategory(search.category);
-    if (search.q) setQuery(search.q);
+    if (linkedCategory) setActiveCategory(linkedCategory);
+    if (search.q || linkedCategory || search.item) setQuery(search.q ?? "");
     if (search.item) {
-      const item = menuRepository.getItem(search.item);
-      if (item) {
-        setSelected(item);
-        setActiveCategory(item.categoryId);
-      }
+      const item = getHubItem(search.item, locationId);
+      setSelected(item);
+      if (item) setActiveCategory(item.categoryId);
     }
-  }, [search.category, search.item, search.q]);
+  }, [linkedCategory, search.item, search.q, locationId]);
 
   const clearDeepLink = () => {
     if (search.item || search.category || search.q) {

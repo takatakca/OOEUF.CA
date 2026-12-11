@@ -246,9 +246,9 @@ export function locationById(id: string) {
   return restaurantLocations.find((l) => l.id === id);
 }
 
-/** Only OPEN stores with O’oeuf Direct enabled can start an in-app order. */
+/** A direct order requires an open store and a published menu. */
 export function canOrder(loc: RestaurantLocation) {
-  return loc.lifecycleStatus === "open" && loc.ordering.direct;
+  return loc.lifecycleStatus === "open" && loc.menuScope === "verified" && loc.ordering.direct;
 }
 
 export function locationSocial(loc: RestaurantLocation) {

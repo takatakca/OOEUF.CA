@@ -3,18 +3,17 @@ import { Mic, MicOff, Search, X, Loader2, ArrowRight } from "lucide-react";
 import { MenuImage } from "@/components/menu/menu-item-image";
 import { usePPP } from "@/context/ppp-store";
 import { useVoiceSearch } from "@/hooks/use-voice-search";
-import { categories } from "@/data/menu";
-import { highlightParts, localizedDescription, localizedName, searchMenu } from "@/lib/search";
+import { Link } from "@tanstack/react-router";
+import { menuRepository } from "@/lib/menu-repository";
+import { orderSearch } from "@/lib/order-links";
+import {
+  highlightParts,
+  localizedDescription,
+  localizedName,
+  menuSearchSuggestions,
+  searchMenu,
+} from "@/lib/search";
 import { track } from "@/lib/analytics";
-
-const CRAVINGS: Array<{ en: string; fr: string }> = [
-  { en: "poutine", fr: "poutine" },
-  { en: "burger", fr: "burger" },
-  { en: "hot dog", fr: "hot-dog" },
-  { en: "burger", fr: "burger" },
-  { en: "trio", fr: "trio" },
-  { en: "combo under $16", fr: "combo à moins de 16 $" },
-];
 
 function Highlighted({ label, terms }: { label: string; terms: string[] }) {
   return (
@@ -82,6 +81,7 @@ export function SearchOverlay() {
   const hasQuery = query.trim().length > 0;
 
   if (!searchOpen) return null;
+  const categories = menuRepository.getCategories(locationId);
 
   const voiceLabel =
     voice.status === "listening"
@@ -182,8 +182,8 @@ export function SearchOverlay() {
         </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          {CRAVINGS.map((c) => {
-            const label = lang === "fr" ? c.fr : c.en;
+          {menuSearchSuggestions.map((c) => {
+            const label = c[lang];
             return (
               <button
                 key={c.en}
@@ -278,15 +278,18 @@ export function SearchOverlay() {
                   </h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {results.categories.map((c) => (
-                      <button
+                      <Link
                         key={c.id}
-                        onClick={() =>
-                          track("search_category_selected", { categoryId: c.id, query })
-                        }
+                        to="/order"
+                        search={orderSearch({ category: c.id })}
+                        onClick={() => {
+                          track("search_category_selected", { categoryId: c.id, query });
+                          closeSearch();
+                        }}
                         className="border border border-primary/60 bg-card px-4 py-2 text-sm font-semibold focus-ppp"
                       >
                         <Highlighted label={localizedName(c, lang)} terms={results.terms} />
-                      </button>
+                      </Link>
                     ))}
                   </div>
                 </section>
@@ -304,8 +307,11 @@ export function SearchOverlay() {
                         className="rise-in"
                         style={{ animationDelay: `${Math.min(i, 8) * 35}ms` }}
                       >
-                        <button
+                        <Link
+                          to="/order"
+                          search={orderSearch({ item: item.id })}
                           onClick={() => {
+                            closeSearch();
                             addRecentSearch(query);
                             track("search_product_selected", { itemId: item.id, query });
                           }}
@@ -329,7 +335,7 @@ export function SearchOverlay() {
                             </span>
                           )}
                           <ArrowRight className="h-4 w-4 shrink-0 text-primary transition-transform duration-200 group-hover:translate-x-1" />
-                        </button>
+                        </Link>
                       </li>
                     ))}
                   </ul>

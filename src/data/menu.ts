@@ -73,6 +73,7 @@ export interface MenuItem {
 
 export interface Offer {
   id: string;
+  itemId: string;
   titleEn: string;
   titleFr: string;
   descriptionEn: string;
@@ -147,7 +148,7 @@ export const menuItems: MenuItem[] = generatedItems.map((generated) => {
 /** Offer cards show the real Clover price and photo of the item they promote. */
 function fromItem(itemId: string, fallbackImage: string) {
   const item = menuItems.find((i) => i.id === itemId);
-  return { price: item?.price ?? null, image: item?.image ?? fallbackImage };
+  return { itemId, price: item?.price ?? null, image: item?.image ?? fallbackImage };
 }
 
 export const offers: Offer[] = [

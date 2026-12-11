@@ -3,21 +3,12 @@ import { Bike, MapPin, Mic, Search, ShoppingBag, Star } from "lucide-react";
 import { usePPP, useSelectedLocation } from "@/context/ppp-store";
 import { menuRepository } from "@/lib/menu-repository";
 import { getDiscountedItems } from "@/lib/promotions";
-import { localizedName } from "@/lib/search";
+import { localizedName, menuSearchSuggestions } from "@/lib/search";
 import { MenuItemImage } from "@/components/menu/menu-item-image";
 import { orderSearch } from "@/lib/order-links";
 import { track } from "@/lib/analytics";
 import { pppBusiness } from "@/config/business";
 import { usePointerDepth } from "@/components/motion/reveal";
-
-const cravings = [
-  { en: "Poutine", fr: "Poutine" },
-  { en: "Burgers", fr: "Burgers" },
-  { en: "Hot dogs", fr: "Hot-dogs" },
-  { en: "Combos", fr: "Combos" },
-  { en: "Burger", fr: "Burger" },
-  { en: "Combos", fr: "Combos" },
-];
 
 export function Hero() {
   const { lang, mode, setMode, openSearch, openLocationSheet, locationId, t } = usePPP();
@@ -153,8 +144,9 @@ export function Hero() {
                 <Search className="h-4.5 w-4.5 shrink-0 text-muted-foreground" />
                 <span className="min-w-0 flex-1 truncate text-sm text-muted-foreground">
                   {t(
-                    "Search or say “poutine”, “taouk”…",
-                    "Cherchez ou dites « poutine », « taouk »…",
+                    "Search or say “poutine”, “burger”…",
+                    "Cherchez ou dites « poutine », « burger »…",
+                    "Busca o di «poutine» o «hamburguesa»…",
                   )}
                 </span>
                 <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center bg-primary text-primary-foreground">
@@ -163,16 +155,16 @@ export function Hero() {
               </button>
 
               <div className="no-scrollbar mt-2 flex gap-1.5 overflow-x-auto">
-                {cravings.map((c) => (
+                {menuSearchSuggestions.map((c) => (
                   <button
                     key={c.en}
                     onClick={() => {
                       track("quick_craving_selected", { craving: c.en });
-                      openSearch(lang === "fr" ? c.fr : c.en);
+                      openSearch(c[lang]);
                     }}
                     className="shrink-0 border border-border px-3 py-1.5 text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground transition-colors hover:border-primary hover:text-foreground focus-ppp"
                   >
-                    {lang === "fr" ? c.fr : c.en}
+                    {c[lang]}
                   </button>
                 ))}
               </div>

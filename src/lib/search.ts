@@ -1,5 +1,14 @@
-import { categories, menuItems, type Lang, type MenuCategory, type MenuItem } from "@/data/menu";
+import type { Lang, MenuCategory, MenuItem } from "@/data/menu";
+import { hubCategoriesFor, hubItemsFor } from "@/lib/hub-menu";
 import { expandFoodTerm } from "@/data/food-terms";
+
+/** Shared shortcuts for the home page and search overlay. */
+export const menuSearchSuggestions: Record<Lang, string>[] = [
+  { en: "Poutine", fr: "Poutine", es: "Poutine" },
+  { en: "Burger", fr: "Burger", es: "Hamburguesa" },
+  { en: "Hot dog", fr: "Hot-dog", es: "Perro caliente" },
+  { en: "Onion rings", fr: "Rondelles d’oignon", es: "Aros de cebolla" },
+];
 
 export function normalize(value: string) {
   return value
@@ -79,6 +88,7 @@ const STOP_WORDS = new Set([
 
 export function tokenize(query: string) {
   return normalize(query)
+    .replace(/\bperros? calientes?\b/g, "hotdog")
     .split(" ")
     .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
 }
@@ -99,13 +109,8 @@ export interface SearchResults {
 
 /** Deterministic pairing rules — replaceable by a server-side semantic service later. */
 const RELATED_CATEGORIES: Record<string, string[]> = {
-  "cat-pizza": ["cat-sides", "cat-combos"],
-  "cat-chicken": ["cat-pita", "cat-combos"],
-  "cat-pita": ["cat-sides", "cat-combos"],
-  "cat-burgers": ["cat-sides", "cat-combos"],
-  "cat-sides": ["cat-combos", "cat-burgers"],
-  "cat-combos": ["cat-sides", "cat-dessert"],
-  "cat-dessert": ["cat-combos"],
+  "cat-fries-poutine": ["cat-snack-bar"],
+  "cat-snack-bar": ["cat-fries-poutine"],
 };
 
 function haystack(parts: Array<string | string[]>) {
@@ -118,7 +123,7 @@ function haystack(parts: Array<string | string[]>) {
 /**
  * The catalog is static, so every searchable string is normalized once at
  * module load. Keystroke-time search then only scans short lowercase strings —
- * no per-render normalization of 175 items.
+ * no per-render normalization of the catalogue.
  */
 interface ItemIndex {
   names: string;
@@ -128,7 +133,7 @@ interface ItemIndex {
 }
 
 const CATEGORY_INDEX = new Map<string, { names: string; aliases: string; desc: string }>(
-  categories.map((c) => [
+  hubCategoriesFor(null).map((c) => [
     c.id,
     {
       names: haystack([c.nameEn, c.nameFr, c.nameEs ?? ""]),
@@ -139,7 +144,7 @@ const CATEGORY_INDEX = new Map<string, { names: string; aliases: string; desc: s
 );
 
 const ITEM_INDEX = new Map<string, ItemIndex>(
-  menuItems.map((i) => [
+  hubItemsFor(null).map((i) => [
     i.id,
     {
       names: haystack([i.nameEn, i.nameFr, i.nameEs ?? ""]),
@@ -210,9 +215,8 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
     return { query, terms, categories: [], items: [], related: [], isEmpty: true };
   }
 
-  const available = menuItems.filter(
-    (i) => i.isAvailable && (!context.locationId || i.locationIds.includes(context.locationId)),
-  );
+  const available = hubItemsFor(context.locationId ?? null);
+  const categories = hubCategoriesFor(context.locationId ?? null);
 
   const scoredCats = categories
     .map((c) => ({ c, s: scoreCategory(c, terms) }))

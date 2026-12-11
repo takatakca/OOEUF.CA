@@ -6,7 +6,13 @@ import { statusForEvent, statusForProviderStatus, normalizeEventName } from "../
 import { orderToUniversalDraft, draftToUniversalDraft } from "../order-mapping";
 import { classifyProviderFailure, orderError } from "../errors";
 import { foodhubAdapters } from "@/lib/integration/providers/foodhub/bridge";
-import { createOrder, getOrderById, listCustomerOrders, validateOrder } from "../order-service";
+import {
+  createOrder,
+  getOrderById,
+  listCustomerOrders,
+  validateOrder,
+  validateStorefrontOrder,
+} from "../order-service";
 import { resetOrderStoreForTests, saveOrder } from "../order-store.server";
 import { menuItems } from "@/data/menu";
 import { menuRepository } from "@/lib/menu-repository";
@@ -182,6 +188,24 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
     },
     deliveryAddress: null,
     notes: "",
+  });
+
+  it("rejects stale or forged shared-menu lines even in a mixed storefront cart", () => {
+    const hub = requestFor(menuRepository.getItem("hot-dog-toaste")!);
+    const foreign = requestFor(menuRepository.getItem("sous-marin-steak")!);
+    expect(validateStorefrontOrder(hub)).toEqual(validateOrder(hub));
+    for (const lines of [foreign.lines, [...hub.lines, ...foreign.lines]]) {
+      expect(validateStorefrontOrder({ ...hub, lines }).errors[0]?.code).toBe("menu_changed");
+    }
+  });
+
+  it("keeps an unpublished or unknown location out of checkout", () => {
+    const input = requestFor(menuRepository.getItem("hot-dog-toaste")!);
+    const failure = (locationId: string) =>
+      validateStorefrontOrder({ ...input, locationId }).errors[0]?.code;
+    expect(failure("loc-saint-leonard")).toBe("location_not_mapped");
+    expect(failure("unlisted")).toBe("no_location");
+    expect(validateStorefrontOrder({} as typeof input).errors[0]?.code).toBe("menu_changed");
   });
 
   it("rejects products that the merchant marked sold out before creating an order", () => {
