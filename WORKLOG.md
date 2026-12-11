@@ -1,3 +1,5 @@
+2026-12-11 | ChatGPT ~06:59 EST | clone/pppmtl-structure → PR #2 | blocked: Matt + Coolify/PostgreSQL, LIVE not certified | GitHub canonical notes and Drive journal read first; CI 48769124681 on e48226b241ee25e2227d7f8f28812603d951f643 completed SUCCESS 2/2 jobs, all steps green; PR #2 OPEN/DRAFT/UNMERGED at same pre-note HEAD; Drive journal updated; GitHub handoff/worklog updated in one documentation-only commit | Matt approves identity/contact/hours, v3 menu/prices, photo/logo and per-store mappings; authorized Coolify/PG backup/rollback, independent /healthz and LIVE SHA/digest proof and safe server check missing; no merge/deploy/reset/payment/order/email; avoid repeated documentation-only CI
+
 # WORKLOG
 
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
