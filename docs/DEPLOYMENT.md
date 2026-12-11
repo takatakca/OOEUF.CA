@@ -1,0 +1,38 @@
+# Deployment
+
+Target: Coolify, PostgreSQL only (no MongoDB, no WordPress). LIVE keys only, never test mode. Secret names are in .env.example (names only, never values). Before saying "deployed": check /healthz returns the expected commit and exercise a server-side path. Not done yet.
+
+
+## 2026-12-10 — Release gate
+
+No deployment was performed. At the time of the audit the Coolify target, production PostgreSQL configuration, deployment authority and recovery procedure were unverified. The proposed checks below still require an operator and a rehearsal on the confirmed environment.
+
+Do not merge or deploy on the strength of CI alone. Before release, Matt must provide/confirm the production target and approved environment setup through the authorized secret-management path, an explicit backup/rollback procedure, correct merchant/location mappings and approved business data. Then run staging checks, verify `/healthz` reports the exact candidate commit, exercise a controlled non-customer server-side order path without charging or placing a real order, deploy using the documented reversible procedure, and recheck the live commit and server-side path. No secret values belong in GitHub.
+
+## Proposed verification and rollback procedure (task 15)
+
+**Staging and production procedure not executed.** The local rehearsal of the health and validation checks is recorded in [the handoff](AGENT_HANDOFF.md). The authorized operator must confirm the target and rehearse recovery before any release. This proposal grants no permission to merge, deploy or modify data.
+
+### Establish a recoverable baseline
+
+1. Record the approved Coolify application, environment, hostname, candidate Git SHA and CI run. Identify the current working artifact by immutable digest, its revision, configuration version and traffic route. Capture its current responses. If the previous site lacks `/healthz`, document an independent way to verify its identity and availability before switching traffic.
+2. Confirm the PostgreSQL instance, tenant and restricted application role through the approved management channel. Record a backup reference, recovery time and successful isolated restore. Compare the applied schema with `db/migrations/` and verify that the previous artifact still works with the candidate schema. Stop if compatibility or recovery is uncertain.
+3. Rehearse in isolated staging with empty queues and outbound provider traffic blocked. Never point staging at production data. With `DATABASE_URL` set, [server startup](../src/server.ts) invokes Clover fulfillment and BMO polling even without a web request. Verify worker ownership and handling of pending jobs before any traffic change.
+
+### Verify the candidate
+
+Repeat these checks on the approved staging host and, only after a separately authorized release, on each production host. Stop at the first failure.
+
+1. Require a direct HTTPS `GET /healthz`, HTTP 200, JSON and `Cache-Control: no-store`. Save the response body as `health.json`. Set `EXPECTED_SHA` from the approved build record, independently of the response.
+
+   ```sh
+   node scripts/check-release-health.mjs "$EXPECTED_SHA" < health.json
+   ```
+
+   Require exit 0, `status: "ok"`, `service: "ooeuf"` and the full expected 40-character commit. [Vite](../vite.config.ts) checks `SOURCE_COMMIT` or `GITHUB_SHA`, then Git HEAD. The [route](../src/routes/healthz.ts) falls back to runtime `SOURCE_COMMIT` only when the build revision is absent. Cross-check the artifact digest against the build record. A matching string alone proves neither artifact provenance nor database readiness.
+2. Verify the expected menu and location scope with `GET /api/mobile/v1/catalog`, allowing for its 120-second cache. On the verified candidate only, submit the empty JSON object `{}` as `application/json` to [`POST /api/mobile/v1/orders/check`](../src/routes/api/mobile/v1/orders/check.ts). Expect HTTP 200, `valid: false` and `errors[0].code: "menu_changed"`. This exercises [server validation](../src/lib/mobile/mobile-orders.server.ts) without a customer or order. Never call `/place`, checkout, webhook, print or dispatch actions. Keep successful checkout, payment and fulfillment verification open.
+3. Separately verify database connectivity, schema and tenant isolation using authorized read-only diagnostics. Record timestamp, operator, host, expected and observed SHA, artifact digest, HTTP results, validation code, database checks and decision. Omit credentials and customer data.
+
+### If verification fails
+
+Hold staging promotion. If traffic has already switched, the authorized operator should isolate the candidate and its workers, preserve evidence and restore the recorded traffic route, compatible artifact and configuration. Verify the baseline again, including its original revision, service responses, database connectivity and pending work. Reconcile uncertain payments, prints and dispatches before resuming workers. Never replay jobs blindly. If data compatibility is uncertain, keep ordering paused and escalate to the database owner. Restoring a backup over production can erase newer orders and requires a separate recovery decision and reconciliation.

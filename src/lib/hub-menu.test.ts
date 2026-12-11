@@ -1,0 +1,154 @@
+import { readFileSync, readdirSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { brandDishIds, DEFAULT_BRAND_ID, getBrand } from "@/config/brands";
+import { NDG_LOCATION_ID } from "@/config/locations";
+import { cloverPhotoIds } from "@/data/clover/photos.generated";
+import { cloverSlotFor, cloverSnapshot } from "@/data/clover/overlay";
+import { canAddCartLine, newLine, reconcileSavedCart, unitPriceFor } from "@/lib/cart";
+import { isHubItemId } from "@/lib/hub-menu";
+import { priceCloverCart } from "@/lib/integration/providers/clover/checkout";
+import { getHubItem, menuRepository } from "@/lib/menu-repository";
+import { menuSearchSuggestions, searchMenu } from "@/lib/search";
+
+const ndg = NDG_LOCATION_ID;
+const other = "loc-saint-leonard";
+const items = menuRepository.getItems(ndg);
+const foreignId = "sous-marin-steak";
+
+describe("O’oeuf public catalogue", () => {
+  it("contains exactly the mapped hub dishes, never the rest of the shared inventory", () => {
+    const expected = brandDishIds(getBrand(DEFAULT_BRAND_ID));
+    expect(expected).toHaveLength(12);
+    expect(items.map((item) => item.cloverItemId).sort()).toEqual([...expected].sort());
+    expect(menuRepository.getItems(null)).toEqual(items);
+    expect(menuRepository.getItem(foreignId)).not.toBeNull();
+    expect(isHubItemId(foreignId)).toBe(false);
+    expect(getHubItem(foreignId)).toBeNull();
+    expect(menuRepository.getModifierGroups(foreignId)).toEqual([]);
+    expect(menuRepository.getRelatedItems(foreignId, ndg)).toEqual([]);
+    for (const item of items) {
+      expect(isHubItemId(item.id)).toBe(true);
+      expect(getHubItem(item.id, ndg)).toBe(item);
+      expect(getHubItem(item.id, other)).toBeNull();
+    }
+  });
+
+  it("ships both WebP sizes for the exact hub manifest", () => {
+    const expected = brandDishIds(getBrand(DEFAULT_BRAND_ID));
+    expect([...cloverPhotoIds].sort()).toEqual([...expected].sort());
+    const dir = "public/menu/clover";
+    const files = expected.flatMap((id) => [400, 1200].map((size) => `${id}-${size}.webp`));
+    expect(
+      readdirSync(dir)
+        .filter((name) => name.endsWith(".webp"))
+        .sort(),
+    ).toEqual(files.sort());
+    for (const name of files) {
+      const bytes = readFileSync(`${dir}/${name}`);
+      expect(bytes.toString("ascii", 0, 4)).toBe("RIFF");
+      expect(bytes.toString("ascii", 8, 12)).toBe("WEBP");
+      expect(bytes.readUInt32LE(4) + 8).toBe(bytes.length);
+    }
+  });
+
+  it("limits typed and voice searches, category matches and suggestions to the active menu", () => {
+    const categoryIds = new Set(menuRepository.getCategories(ndg).map((c) => c.id));
+    expect(categoryIds).toEqual(new Set(["cat-snack-bar", "cat-fries-poutine"]));
+    for (const lang of ["en", "fr", "es"] as const) {
+      const result = searchMenu("burger", { lang, locationId: ndg });
+      expect(result.items.some((item) => item.id === "hamburger")).toBe(true);
+      expect(result.items.every((item) => isHubItemId(item.id))).toBe(true);
+      expect([...result.categories, ...result.related].every((c) => categoryIds.has(c.id))).toBe(
+        true,
+      );
+      expect(searchMenu("pizza", { lang, locationId: null }).isEmpty).toBe(true);
+      expect(searchMenu("poutine", { lang, locationId: other }).isEmpty).toBe(true);
+    }
+    for (const item of items) {
+      const found = menuRepository.findMenuItems({
+        query: item.nameFr,
+        language: "fr",
+        locationId: ndg,
+      });
+      expect(found).toContain(item);
+      expect(found.every((entry) => isHubItemId(entry.id))).toBe(true);
+    }
+  });
+
+  it("finds an in-scope dish for every home and overlay shortcut in all three languages", () => {
+    for (const lang of ["fr", "en", "es"] as const) {
+      const expected: Record<string, string[]> = {
+        Poutine: ["poutine-classique", "poutine-bacon"],
+        Burger: [
+          "hamburger",
+          "burger-poisson",
+          "philly-burger",
+          "cheeseburger",
+          "big-matt",
+          "sloppy-joe",
+        ],
+        "Hot dog": ["hot-dog-toaste", "hot-dog-michigan", "hot-dog-supreme"],
+        "Onion rings": ["rondelles-d-oignon"],
+      };
+      const labels = menuSearchSuggestions.map((suggestion) => suggestion[lang]);
+      expect(new Set(labels).size).toBe(Object.keys(expected).length);
+      for (const suggestion of menuSearchSuggestions) {
+        const label = suggestion[lang];
+        const result = searchMenu(label, { lang, locationId: ndg });
+        expect(result.items.map((i) => i.id).sort(), label).toEqual(
+          expected[suggestion.en]!.sort(),
+        );
+      }
+    }
+  });
+
+  it("excludes off-menu placements and filters offers by dish and location", () => {
+    expect(menuRepository.getOffers(ndg).map((offer) => offer.itemId)).toEqual([
+      "poutine-classique",
+    ]);
+    expect(menuRepository.getOffers(other)).toEqual([]);
+    expect(menuRepository.getCategories(other)).toEqual([]);
+    for (const rail of menuRepository.getCollections()) {
+      expect(rail.itemIds.length).toBeGreaterThan(0);
+      expect(rail.itemIds.every(isHubItemId)).toBe(true);
+    }
+  });
+
+  it("drops a saved sibling product and keeps valid O’oeuf lines unchanged", () => {
+    const valid = newLine(getHubItem("hot-dog-toaste")!, 1, "");
+    const foreign = newLine(menuRepository.getItem(foreignId)!, 1, "");
+    expect(reconcileSavedCart([valid, foreign], getHubItem, ndg)).toEqual({
+      lines: [valid],
+      removed: 1,
+      updated: 0,
+    });
+  });
+
+  it("matches snapshot checkout cents for each dish and every offered modifier individually", () => {
+    for (const item of items) {
+      const groups = item.modifierGroups ?? [];
+      const base = Object.fromEntries(
+        groups.filter((group) => group.required).map((group) => [group.id, group.choices[0]!.id]),
+      );
+      const cases = [
+        base,
+        ...groups.flatMap((group) =>
+          group.choices.map((choice) => ({ ...base, [group.id]: choice.id })),
+        ),
+      ];
+      for (const selections of cases) {
+        expect(canAddCartLine(item, 2, selections, ndg), item.id).toBe(true);
+        const priced = priceCloverCart(
+          [{ siteItemId: item.id, quantity: 2, notes: "", selections }],
+          cloverSnapshot,
+          cloverSlotFor,
+        );
+        if (!priced.ok) throw new Error(priced.detail);
+        expect(priced.lines[0]?.cloverItemId).toBe(item.cloverItemId);
+        expect(priced.subtotal, item.id).toBe(
+          Math.round(unitPriceFor(item, selections)! * 100) * 2,
+        );
+      }
+    }
+  });
+});
