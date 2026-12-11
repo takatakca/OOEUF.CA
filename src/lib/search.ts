@@ -88,7 +88,7 @@ const STOP_WORDS = new Set([
 
 export function tokenize(query: string) {
   return normalize(query)
-    .replace(/\bperros? calientes?\b/g, "hotdog")
+    .replace(/\b(?:perros? calientes?|hot dogs?)\b/g, "hotdog")
     .split(" ")
     .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
 }
@@ -148,8 +148,20 @@ const ITEM_INDEX = new Map<string, ItemIndex>(
     i.id,
     {
       names: haystack([i.nameEn, i.nameFr, i.nameEs ?? ""]),
-      aliases: haystack([i.aliasesEn, i.aliasesFr, i.aliasesEs ?? []]),
-      desc: haystack([i.descriptionEn, i.descriptionFr, i.descriptionEs ?? ""]),
+      // Generated items inherit category-wide aliases (including "hot dog" for every burger).
+      // Keep those for category discovery and use only the dish's own wording for item matches.
+      aliases: haystack(
+        [i.aliasesEn, i.aliasesFr, i.aliasesEs ?? []]
+          .flat()
+          .filter(
+            (a) => !CATEGORY_INDEX.get(i.categoryId)?.aliases.split(" | ").includes(normalize(a)),
+          ),
+      ),
+      desc: haystack([
+        i.descriptionEn.split("Served on its own — add")[0] ?? "",
+        i.descriptionFr,
+        i.descriptionEs ?? "",
+      ]),
       // Only the choices that define the item (required groups): Clover's add-on groups (extra drink,
       // suggested desserts…) are offered on almost every item and would make every search match everything.
       options: haystack(
@@ -189,7 +201,7 @@ function scoreCategory(cat: MenuCategory, terms: string[]) {
   return score;
 }
 
-function scoreItem(item: MenuItem, terms: string[]) {
+function scoreItem(item: MenuItem, terms: string[], includeOptions = false) {
   const idx = ITEM_INDEX.get(item.id);
   if (!idx) return 0;
   let score = 0;
@@ -199,7 +211,7 @@ function scoreItem(item: MenuItem, terms: string[]) {
       else if (idx.names.includes(term)) score += 7;
       if (idx.aliases.includes(term)) score += 5;
       if (idx.desc.includes(term)) score += 2;
-      if (idx.options.includes(term)) score += 3;
+      if (includeOptions && idx.options.includes(term)) score += 3;
     }
   }
   return score;
@@ -225,13 +237,16 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
 
   const matchedCatIds = new Set(scoredCats.map((x) => x.c.id));
 
-  const scoredItems = available
-    .map((i) => ({
-      i,
-      s: scoreItem(i, terms) + (matchedCatIds.has(i.categoryId) ? 3 : 0),
-    }))
-    .filter((x) => x.s > 0)
-    .sort((a, b) => b.s - a.s);
+  // Only fall back to option and category matches when no actual dish matches.
+  // For example, searching for onion rings must not list every burger with optional onions.
+  const scoredItems = available.map((i) => ({ i, s: scoreItem(i, terms) })).filter((x) => x.s > 0);
+  if (!scoredItems.length) {
+    for (const i of available) {
+      const s = scoreItem(i, terms, true) + (matchedCatIds.has(i.categoryId) ? 3 : 0);
+      if (s > 0) scoredItems.push({ i, s });
+    }
+  }
+  scoredItems.sort((a, b) => b.s - a.s);
 
   const resultCats = scoredCats.map((x) => x.c);
   const relatedIds = new Set<string>();

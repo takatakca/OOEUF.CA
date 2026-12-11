@@ -155,7 +155,7 @@ function LocationRow({
       </button>
 
       <div className="mt-3 flex gap-2">
-        {orderable ? (
+        {loc.lifecycleStatus === "open" ? (
           <>
             <Link
               to="/locations/$slug"
@@ -163,7 +163,9 @@ function LocationRow({
               onClick={closeLocationSheet}
               className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
             >
-              {t("Order", "Commander")}
+              {orderable
+                ? t("Order", "Commander", "Pedir")
+                : t("View details", "Voir les détails", "Ver detalles")}
             </Link>
             {loc.google.directionsUrl && (
               <a

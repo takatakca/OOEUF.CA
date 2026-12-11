@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router";
 import { ChevronDown, MapPin, Menu, Mic, Search, User, X } from "lucide-react";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 import { useBrand, useOrderingChannels } from "@/context/brand";
+import { canOrder, type RestaurantLocation } from "@/config/locations";
 import { KITCHENS } from "@/config/brands";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
 import { pppSocials } from "@/components/home/follow-ppp";
@@ -40,17 +41,22 @@ const mobileLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.aroundTheWeb", href: "/around-the-web" },
 ];
 
-export function PPPHeader() {
-  const { mode, openSearch, openLocationSheet, openOrderSheet, t, tr } = usePPP();
-  const location = useSelectedRestaurantLocation();
+export function PPPHeader({ pageLocation }: { pageLocation?: RestaurantLocation }) {
+  const { mode, lang, openSearch, openLocationSheet, openOrderSheet, t, tr } = usePPP();
+  const selected = useSelectedRestaurantLocation();
+  const location = pageLocation ?? selected;
   const [open, setOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const brand = useBrand();
   const isPPP = brand.id === "ppp";
-  const { lang } = usePPP();
+  const orderable = !isPPP || canOrder(location);
+  const orderAction = orderable ? openOrderSheet : openLocationSheet;
+  const orderLabel = orderable ? tr("navigation.orderNow") : tr("navigation.chooseLocation");
   const orderingChannels = useOrderingChannels(lang);
   const kitchenLabel = isPPP
-    ? "NDG"
+    ? location.slug === "ndg"
+      ? "NDG"
+      : location.neighborhood
     : brand.kitchens.map((k) => KITCHENS[k.kitchen].labelFr).join(" · ");
 
   useEffect(() => {
@@ -84,10 +90,14 @@ export function PPPHeader() {
               {kitchenLabel}
             </a>
           )}
-          <span className="text-border">/</span>
-          <button onClick={openOrderSheet} className="hover:text-foreground focus-ppp">
-            {mode === "pickup" ? tr("navigation.pickup") : tr("navigation.delivery")}
-          </button>
+          {orderable && (
+            <>
+              <span className="text-border">/</span>
+              <button onClick={openOrderSheet} className="hover:text-foreground focus-ppp">
+                {mode === "pickup" ? tr("navigation.pickup") : tr("navigation.delivery")}
+              </button>
+            </>
+          )}
           <div className="ml-auto flex items-center gap-3">
             <Link
               to="/track"
@@ -96,9 +106,11 @@ export function PPPHeader() {
             >
               {tr("navigation.trackOrder")}
             </Link>
-            <button onClick={openOrderSheet} className="hover:text-foreground focus-ppp">
-              {tr("navigation.otherWaysToOrder")}
-            </button>
+            {orderable && (
+              <button onClick={openOrderSheet} className="hover:text-foreground focus-ppp">
+                {tr("navigation.otherWaysToOrder")}
+              </button>
+            )}
             <LanguageSwitcher variant="compact" />
           </div>
         </div>
@@ -189,11 +201,11 @@ export function PPPHeader() {
               </Link>
             )}
             <button
-              onClick={openOrderSheet}
+              onClick={orderAction}
               className="hidden h-10 items-center bg-primary px-5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp lg:inline-flex"
               style={{ boxShadow: "var(--shadow-glow)" }}
             >
-              {tr("navigation.orderNow")}
+              {orderLabel}
             </button>
             <button
               onClick={() => setOpen((v) => !v)}
@@ -212,20 +224,22 @@ export function PPPHeader() {
           <button
             onClick={() => {
               setOpen(false);
-              openOrderSheet();
+              orderAction();
             }}
             className="w-full bg-primary py-3.5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
           >
-            {tr("navigation.orderNow")}
+            {orderLabel}
           </button>
           <div className="mt-4 divide-y divide-border border-y border-border">
-            <Link
-              to="/order"
-              onClick={() => setOpen(false)}
-              className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
-            >
-              {t("Order online", "Commander en ligne", "Pedir en línea")}
-            </Link>
+            {orderable && (
+              <Link
+                to="/order"
+                onClick={() => setOpen(false)}
+                className="block py-3 font-display text-2xl uppercase leading-none focus-ppp"
+              >
+                {t("Order online", "Commander en ligne", "Pedir en línea")}
+              </Link>
+            )}
             {mobileRoutes.map((item) => (
               <Link
                 key={item.to}
@@ -247,26 +261,30 @@ export function PPPHeader() {
               </a>
             ))}
           </div>
-          <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
-            {t("Order online", "Commander en ligne", "Pedir en línea")}
-          </p>
-          <ul className="mt-2 grid grid-cols-3 gap-2">
-            {orderingChannels.map((c) => (
-              <li key={c.id}>
-                <a
-                  href={c.orderingUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={() => trackExternalOrder(c.id)}
-                  aria-label={c.labelEn}
-                  className="flex h-full items-center justify-center border border-border p-2 focus-ppp"
-                >
-                  <img src={c.logo ?? ""} alt={c.name} className="h-6 w-auto" />
-                </a>
-              </li>
-            ))}
-          </ul>
-          {isPPP && (
+          {orderable && orderingChannels.length > 0 && (
+            <>
+              <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
+                {t("Order online", "Commander en ligne", "Pedir en línea")}
+              </p>
+              <ul className="mt-2 grid grid-cols-3 gap-2">
+                {orderingChannels.map((c) => (
+                  <li key={c.id}>
+                    <a
+                      href={c.orderingUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => trackExternalOrder(c.id)}
+                      aria-label={c.labelEn}
+                      className="flex h-full items-center justify-center border border-border p-2 focus-ppp"
+                    >
+                      <img src={c.logo ?? ""} alt={c.name} className="h-6 w-auto" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </>
+          )}
+          {isPPP && pppSocials.length > 0 && (
             <p className="mt-5 text-[0.6rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
               {t("Follow", "Suivre", "Síguenos")}
             </p>

@@ -1,12 +1,12 @@
-import { BadgePercent, ShoppingBag, User, Utensils } from "lucide-react";
+import { BadgePercent, MapPin, ShoppingBag, User, Utensils } from "lucide-react";
 import { Link } from "@tanstack/react-router";
-import { usePPP } from "@/context/ppp-store";
+import { canOrder, type RestaurantLocation } from "@/config/locations";
+import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
 
-/**
- * The single app-quality bottom dock: Order, Menu, Offers, Account.
- * Nothing else floats on mobile so ordering stays the dominant target.
- */
-export function MobileOrderBar() {
+/** Direct ordering is only available for a store with a published menu. */
+export function MobileOrderBar({ pageLocation }: { pageLocation?: RestaurantLocation }) {
+  const selected = useSelectedRestaurantLocation();
+  const orderable = canOrder(pageLocation ?? selected);
   const { mode, t } = usePPP();
 
   const tabs = [
@@ -22,12 +22,16 @@ export function MobileOrderBar() {
     >
       <div className="flex items-stretch">
         <Link
-          to="/order"
+          to={orderable ? "/order" : "/locations"}
           className="press-tap flex min-h-11 min-w-[8.5rem] flex-col items-center justify-center gap-0.5 bg-primary px-4 py-2 text-primary-foreground focus-ppp"
         >
-          <ShoppingBag className="h-4 w-4" />
+          {orderable ? <ShoppingBag className="h-4 w-4" /> : <MapPin className="h-4 w-4" />}
           <span className="font-display text-base uppercase leading-none">
-            {mode === "pickup" ? t("Order pickup", "Cueillette") : t("Order delivery", "Livraison")}
+            {!orderable
+              ? t("Locations", "Emplacements", "Sucursales")
+              : mode === "pickup"
+                ? t("Order pickup", "Cueillette")
+                : t("Order delivery", "Livraison")}
           </span>
         </Link>
         {tabs.map((tab) => (

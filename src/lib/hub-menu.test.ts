@@ -77,12 +77,27 @@ describe("O’oeuf public catalogue", () => {
 
   it("finds an in-scope dish for every home and overlay shortcut in all three languages", () => {
     for (const lang of ["fr", "en", "es"] as const) {
+      const expected: Record<string, string[]> = {
+        Poutine: ["poutine-classique", "poutine-bacon"],
+        Burger: [
+          "hamburger",
+          "burger-poisson",
+          "philly-burger",
+          "cheeseburger",
+          "big-matt",
+          "sloppy-joe",
+        ],
+        "Hot dog": ["hot-dog-toaste", "hot-dog-michigan", "hot-dog-supreme"],
+        "Onion rings": ["rondelles-d-oignon"],
+      };
       const labels = menuSearchSuggestions.map((suggestion) => suggestion[lang]);
-      expect(new Set(labels).size).toBe(labels.length);
-      for (const label of labels) {
+      expect(new Set(labels).size).toBe(Object.keys(expected).length);
+      for (const suggestion of menuSearchSuggestions) {
+        const label = suggestion[lang];
         const result = searchMenu(label, { lang, locationId: ndg });
-        expect(result.items.length, label).toBeGreaterThan(0);
-        expect(result.items.every((item) => isHubItemId(item.id))).toBe(true);
+        expect(result.items.map((i) => i.id).sort(), label).toEqual(
+          expected[suggestion.en]!.sort(),
+        );
       }
     }
   });

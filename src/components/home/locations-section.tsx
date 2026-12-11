@@ -31,7 +31,7 @@ const serviceIcons: Record<string, typeof Wifi> = {
 export function LocationsSection() {
   const { t, lang, openOrderSheet } = usePPP();
   const store = useSelectedRestaurantLocation();
-  const { serviceOptions } = pppBusiness;
+  const serviceOptions = store.id === "loc-ndg-somerled" ? pppBusiness.serviceOptions : [];
   const orderable = canOrder(store);
   const google = store.google;
   const googleProfile = {
@@ -49,10 +49,7 @@ export function LocationsSection() {
           <div className="relative h-56 overflow-hidden lg:h-[22rem]">
             <img
               src={storefront}
-              alt={t(
-                "O’oeuf déjeuner on Avenue Somerled in Notre-Dame-de-Grâce at night",
-                "O’oeuf déjeuner sur l'avenue Somerled à Notre-Dame-de-Grâce, le soir",
-              )}
+              alt=""
               loading="lazy"
               className="ken-burns h-full w-full object-cover"
             />
@@ -65,7 +62,11 @@ export function LocationsSection() {
           {google.embedUrl && (
             <div className="relative hidden border-t border-border lg:block">
               <iframe
-                title={t("Map to O’oeuf NDG", "Carte vers O’oeuf NDG")}
+                title={t(
+                  `Map to ${store.neighborhood}`,
+                  `Carte vers ${store.neighborhood}`,
+                  `Mapa de ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -141,9 +142,12 @@ export function LocationsSection() {
 
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4 shrink-0 text-primary" />
-            {store.statusNote
-              ? t(`Google listing: ${store.statusNote}`, "Fiche Google : fermé · ouvre à 11 h")
-              : t("Hours available in the ordering experience", "Heures affichées à la commande")}
+            {store.statusNote ??
+              t(
+                "Call to confirm hours",
+                "Appelez pour confirmer les heures",
+                "Llame para confirmar el horario",
+              )}
           </p>
           {googleProfile.priceRange && (
             <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
@@ -180,7 +184,17 @@ export function LocationsSection() {
               <p className="flex items-center justify-center border border-dashed border-border px-5 py-3.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">
                 {store.lifecycleStatus === "coming_soon"
                   ? t("Opening soon", "Ouverture bientôt")
-                  : t("This location is closed", "Cet emplacement est fermé")}
+                  : store.lifecycleStatus === "open"
+                    ? t(
+                        "Online ordering unavailable",
+                        "Commande en ligne indisponible",
+                        "Pedidos en línea no disponibles",
+                      )
+                    : t(
+                        "This location is closed",
+                        "Cet emplacement est fermé",
+                        "Esta sucursal está cerrada",
+                      )}
               </p>
             )}
             <a
@@ -210,7 +224,11 @@ export function LocationsSection() {
                 {t("Show map", "Voir la carte")}
               </summary>
               <iframe
-                title={t("Map to O’oeuf NDG", "Carte vers O’oeuf NDG")}
+                title={t(
+                  `Map to ${store.neighborhood}`,
+                  `Carte vers ${store.neighborhood}`,
+                  `Mapa de ${store.neighborhood}`,
+                )}
                 src={google.embedUrl!}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"

@@ -75,7 +75,7 @@ function LocationDetailPage() {
 
   return (
     <div className="min-h-dvh bg-background pb-20 lg:pb-0">
-      <PPPHeader />
+      <PPPHeader pageLocation={loc} />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <Link
           to="/locations"
@@ -304,7 +304,7 @@ function LocationDetailPage() {
         </div>
       </main>
       <PPPFooter pageLocation={loc} />
-      <MobileOrderBar />
+      <MobileOrderBar pageLocation={loc} />
       <SearchOverlay />
       <LocationSheet />
       <OrderSheet />

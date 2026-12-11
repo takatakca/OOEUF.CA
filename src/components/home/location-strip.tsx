@@ -3,6 +3,7 @@ import { ArrowUpRight, MapPin } from "lucide-react";
 import { usePPP } from "@/context/ppp-store";
 import { Reveal } from "@/components/motion/reveal";
 import {
+  canOrder,
   comingSoonLocations,
   openLocations,
   pastLocations,
@@ -108,7 +109,9 @@ function LocationCard({ loc }: { loc: RestaurantLocation }) {
               params={{ slug: loc.slug }}
               className="flex-1 bg-primary px-3 py-2 text-center text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp"
             >
-              {t("Order", "Commander")}
+              {canOrder(loc)
+                ? t("Order", "Commander", "Pedir")
+                : t("View details", "Voir les détails", "Ver detalles")}
             </Link>
             {loc.google.directionsUrl && (
               <a

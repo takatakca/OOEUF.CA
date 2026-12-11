@@ -3,15 +3,22 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { getBrand } from "@/config/brands";
 import { locationBySlug } from "@/config/locations";
+import { PPPHeader } from "@/components/layout/ppp-header";
+import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
+import { LocationSheet } from "@/components/layout/location-sheet";
 import { PPPFooter } from "@/components/layout/ppp-footer";
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
 }));
-vi.mock("@/context/brand", () => ({ useBrand: () => getBrand("ppp") }));
+vi.mock("@/context/brand", () => ({
+  useBrand: () => getBrand("ppp"),
+  useOrderingChannels: () => [],
+}));
 vi.mock("@/context/ppp-store", () => ({
   usePPP: () => ({
     lang: "fr",
+    locationSheetOpen: true,
     t: (_en: string, fr: string) => fr,
     tr: (key: string) => key,
   }),
@@ -41,5 +48,32 @@ describe("location-specific footer", () => {
     expect(html).toContain("Commande en ligne indisponible");
     expect(html).not.toContain('href="/order"');
     expect(html).not.toMatch(/Somerled|Notre-Dame-de-Grâce|O’oeuf Direct|ubereats|doordash/i);
+  });
+});
+
+describe("location selection and navigation", () => {
+  it("distinguishes open locations without direct ordering from closed ones", () => {
+    const html = renderToStaticMarkup(<LocationSheet />);
+    expect(html).toContain("Saint-Léonard");
+    expect(html).toContain("Voir les détails");
+    expect(html).not.toContain("Cet emplacement est fermé");
+  });
+
+  it("does not route a location detail page to another kitchen", () => {
+    const store = locationBySlug("saint-leonard")!;
+    const html = renderToStaticMarkup(
+      <>
+        <PPPHeader pageLocation={store} />
+        <MobileOrderBar pageLocation={store} />
+      </>,
+    );
+    expect(html).toContain("Saint-Léonard");
+    expect(html).toContain("navigation.chooseLocation");
+    expect(html).not.toMatch(
+      /NDG|Notre-Dame-de-Grâce|navigation.orderNow|navigation.otherWaysToOrder/,
+    );
+    expect(html).not.toContain('href="/order"');
+    expect(html).toContain('href="/locations"');
+    expect(renderToStaticMarkup(<MobileOrderBar />)).toContain('href="/order"');
   });
 });
