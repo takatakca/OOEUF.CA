@@ -2,6 +2,8 @@
 
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+2026-12-10 | ChatGPT 19h24 EST | clone/pppmtl-structure → PR #2 | active | Independent of Canva: repository photo, catalogue and routing checks, release verification and rollback preparation from 816db77 | Validate offline, preserve other work, no integration, release or completion message
+
 2026-12-10 | ChatGPT | clone/pppmtl-structure → PR #2 | blocked: Matt (location identity/address, breakfast-vs-fast-food menu approval, direct phone/hours, assets/Clover/provider mapping, Coolify/PostgreSQL + rollback) | Final source/test SHA d6eea7508b6b4acec9a8b5336431bb11c6cdac69; Actions 48659106269 SUCCESS 2/2 (build, typecheck, lint, tests; PostgreSQL isolation/atomic-payment/order-dispatch checks); inactive NDG DoorDash link disabled in PR source with regression test; public-site and competitor evidence recorded | Matt confirms authoritative business facts and supplies approved assets/provider/deploy prerequisites; then staging, /healthz and controlled non-customer order-path verification; no merge/deploy
 
 2026-12-10 | Claude (Taktak) | clone/pppmtl-structure → PR #2 | blocked: Matt (logo, photos, Clover v3, socials/Google/Skip/Birdeye, Hochelaga postal code, Coolify/PostgreSQL, Uber Eats listing hours) | Built-site audit: /marques sibling-brand pages hidden; 21 pages/23 images OK locally | Matt supplies blocked items
