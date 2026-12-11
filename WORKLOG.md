@@ -2,6 +2,8 @@
 
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+2026-12-10 | ChatGPT 22:32 HNE | clone/pppmtl-structure → PR #2 | blocked: Matt approvals, production health + Coolify proof | Re-read GitHub+Drive; CI 48686071843 on 88fec9ab completed SUCCESS (2/2); public site still breakfast + multibrand menu, 6241 boul. Léger, divergent contact and shared Clover link; /healthz inaccessible by web and curl DNS code 6/HTTP 000, NO current HTTP status or LIVE SHA; handoff updated at 0a59db551d6c71ac96441f5c42fb57eaceaeb806 | Matt validates menu/prices, identity, official assets and merchant IDs; authorized staging, rollback and true production /healthz then controlled server check; no merge/deploy/external mail
+
 
 2026-12-10 | ChatGPT reprise sans Work | clone/pppmtl-structure → PR #2 | blocked: owner data, Canva visual certification, Coolify/PostgreSQL and LIVE proof | re-read GitHub+Drive; PR head ea8b37fd CI 48684298479 SUCCESS 2/2; public ooeuf.ca still mixed-brand/address/contact conflicts, DoorDash 34525477 inactive; Canva Big Matt/logo previews metadata only; handoff commit ef6c6ac6c7af235f1f8147dfbbfc105b748be246 | Matt decisions and approved photos, isolated staging/rollback, release SHA and nontransactional server proof; no mail/merge/deploy
 
