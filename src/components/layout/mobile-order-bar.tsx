@@ -10,14 +10,14 @@ export function MobileOrderBar({ pageLocation }: { pageLocation?: RestaurantLoca
   const { mode, t } = usePPP();
 
   const tabs = [
-    { to: "/menu", label: t("Menu", "Menu"), icon: Utensils },
-    { to: "/offers", label: t("Offers", "Offres"), icon: BadgePercent },
-    { to: "/account", label: t("Account", "Compte"), icon: User },
+    { to: "/menu", label: t("Menu", "Menu", "Menú"), icon: Utensils },
+    { to: "/offers", label: t("Offers", "Offres", "Ofertas"), icon: BadgePercent },
+    { to: "/account", label: t("Account", "Compte", "Cuenta"), icon: User },
   ] as const;
 
   return (
     <nav
-      aria-label={t("Primary", "Principal")}
+      aria-label={t("Primary", "Principal", "Principal")}
       className="fixed inset-x-0 bottom-0 z-[55] border-t border-border bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl lg:hidden"
     >
       <div className="flex items-stretch">
@@ -30,8 +30,8 @@ export function MobileOrderBar({ pageLocation }: { pageLocation?: RestaurantLoca
             {!orderable
               ? t("Locations", "Emplacements", "Sucursales")
               : mode === "pickup"
-                ? t("Order pickup", "Cueillette")
-                : t("Order delivery", "Livraison")}
+                ? t("Order pickup", "Cueillette", "Para recoger")
+                : t("Order delivery", "Livraison", "A domicilio")}
           </span>
         </Link>
         {tabs.map((tab) => (

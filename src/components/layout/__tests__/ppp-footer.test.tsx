@@ -1,12 +1,17 @@
 import type { ReactNode } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { getBrand } from "@/config/brands";
 import { locationBySlug } from "@/config/locations";
 import { PPPHeader } from "@/components/layout/ppp-header";
 import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { LocationSheet } from "@/components/layout/location-sheet";
 import { PPPFooter } from "@/components/layout/ppp-footer";
+
+let language: "fr" | "es" = "fr";
+afterEach(() => {
+  language = "fr";
+});
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
@@ -17,9 +22,9 @@ vi.mock("@/context/brand", () => ({
 }));
 vi.mock("@/context/ppp-store", () => ({
   usePPP: () => ({
-    lang: "fr",
+    lang: language,
     locationSheetOpen: true,
-    t: (_en: string, fr: string) => fr,
+    t: (en: string, fr: string, es?: string) => (language === "fr" ? fr : (es ?? en)),
     tr: (key: string) => key,
   }),
   useSelectedRestaurantLocation: () => locationBySlug("ndg"),
@@ -57,6 +62,15 @@ describe("location selection and navigation", () => {
     expect(html).toContain("Saint-Léonard");
     expect(html).toContain("Voir les détails");
     expect(html).not.toContain("Cet emplacement est fermé");
+  });
+
+  it("keeps the Spanish store picker in Spanish for both restaurants", () => {
+    language = "es";
+    const html = renderToStaticMarkup(<LocationSheet />);
+    for (const label of ["Sucursales abiertas", "Para recoger", "Ver detalles", "Cómo llegar"]) {
+      expect(html).toContain(label);
+    }
+    expect(html).not.toMatch(/Choose a location|Directions|View details|Delivery|Open locations/);
   });
 
   it("does not route a location detail page to another kitchen", () => {

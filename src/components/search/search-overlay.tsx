@@ -85,14 +85,30 @@ export function SearchOverlay() {
 
   const voiceLabel =
     voice.status === "listening"
-      ? t("Listening…", "À l'écoute…")
+      ? t("Listening…", "À l'écoute…", "Escuchando…")
       : voice.status === "denied"
-        ? t("Microphone blocked — type instead", "Micro bloqué — écrivez plutôt")
+        ? t(
+            "Microphone blocked — type instead",
+            "Micro bloqué — écrivez plutôt",
+            "Micrófono bloqueado. Escribe tu búsqueda.",
+          )
         : voice.status === "unsupported"
-          ? t("Voice isn't supported on this browser", "La voix n'est pas prise en charge ici")
+          ? t(
+              "Voice isn't supported on this browser",
+              "La voix n'est pas prise en charge ici",
+              "Este navegador no admite la búsqueda por voz.",
+            )
           : voice.status === "error"
-            ? t("Voice failed — try typing", "Échec de la voix — essayez d'écrire")
-            : t("Tap the mic and say what you're craving", "Touchez le micro et dites votre envie");
+            ? t(
+                "Voice failed — try typing",
+                "Échec de la voix — essayez d'écrire",
+                "No se reconoció la voz. Escribe tu búsqueda.",
+              )
+            : t(
+                "Tap the mic and say what you're craving",
+                "Touchez le micro et dites votre envie",
+                "Toca el micrófono y di qué se te antoja.",
+              );
 
   return (
     <div className="dim-in fixed inset-0 z-[70] flex flex-col bg-background/95 backdrop-blur-xl">
@@ -115,14 +131,18 @@ export function SearchOverlay() {
                   track("food_search_submitted", { query });
                 }
               }}
-              aria-label={t("Search the menu", "Rechercher au menu")}
-              placeholder={t("What are you craving?", "Quelle est votre envie ?")}
+              aria-label={t("Search the menu", "Rechercher au menu", "Buscar en el menú")}
+              placeholder={t(
+                "What are you craving?",
+                "Quelle est votre envie ?",
+                "¿Qué se te antoja?",
+              )}
               className="w-full bg-transparent text-lg outline-none placeholder:text-muted-foreground"
             />
             {hasQuery && (
               <button
                 onClick={() => setQuery("")}
-                aria-label={t("Clear search", "Effacer la recherche")}
+                aria-label={t("Clear search", "Effacer la recherche", "Borrar búsqueda")}
                 className="rounded-md p-1 text-muted-foreground hover:text-foreground focus-ppp"
               >
                 <X className="h-4 w-4" />
@@ -138,7 +158,7 @@ export function SearchOverlay() {
                 }
               }}
               disabled={!voice.supported}
-              aria-label={t("Search by voice", "Recherche vocale")}
+              aria-label={t("Search by voice", "Recherche vocale", "Buscar por voz")}
               className={`inline-flex h-10 w-10 shrink-0 items-center justify-center transition-colors focus-ppp ${
                 voice.status === "listening"
                   ? "listening-ring bg-primary text-primary-foreground"
@@ -158,7 +178,7 @@ export function SearchOverlay() {
             onClick={closeSearch}
             className="border border-border px-4 py-3 text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
           >
-            {t("Close", "Fermer")}
+            {t("Close", "Fermer", "Cerrar")}
           </button>
         </div>
 
@@ -204,13 +224,13 @@ export function SearchOverlay() {
             <section>
               <div className="flex items-center justify-between">
                 <h2 className="font-display text-sm uppercase tracking-widest text-accent">
-                  {t("Recent", "Récents")}
+                  {t("Recent", "Récents", "Búsquedas recientes")}
                 </h2>
                 <button
                   onClick={clearRecentSearches}
                   className="text-xs uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
                 >
-                  {t("Clear", "Effacer")}
+                  {t("Clear", "Effacer", "Borrar")}
                 </button>
               </div>
               <ul className="mt-3 space-y-1">
@@ -231,7 +251,7 @@ export function SearchOverlay() {
           {!hasQuery && (
             <section className="mt-8">
               <h2 className="font-display text-sm uppercase tracking-widest text-accent">
-                {t("Browse the menu", "Parcourir le menu")}
+                {t("Browse the menu", "Parcourir le menu", "Explorar el menú")}
               </h2>
               <div className="mt-3 grid gap-3 sm:grid-cols-2">
                 {categories.map((c) => (
@@ -258,12 +278,13 @@ export function SearchOverlay() {
           {hasQuery && results.isEmpty && (
             <div className="border border-dashed border-border p-8 text-center">
               <p className="font-display text-2xl uppercase">
-                {t("Nothing matched that", "Aucun résultat")}
+                {t("Nothing matched that", "Aucun résultat", "Sin resultados")}
               </p>
               <p className="mt-2 text-sm text-muted-foreground">
                 {t(
                   "Try a food word like poutine, burger or hot dog.",
                   "Essayez un mot comme poutine, burger ou hot-dog.",
+                  "Prueba con poutine, hamburguesa o perro caliente.",
                 )}
               </p>
             </div>
@@ -274,7 +295,7 @@ export function SearchOverlay() {
               {results.categories.length > 0 && (
                 <section>
                   <h2 className="font-display text-sm uppercase tracking-widest text-accent">
-                    {t("Categories", "Catégories")}
+                    {t("Categories", "Catégories", "Categorías")}
                   </h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {results.categories.map((c) => (
@@ -298,7 +319,7 @@ export function SearchOverlay() {
               {results.items.length > 0 && (
                 <section>
                   <h2 className="font-display text-sm uppercase tracking-widest text-accent">
-                    {t("Items", "Articles")}
+                    {t("Items", "Articles", "Productos")}
                   </h2>
                   <ul className="mt-3 space-y-2">
                     {results.items.map((item, i) => (
@@ -345,7 +366,7 @@ export function SearchOverlay() {
               {results.related.length > 0 && (
                 <section>
                   <h2 className="font-display text-sm uppercase tracking-widest text-accent">
-                    {t("Goes well with", "Va bien avec")}
+                    {t("Goes well with", "Va bien avec", "Combina bien con")}
                   </h2>
                   <div className="mt-3 flex flex-wrap gap-2">
                     {results.related.map((c) => (

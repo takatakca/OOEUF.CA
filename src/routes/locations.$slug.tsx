@@ -81,7 +81,7 @@ function LocationDetailPage() {
           to="/locations"
           className="text-xs font-bold uppercase tracking-widest text-muted-foreground hover:text-foreground focus-ppp"
         >
-          ← {t("All locations", "Tous les emplacements")}
+          ← {t("All locations", "Tous les emplacements", "Todas las sucursales")}
         </Link>
 
         <div className="mt-3 flex flex-wrap items-start justify-between gap-3">
@@ -103,10 +103,10 @@ function LocationDetailPage() {
             }`}
           >
             {isClosed
-              ? t("Closed", "Fermé")
+              ? t("Closed", "Fermé", "Cerrada")
               : isComingSoon
-                ? t("Coming soon", "Bientôt ouvert")
-                : t("Open", "Ouvert")}
+                ? t("Coming soon", "Bientôt ouvert", "Próximamente")
+                : t("Open", "Ouvert", "Abierta")}
           </span>
         </div>
 
@@ -119,19 +119,24 @@ function LocationDetailPage() {
         {isClosed && (
           <div className="mt-6 border border-dashed border-border p-5">
             <p className="font-display text-xl uppercase leading-none">
-              {t("Part of our story", "Un chapitre de notre histoire")}
+              {t("Part of our story", "Un chapitre de notre histoire", "Parte de nuestra historia")}
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
               {t(
                 "This location is no longer operating. Its address and phone number are historical and cannot be used to place an order.",
                 "Cet emplacement n'est plus en activité. Son adresse et son numéro sont historiques et ne peuvent pas servir à commander.",
+                "Esta sucursal ya no está en servicio. Su dirección y teléfono son históricos y no se pueden usar para hacer pedidos.",
               )}
             </p>
             <Link
               to="/locations"
               className="mt-4 inline-block bg-primary px-5 py-3 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("Find another O’oeuf location", "Trouver un autre emplacement O’oeuf")}
+              {t(
+                "Find another O’oeuf location",
+                "Trouver un autre emplacement O’oeuf",
+                "Buscar otra sucursal de O’oeuf",
+              )}
             </Link>
           </div>
         )}
@@ -158,7 +163,7 @@ function LocationDetailPage() {
               ) : (
                 <p className="mt-2 flex items-center gap-2 text-base text-muted-foreground">
                   <Phone className="h-4 w-4 shrink-0 text-primary" />
-                  {t("Phone not confirmed", "Téléphone non confirmé")}
+                  {t("Phone not confirmed", "Téléphone non confirmé", "Teléfono sin confirmar")}
                 </p>
               )}
             </address>
@@ -168,6 +173,7 @@ function LocationDetailPage() {
                 t(
                   "Hours not confirmed for this location yet.",
                   "Heures non confirmées pour cet emplacement.",
+                  "Horario de esta sucursal pendiente de confirmación.",
                 )}
             </p>
 
@@ -177,14 +183,14 @@ function LocationDetailPage() {
                   onClick={openOrderSheet}
                   className="bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 >
-                  {t("Order", "Commander")}
+                  {t("Order", "Commander", "Pedir")}
                 </button>
               ) : isComingSoon ? (
                 <button
                   disabled
                   className="border border-dashed border-border px-5 py-3.5 text-center font-display text-lg uppercase leading-none text-muted-foreground"
                 >
-                  {t("Ordering coming soon", "Commande bientôt disponible")}
+                  {t("Ordering coming soon", "Commande bientôt disponible", "Pedidos próximamente")}
                 </button>
               ) : null}
               {(loc.google.directionsUrl ?? undefined) && (
@@ -194,7 +200,7 @@ function LocationDetailPage() {
                   rel="noreferrer"
                   className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
                 >
-                  {t("Directions", "Itinéraire")}
+                  {t("Directions", "Itinéraire", "Cómo llegar")}
                   <ExternalLink className="h-3.5 w-3.5" />
                 </a>
               )}
@@ -286,7 +292,11 @@ function LocationDetailPage() {
           <div className="border border-border">
             {loc.google.embedUrl ? (
               <iframe
-                title={t(`Map to ${loc.neighborhood}`, `Carte vers ${loc.neighborhood}`)}
+                title={t(
+                  `Map to ${loc.neighborhood}`,
+                  `Carte vers ${loc.neighborhood}`,
+                  `Mapa de ${loc.neighborhood}`,
+                )}
                 src={loc.google.embedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
@@ -297,6 +307,7 @@ function LocationDetailPage() {
                 {t(
                   "Map not available for this location yet.",
                   "Carte non disponible pour cet emplacement.",
+                  "El mapa de esta sucursal aún no está disponible.",
                 )}
               </div>
             )}

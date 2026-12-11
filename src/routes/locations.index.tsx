@@ -41,27 +41,28 @@ function LocationsPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Our locations", "Nos emplacements")}
+          {t("Our locations", "Nos emplacements", "Nuestras sucursales")}
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
             `${openLocations.length} open, ${comingSoonLocations.length} coming soon, ${pastLocations.length} part of our story.`,
             `${openLocations.length} ouverts, ${comingSoonLocations.length} bientôt ouverts, ${pastLocations.length} dans notre histoire.`,
+            `${openLocations.length} abiertas, ${comingSoonLocations.length} próximas aperturas, ${pastLocations.length} anteriores.`,
           )}
         </p>
 
         <Section
-          title={t("Open now", "Ouverts")}
+          title={t("Open locations", "Emplacements ouverts", "Sucursales abiertas")}
           locations={openLocations}
           badgeClass="border-primary text-primary"
         />
         <Section
-          title={t("Coming soon", "Bientôt ouvert")}
+          title={t("Coming soon", "Bientôt ouvert", "Próximamente")}
           locations={comingSoonLocations}
           badgeClass="border-accent text-accent"
         />
         <Section
-          title={t("Past locations", "Anciens emplacements")}
+          title={t("Past locations", "Anciens emplacements", "Sucursales anteriores")}
           locations={pastLocations}
           badgeClass="border-border text-muted-foreground"
         />
@@ -99,10 +100,10 @@ function Section({
                 className={`shrink-0 border px-2 py-0.5 text-[0.55rem] font-bold uppercase tracking-widest ${badgeClass}`}
               >
                 {l.lifecycleStatus === "open"
-                  ? t("Open", "Ouvert")
+                  ? t("Open", "Ouvert", "Abierta")
                   : l.lifecycleStatus === "coming_soon"
-                    ? t("Coming soon", "Bientôt")
-                    : t("Closed", "Fermé")}
+                    ? t("Coming soon", "Bientôt", "Próximamente")
+                    : t("Closed", "Fermé", "Cerrada")}
               </span>
             </div>
             <p className="mt-2 flex items-start gap-2 text-sm text-muted-foreground">
@@ -117,8 +118,8 @@ function Section({
               className="mt-3 inline-block border border-border px-4 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
             >
               {canOrder(l)
-                ? t("Order / details", "Commander / détails")
-                : t("View details", "Voir les détails")}
+                ? t("Order / details", "Commander / détails", "Pedir o ver detalles")
+                : t("View details", "Voir les détails", "Ver detalles")}
             </Link>
           </li>
         ))}
