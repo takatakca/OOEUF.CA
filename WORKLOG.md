@@ -2,6 +2,8 @@
 
 Format: `YYYY-MM-DD | agent | branch → PR | status | what | next step`
 
+2026-12-11 | ChatGPT 00:22 EST | clone/pppmtl-structure → PR #2 | blocked: Matt approvals + production access/health | CI 48706806158 on b94494264554761e8547455f15ddef41dbfb974e completed SUCCESS 2/2; public ooeuf.ca indexed today remains breakfast/multibrand with 6241 boul. Léger, mismatched phone and shared Clover /online-ordering/6280; direct curl DNS code 6/HTTP 000 for root, /healthz and catalog; no origin SHA; browser Coolify tab access blocked originating context; handoff commit f53225f8e5adc2fdc3eea0a56881fb221fd77392 | Matt: menu v3, pricing, official photos/logo, location/phone/hours, merchant mappings; authorized Coolify/PG and rollback/read-only live verification; do NOT merge, deploy, reset, email
+
 2026-12-10 | ChatGPT 22:32 HNE | clone/pppmtl-structure → PR #2 | blocked: Matt approvals, production health + Coolify proof | Re-read GitHub+Drive; CI 48686071843 on 88fec9ab completed SUCCESS (2/2); public site still breakfast + multibrand menu, 6241 boul. Léger, divergent contact and shared Clover link; /healthz inaccessible by web and curl DNS code 6/HTTP 000, NO current HTTP status or LIVE SHA; handoff updated at 0a59db551d6c71ac96441f5c42fb57eaceaeb806 | Matt validates menu/prices, identity, official assets and merchant IDs; authorized staging, rollback and true production /healthz then controlled server check; no merge/deploy/external mail
 
 
