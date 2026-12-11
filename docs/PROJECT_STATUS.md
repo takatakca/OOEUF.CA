@@ -1,5 +1,13 @@
 # Project status
 
+## 2026-12-10 — OOEuf storefront checks on PR #2
+
+- The storefront now uses the 12 OOEuf mappings for typed and voice queries, suggestions, direct product links, offers, favourites, saved baskets and reorders. The web and mobile checkout entry points reject off-menu lines, mixed baskets and unpublished restaurants before an order is created. Internal lookups remain available to the shared engine.
+- The location selector, header, footer and mobile navigation distinguish an open restaurant from an orderable restaurant. Saint-Léonard has no direct menu. Its page no longer suggests a pickup or provider link for NDG. The OOEuf `/llms.txt` lists its two registered locations and publishes order and menu links only for NDG. Spanish search and location controls have been corrected. A complete translation review remains open.
+- [Photo review](OOEUF-PHOTO-REVIEW.md) covers the 12 stored thumbnails and file pairs only. The other session reported progress on Big Matt in Drive. No conclusion on Canva designs or owner approval follows from these local images.
+- The [release and rollback plan](DEPLOYMENT.md) is proposed. The operator must still identify the target, verify an isolated restore and rehearse a rollback. The October 29 snapshot, static store flags and local responses cannot confirm current business data or live order readiness.
+- The shared MontrealHub mobile catalogue still carries a directory of 16 brands and three kitchens by design (see [contract tests](../src/lib/mobile/__tests__/mobile-api.test.ts)). The 12 item records are separate from that directory. Confirm its intended audience before changing the shared mobile contract. The raw public Clover inventory route supports snapshot refresh and was not called. No merchant data, image or live service was changed.
+
 Verified locally (2026-12-06): `tsc --noEmit` 0 errors · `eslint .` 0 errors (21 pre-existing style warnings) · `vitest run` 288 passed, 14 skipped · `vite build` OK.
 
 NOT verified: no deployment, no live server-side check, no Clover write, no real order. Nothing here proves the site is live.
