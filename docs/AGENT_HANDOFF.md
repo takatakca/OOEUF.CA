@@ -620,3 +620,8 @@ Re-read GitHub handoff/worklog/task queue and Google Drive matrix/journal. Run 4
 - Live legal/return pages are not OOEUF-approved: /terms and /privacy 404; /privacy.html and /data-deletion.html are MontrealHub/BMBD pages; app-return deep link is montrealhub://orders, not candidate montrealhub://order/<id>. /track and location metadata/body retain BMBD labels.
 - BMBD PR #64 test-only checkout proof is being advanced by another thread; no duplicate test changes here. PR #65 terms draft and #62/#63 metadata drafts remain unapproved.
 - NO-GO. Owner/legal approvals, fresh read-only Clover merchant/location export, canonical host decision, app-scoped Coolify operator action and exact-SHA production proof remain outstanding. No merge, deployment, order, payment, email, external send, reset, logout, disconnect or production mutation.
+
+
+## 2026-12-14 — Clover live-feed 503 recheck
+
+Fresh GET `/api/public/clover-menu` on both `ooeuf.on2go.ca` and `ooeuf.ca` returns HTTP 503 with `Live Clover menu unavailable`. The shared route fails closed if the complete items, modifier_groups or categories read is unavailable; the public response does not identify which read/config failed. The public mobile catalogue response was generated at 09:13:04 UTC but exceeds the 1 MB extraction cap, so checkout flags/parity were not claimed. GET /checkout on apex and alias shows empty-cart BMBD metadata only; no checkout/payment interaction performed. Current live menu visibility must not be treated as live Clover availability. Operator read-only Clover diagnosis/export is a P0 dependency.
