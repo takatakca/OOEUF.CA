@@ -170,5 +170,4 @@ describe("O’oeuf public catalogue", () => {
       brand.kitchens.find((kitchen) => kitchen.kitchen === "st-leonard")?.orderLinks ?? [];
     expect(saintLeonardLinks.every((link) => !link.live)).toBe(true);
   });
-
 });
