@@ -151,14 +151,14 @@ function pppHead() {
       {
         name: "description",
         content:
-          "Order O’oeuf déjeuner (Notre-Dame-de-Grâce) for pickup or delivery. Burgers, hot dogs, poutine, trios and combos, O’oeuf Rewards and gift cards.",
+          "Explore O’oeuf déjeuner in Notre-Dame-de-Grâce: menu, restaurant details and available ordering options.",
       },
       { name: "author", content: "O’oeuf déjeuner" },
       { property: "og:title", content: "O’oeuf déjeuner NDG | Burgers, Hot-dogs & Poutine" },
       {
         property: "og:description",
         content:
-          "Order pickup or delivery from 6280 Av. Somerled, Notre-Dame-de-Grâce, and earn O’oeuf Rewards.",
+          "Explore the O’oeuf menu and check available ordering options at 6280 Av. Somerled, Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
