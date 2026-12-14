@@ -1,3 +1,17 @@
+## 2026-12-14 — OOEUF NDG refill successor: second-pass verification
+
+- Main SHA 1d12d0b73f9d42d66493e1827f8a72277ba74654; PR #2 OPEN/DRAFT/UNMERGED; branche candidate clone/pppmtl-structure HEAD 13b15770c4801cdb8c294e6b16deffb253c160b5 avant ces notes.
+- Exact-head Actions 49301195338 SUCCESS 2/2; Nitro/TS/lint/tests et PostgreSQL isolé verts. Aucun artefact ni workflow deploy; CI n’est pas preuve de production.
+- Home OOEUF: NDG 6280 av. Somerled H3X 2B6, 450-999-4999, 11–23, compteur 193; /menu 17 catégories / 196 produits. Incohérence 193/196 maintenue.
+- Uber Eats NDG H4B 2V5 / 16:30–03:15 vs master/home H3X 2B6 / 11–23; disponibilité selon adresse. DoorDash 34525477 inactif malgré le lien.
+- PPP page marque NDG 16–03; carte, /locations et /track gardent des restes BMBD. Portes d’approbation owner/SEO.
+- GET Clover historiquement 503, corps `Live Clover menu unavailable`; lecteur actuel inaccessible, pas une preuve de 503 Coolify. Diagnostic opérateur GET nécessaire.
+- Drive indisponible ici: aucun connecteur exposé, recherche/listing Library vide; statut antérieur `DISABLED_BY_ADMIN / NOT_AVAILABLE`, `installed=false`; aucune synchronisation revendiquée.
+- Restant: décisions owner menu/lieux/téléphone/heures/canonical/legal/providers; preuves Clover IDs/collections; Coolify target/topology, PostgreSQL, backup/restore/rollback, staging et SHA+digest; SEO live, sécurité live, accessibilité et performances complètes.
+- NON FINALISÉ / NO-GO LIVE. Aucun changement app/production/Coolify/Clover/provider/DB/DNS/secret/commande/paiement/email/deploy.
+
+---
+
 # Project status
 
 ## 2026-12-10 — OOEuf storefront checks on PR #2

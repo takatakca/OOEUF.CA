@@ -140,3 +140,25 @@ Rapport détaillé : [OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md](OOEUF-NDG-SUCC
 7. Après décisions : logo/photos validés, réseaux/rating/Skip/Birdeye confirmés; audits accessibilité et performances réels.
 
 Aucune commande, panier, paiement, achat, email, merge, rebase, deployment, écriture Clover/merchant, Coolify, DB, DNS, secret ou action sur `inntime.ca` n'a été effectué. Drive n'a pas été synchronisé : aucun connecteur Drive disponible dans cette session et recherche Library sans résultat.
+
+## 2026-12-14 — refill successor second-pass additions (18 read-only cycles)
+
+**État observé avant cette mise à jour documentaire:**
+- PR #2 OPEN/DRAFT/UNMERGED; HEAD exact 13b15770c4801cdb8c294e6b16deffb253c160b5; main 1d12d0b73f9d42d66493e1827f8a72277ba74654; diverged 160 ahead / 1 behind.
+- Actions run 49301195338, SHA exact, COMPLETED/SUCCESS 2/2; jobs 151693959617 et 151693960159, toutes étapes succès; aucun artefact ou workflow deploy.
+- Home: 6280 av. Somerled H3X 2B6, 450-999-4999, 11–23, compteur 193; /menu 17 catégories / 196. Uber H4B 2V5 / 16:30–03:15; DoorDash 34525477 inactif malgré le lien.
+- PPP page NDG 16–03 contredit master/home 11–23. Carte / locations / track ont encore labels BMBD. Pas de correction par déduction.
+- Source security: HMAC receipt/header helper; webhook replay process-local. Aucun live header, pen test, ou test a11y/performance complet.
+- GET public Clover antérieur: HTTP 503, corps exact `Live Clover menu unavailable`; lecteur actuel `URL https://ooeuf.ca/api/public/clover-menu is not accessible via this tool.`. Ce n’est pas un échec Coolify confirmé. PARK jusqu’au diagnostic autorisé.
+- Google Drive non accessible ici; statut déjà consigné `DISABLED_BY_ADMIN / NOT_AVAILABLE`, `installed=false`; pas de sync.
+
+**Décisions requises, dans l’ordre; aucune autorisation implicite:**
+1. Matt approuve proposition/menu et réconciliation 12 / 175 / 193 / 195 / 196 / 198, IDs Clover, modificateurs, écarts de prix et offres téléphone.
+2. Matt confirme succursales, adresse/téléphone/heures NDG, host ooeuf.ca vs alias, et incohérence de l’horaire 16–03 sur la page PPP.
+3. Opérateur marchand fournit lecture seule Clover fraîche pour items, modifier_groups, categories, IDs merchant/location et disponibilité; aucun secret ni write.
+4. Matt/opérateur confirme identité/adresse/postal code/heures/disponibilité Uber par adresse et propriété/inactivité DoorDash 34525477.
+5. Réviseur juridique approuve Terms/Privacy, rétention/suppression/SLA et contrat app-return.
+6. Opérateur/admin Coolify fournit app/env/topologie, GET /healthz 200 non transactionnel avec SHA 40 caractères et digest indépendant, PostgreSQL, backup, restore/rollback isolés et staging. Pas de déploiement sans accord séparé.
+7. Après décisions, SEO vérifie canonical/robots/sitemap/schema/NAP et retire branding BMBD seulement avec accord; mener tests clavier/lecteur écran/contraste, appareils et LCP/INP/CLS.
+
+Aucune tâche ci-dessus n’est autorisée par cette file. Aucun write applicatif/provider/production, achat, commande, paiement, secret, restart Coolify, deploy, deletion, email, merge ou travail sur un autre projet.

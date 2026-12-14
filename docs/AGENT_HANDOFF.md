@@ -1,3 +1,18 @@
+## 2026-12-14 — OOEUF NDG refill successor (18 fresh read-only cycles; NON FINALISÉ)
+
+- Claim enregistré dans WORKLOG.md au commit c56cff93769a7667c3af8ebb48e16dd838a82116; continuation distincte du rapport précédent de 13 cycles.
+- Avant mise à jour documentaire: main 1d12d0b73f9d42d66493e1827f8a72277ba74654; PR #2 OPEN/DRAFT/UNMERGED/mergeable; clone/pppmtl-structure HEAD 13b15770c4801cdb8c294e6b16deffb253c160b5; compare DIVERGED 160 ahead / 1 behind; merge-base 951a289e70a2dac824338b0ed9d4fe3630d5bef5.
+- CI exact-head 49301195338: COMPLETED/SUCCESS, 2/2, toutes étapes vertes. CI seulement; aucun artifact et aucun pipeline de déploiement.
+- Home OOEUF: NDG 6280 Somerled H3X 2B6, 450-999-4999, 11–23, 193 items; /menu 17 catégories /196. Uber H4B 2V5 et 16:30–03:15; DoorDash 34525477 inactif malgré lien.
+- PPP page signale 16–03; home/master 11–23. /locations, /track et Maps conservent les labels Bin Molle & Bin Dure/BMBD. Décision Matt/SEO requise.
+- Source-only security: HMAC receipt, headers helper; replay webhook process-local non durable. Aucun test live de headers, penetration, axe/WAVE, clavier/lecteur écran, Lighthouse ou CWV.
+- Clover: ancien GET public HTTP 503, corps exact `Live Clover menu unavailable`; lecteur actuel renvoie `URL https://ooeuf.ca/api/public/clover-menu is not accessible via this tool.`. Ce n’est PAS un Coolify 503 vérifié; stationner pour diagnostic GET autorisé.
+- Drive: recherche/listing Library vide, aucun connecteur Google Drive exposé; état antérieur exact `DISABLED_BY_ADMIN / NOT_AVAILABLE`, `installed=false`. Aucune sync revendiquée.
+- Rapport détaillé: OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md; queue actualisée dans TASK_QUEUE.md. Next: décisions owner et preuves opérateur Clover/Coolify/PostgreSQL/restore/legal/provider. Pas de merge/deploy/commerce/email.
+- Aucun changement app/production/Coolify/marchand/catalogue/DB/DNS/secret. NO-GO / NON FINALISÉ.
+
+---
+
 ## 2026-12-14 ~03:31 EST — clôture de la reprise OOEUF NDG (3 cycles terminés)
 
 ### SHA, publications et CI suivies jusqu'au résultat
