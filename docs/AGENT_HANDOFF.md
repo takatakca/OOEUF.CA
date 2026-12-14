@@ -625,3 +625,29 @@ Re-read GitHub handoff/worklog/task queue and Google Drive matrix/journal. Run 4
 ## 2026-12-14 — Clover live-feed 503 recheck
 
 Fresh GET `/api/public/clover-menu` on both `ooeuf.on2go.ca` and `ooeuf.ca` returns HTTP 503 with `Live Clover menu unavailable`. The shared route fails closed if the complete items, modifier_groups or categories read is unavailable; the public response does not identify which read/config failed. The public mobile catalogue response was generated at 09:13:04 UTC but exceeds the 1 MB extraction cap, so checkout flags/parity were not claimed. GET /checkout on apex and alias shows empty-cart BMBD metadata only; no checkout/payment interaction performed. Current live menu visibility must not be treated as live Clover availability. Operator read-only Clover diagnosis/export is a P0 dependency.
+
+## 2026-12-14 04:33 EST — successor ÉCRAN 1 recheck (fresh live evidence)
+
+### GitHub and exact-head CI
+
+- PR #2 remains OPEN / DRAFT / UNMERGED on `clone/pppmtl-structure`; exact HEAD before this documentation checkpoint: `c726d8ca73fd97d66fc00a3f7f9533e79ec2b122`. `main` is `1d12d0b73f9d42d66493e1827f8a72277ba74654`; compare is DIVERGED, 140 commits ahead / 1 behind. No rebase or merge.
+- Exact-head run [49252098119](https://github.com/takatakca/OOEUF.CA/actions/runs/49252098119) is COMPLETED / SUCCESS, 2/2 jobs: Typecheck/lint/tests/server build and PostgreSQL schema/tenant-isolation. All reported steps succeeded. Artifact inventory is empty. This is CI evidence only, not a build artifact, Coolify release or production proof.
+- The exact-head repository tree has 546 entries and only `.github/workflows/ci.yml`; no deployment workflow, Dockerfile or Compose file was found. The release-health scripts are checks, not deployment automation.
+
+### Fresh public production reads (GET only; 2026-12-14 ~04:33 EST)
+
+- `https://ooeuf.ca/healthz` and `https://ooeuf.on2go.ca/healthz` both returned JSON `{"status":"ok","service":"bmbd","commit":"2d547be0f50e200a4da926d0d208ee5696ef772a"}`. This is the shared BMBD service identity, not the OOEUF PR candidate SHA.
+- `GET /api/public/clover-menu` returned HTTP 503 on both `ooeuf.ca` and `ooeuf.on2go.ca`. The public route is unavailable; this audit did not access Clover credentials, logs or merchant data and cannot identify which upstream collection (items, modifier_groups or categories) failed.
+- `GET /terms` and `/privacy` on the apex returned HTTP 404. `/privacy.html` is a MontrealHub / Bin Molle & Bin Dure policy with `index, follow`; `/data-deletion.html` is a MontrealHub / BMBD page that states a 30-day deletion process via support email (mailbox/SLA not verified); `/app-return.html` is a MontrealHub page with `noindex,nofollow` and `montrealhub://orders`, not the OOEUF candidate `montrealhub://order/<id>` contract.
+- Public homepage still advertises 193 menu items, NDG and Saint-Léonard, rewards and online gift-card purchase as not yet active, and a BMBD support call-to-action. `/locations`, `/track` and empty-cart `/checkout` metadata still carry BMBD titles/branding. These are content checks only; no cart, form, order or payment interaction occurred.
+- The apex homepage is self-canonical at `https://ooeuf.ca/`. No canonical/redirect change was made; the owner/SEO host decision remains open.
+
+### Remaining release blockers
+
+1. Authorized operator must diagnose the three required Clover reads in read-only mode and provide a fresh export for item IDs, groups/options, availability, merchant ID and location ID. The public 503 must be resolved before claiming live menu availability.
+2. Owner must approve the actual online menu, the 196-row current shared-service crosswalk versus the historical 198/195 master and the 175-item candidate, 11 unresolved standalone mappings, price/modifier exceptions, phone-only promotions and excluded Chef's Bowls. No catalogue or price inference is authorized.
+3. Owner/SEO must confirm canonical host, locations, public brand copy, contact details and marketplace ownership/availability. Existing BMBD labels and third-party listings are not silently corrected.
+4. Qualified legal/owner review must supply approved OOEUF Terms, Privacy and deletion content/contact/SLA; mobile owner must approve the native app scheme and order-return contract. Current published legal/return pages are not OOEUF-approved.
+5. Operator/admin must identify the exact Coolify app/environment/topology and authorized staging host; prove isolated PostgreSQL, backup restore, rollback, worker isolation, artifact digest and exact-SHA production verification. No secret value is requested or stored in chat.
+
+Safety: no login/logout, email or external send, purchase, order, payment, Clover/provider write, customer-data access, production DB access, secret read, reset, disconnect, merge, deployment, DNS change or action on `inntime.ca`. Verdict remains NO-GO / LIVE not certified.

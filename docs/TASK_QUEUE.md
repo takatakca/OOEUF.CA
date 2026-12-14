@@ -79,3 +79,18 @@
 - [ ] Operator: investigate Clover configuration/upstream items, modifier_groups and categories read-only; supply a fresh authorized export/API result, then prove all three reads return complete 200 collections. Do not write Clover or initiate checkout.
 - [ ] Owner/legal/operator gates remain: 11 unmapped items, Poutine Steak +1.44 $, cake modifiers, phone-only offers, location IDs, canonical host, legal approval and app-return deep-link contract.
 - No merge, deployment, secret read, email, external send, purchase, order, payment, reset, logout, disconnect or production mutation.
+
+
+## Cycle 6 — successor fresh LIVE / CI verification — 2026-12-14 ~04:33 EST
+
+- [x] Re-read PR #2 and current branch notes at exact HEAD `c726d8ca73fd97d66fc00a3f7f9533e79ec2b122`; PR remains OPEN/DRAFT/UNMERGED. `main` `1d12d0b73f9d42d66493e1827f8a72277ba74654`; branch DIVERGED, 140 ahead / 1 behind.
+- [x] Exact-head Actions run `49252098119` COMPLETED/SUCCESS, 2/2 jobs (quality/build and PostgreSQL isolation). No artifacts; this workflow does not deploy.
+- [x] Read-only public GET: apex and ON2GO alias `/healthz` both return `status=ok`, `service=bmbd`, commit `2d547be0f50e200a4da926d0d208ee5696ef772a` (shared BMBD service; not OOEUF candidate SHA).
+- [x] Read-only public GET: `/api/public/clover-menu` HTTP 503 on apex and alias. The failing upstream among items, modifier_groups and categories is not exposed; operator read-only diagnosis/export is required.
+- [x] Read-only public GET: apex `/terms` and `/privacy` 404; `/privacy.html`, `/data-deletion.html`, `/app-return.html` are MontrealHub/BMBD pages. App-return uses `montrealhub://orders`, unlike candidate `montrealhub://order/<id>`. `/locations`, `/track` and `/checkout` metadata retain BMBD labels.
+- [x] Homepage still announces 193 menu items; rewards and online gift-card purchase remain unavailable. No cart, form, order, checkout or payment interaction.
+- [ ] Operator: read-only Clover diagnosis and fresh complete items/groups/options/categories export plus merchant/location IDs; no Clover writes.
+- [ ] Owner/SEO: approve menu scope, row-level 196 vs 198/195/175 reconciliation, unresolved mappings and price/modifier exceptions, canonical host, location/contact facts and provider links.
+- [ ] Owner/legal: approve OOEUF Terms/Privacy/deletion process and support contact/SLA; mobile owner approves app-return scheme/contract.
+- [ ] Operator/admin: authorized Coolify app/environment and staging target, isolated PostgreSQL/worker proof, backup/restore/rollback, artifact digest and exact-SHA release proof.
+- No merge, deployment, purchase, order, payment, email/external send, secret read, reset, logout, disconnect, production database access, Clover/provider mutation or action on `inntime.ca`.

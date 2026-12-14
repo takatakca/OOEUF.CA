@@ -44,3 +44,12 @@ Repeat these checks on the approved staging host and, only after a separately au
 ### If verification fails
 
 Hold staging promotion. If traffic has already switched, the authorized operator should isolate the candidate and its workers, preserve evidence and restore the recorded traffic route, compatible artifact and configuration. Verify the baseline again, including its original revision, service responses, database connectivity and pending work. Reconcile uncertain payments, prints and dispatches before resuming workers. Never replay jobs blindly. If data compatibility is uncertain, keep ordering paused and escalate to the database owner. Restoring a backup over production can erase newer orders and requires a separate recovery decision and reconciliation.
+
+
+## 2026-12-14 ~04:33 EST — fresh successor health / release check
+
+- Fresh GETs to apex `https://ooeuf.ca/healthz` and alias `https://ooeuf.on2go.ca/healthz` returned `status=ok`, `service=bmbd`, commit `2d547be0f50e200a4da926d0d208ee5696ef772a`. This confirms the shared BMBD health endpoint responds; it does not identify the OOEUF PR candidate or prove OOEUF order/database readiness.
+- The public `GET /api/public/clover-menu` now independently returns HTTP 503 on both hosts. The body/source route indicates a fail-closed live inventory path; no upstream-specific failure can be diagnosed from the public response. Operator read-only checks of items, modifier_groups and categories are required.
+- PR #2 candidate HEAD `c726d8ca73fd97d66fc00a3f7f9533e79ec2b122` passes exact-head CI run `49252098119` (2/2 jobs), but has no build artifact. The repository tree contains only the CI workflow and no deploy workflow, Dockerfile or Compose file.
+- No Coolify target, app-scoped operator credential, isolated staging hostname, production PostgreSQL evidence, restore/rollback rehearsal, immutable digest or approved release authorization is available in this audit. No merge/deployment was attempted.
+- The previous 03:30 reader limitation is superseded only for these two current GET checks; it was a tool-access limitation, not proof of server outage. Current verdict remains NO-GO until exact release and server-side behavior are verified.

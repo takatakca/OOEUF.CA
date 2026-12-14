@@ -26,3 +26,12 @@ Exists in code: home, menu, /offers, /rewards, order, contact (copied from pppmt
 - Direct competitor benchmark refreshed from official sites: Allô mon Coco promotes location search, kids' menu, nutrition/allergen information, online takeout/delivery, social channels and gift cards; L'Oeufrier distinguishes breakfast/lunch/kids/beverage menus and promotes location search, online ordering, gift cards and loyalty. See competitor addendum below.
 - Not certified: current production commit/deployment, Coolify/PostgreSQL production configuration, server-side health/order path, branch-specific Clover/provider mapping, a working delivery checkout, approved v3 item/price data, original photo/logo approvals, socials/ratings/Skip/Birdeye, and Hochelaga scope/postal address.
 - Disposition: NON FINALISÉ — do not merge or deploy. No payment, purchase, Clover write, customer order, external message, secret handling or production configuration change was performed.
+
+
+## 2026-12-14 ~04:33 EST — current successor status
+
+- Current PR #2 HEAD before this documentation update: `c726d8ca73fd97d66fc00a3f7f9533e79ec2b122`, OPEN/DRAFT/UNMERGED. Exact-head CI run `49252098119` completed SUCCESS, 2/2 jobs; no artifacts and no deployment workflow.
+- Fresh public health GETs on apex and ON2GO alias identify the shared BMBD service and SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`. This is not proof that the OOEUF candidate is deployed.
+- Fresh public Clover menu GET returns HTTP 503 on both hosts. Legal routes `/terms` and `/privacy` return 404; the published privacy, deletion and app-return pages are BMBD/MontrealHub content, not OOEUF-approved release pages.
+- Homepage still displays 193 items and BMBD support/location metadata remains on public routes. No ordering/payment workflow was exercised.
+- Status: NON FINALISÉ / NO-GO LIVE. Remaining dependencies are owner-approved catalogue/location/canonical/legal/mobile facts, operator read-only Clover export, and authorized isolated staging/Coolify/PostgreSQL/backup/rollback plus exact-SHA/digest release proof. No production changes.
