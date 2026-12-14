@@ -35,3 +35,21 @@ Exists in code: home, menu, /offers, /rewards, order, contact (copied from pppmt
 - Fresh public Clover menu GET returns HTTP 503 on both hosts. Legal routes `/terms` and `/privacy` return 404; the published privacy, deletion and app-return pages are BMBD/MontrealHub content, not OOEUF-approved release pages.
 - Homepage still displays 193 items and BMBD support/location metadata remains on public routes. No ordering/payment workflow was exercised.
 - Status: NON FINALISÉ / NO-GO LIVE. Remaining dependencies are owner-approved catalogue/location/canonical/legal/mobile facts, operator read-only Clover export, and authorized isolated staging/Coolify/PostgreSQL/backup/rollback plus exact-SHA/digest release proof. No production changes.
+
+
+## 2026-12-14 — Successeur OOEUF NDG 9/15 — checkpoint courant (lecture seule)
+
+Rapport complet : [docs/OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md](OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md). File priorisée : [docs/TASK_QUEUE.md](TASK_QUEUE.md).
+
+- Baseline vérifiée avant notes : branche `clone/pppmtl-structure`, PR #2 OPEN/DRAFT/UNMERGED, HEAD `5b604a8f0c067e6d25da4526bdd27f9b064b7914`; main `1d12d0b73f9d42d66493e1827f8a72277ba74654`; comparaison DIVERGED 154 ahead / 1 behind.
+- CI au SHA exact : run `49294399267`, COMPLETED/SUCCESS 2/2; tests/build et job PostgreSQL verts; aucun artifact. Pas de workflow CD, aucun Dockerfile/compose, donc pas de preuve de déploiement ou de release artifact.
+- Vitrine lue aujourd'hui : 193 au compteur accueil; menu public 17 catégories / 196 produits. Deux lieux affichés (NDG et Saint-Léonard), NDG 6280 Av Somerled H3X 2B6, téléphone 450-999-4999, 11 h–23 h; page support « Appeler BMBD », pages /locations et /track encore BMBD/Bin Molle & Bin Dure.
+- Uber Eats NDG affiche H4B 2V5 et 16:30–03:15; livraison non disponible à la lecture, l'éligibilité dépend de l'adresse. DoorDash 34525477 affiche « OOeuf n'est pas actif » alors que le lien homepage reste visible. Aucun compte marchand ni commande touché.
+- Clover : route publique documentée HTTP 503 / `Live Clover menu unavailable` à 09:13 UTC; le lecteur ne permet pas de relire la route machine dans cette passe. La réponse n'identifie pas la collection/config fautive. L'architecture partagée et le health `service=bmbd` ne prouvent pas le SHA OOEUF candidat.
+- Les routes légales / mobile ont des notes antérieures de 404 / contenu MontrealHub/BMBD; la relecture directe actuelle échoue côté inspecteur. Les brouillons candidats restent noindex / non approuvés.
+- Candidat source : headers sécurité partiels, balises SEO et routes robots/sitemap dans le code; focus-visible/reduced-motion et ARIA/alt présents. Aucun en-tête live, test d'accessibilité complet, mesure Lighthouse/PageSpeed ou Core Web Vitals fourni.
+- Dossier Drive non consulté depuis ce workspace : aucun connecteur Drive disponible ici; recherche Library sans résultat. Aucun sync revendiqué.
+
+**État : NON FINALISÉ / NO-GO LIVE.** Les décisions de Matt sur menu/branches/canoniques/plateformes/légal et les preuves opérateur Clover/Coolify/PostgreSQL/restore/rollback restent des portes obligatoires. Ne pas fusionner, déployer ou modifier de données sur la seule base de CI.
+
+Sécurité : aucun code applicatif changé; aucune écriture production/Coolify/Clover/merchant/DB/DNS; pas de secret, panier, commande, paiement, achat, email, merge, rebase, reset ou déconnexion; `inntime.ca` intact.
