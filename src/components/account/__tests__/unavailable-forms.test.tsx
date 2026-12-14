@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it, vi } from "vitest";
 import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
 import { CallbackSheet } from "@/components/support/callback-sheet";
-import { Route as ForgotPasswordRoute } from "@/routes/account_.forgot-password";
+import { ForgotPasswordPage } from "@/components/account/forgot-password-page";
 
 vi.mock("@/context/ppp-store", () => ({
   usePPP: () => ({
@@ -13,7 +13,6 @@ vi.mock("@/context/ppp-store", () => ({
 
 vi.mock("@tanstack/react-router", () => ({
   Link: ({ to, children }: { to: string; children: ReactNode }) => <a href={to}>{children}</a>,
-  createFileRoute: () => (options: unknown) => ({ options }),
 }));
 
 vi.mock("@/components/account/auth-shell", () => ({
@@ -54,8 +53,7 @@ describe("unavailable services do not solicit personal data", () => {
   });
 
   it("does not request an email for account recovery while accounts are disabled", () => {
-    const Page = ForgotPasswordRoute.options.component!;
-    const html = renderToStaticMarkup(<Page />);
+    const html = renderToStaticMarkup(<ForgotPasswordPage />);
     expect(html).toContain("Récupération de compte indisponible");
     expect(html).not.toMatch(/<input|<form|type="submit"/);
   });
