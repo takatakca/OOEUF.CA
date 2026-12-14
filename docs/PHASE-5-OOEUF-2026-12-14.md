@@ -93,3 +93,44 @@ NO-GO for 100% LIVE certification. The website is publicly accessible and the ca
 - Aucun nouvel accord propriétaire de menu/positionnement ou approbation d'assets/juridique repéré dans les pièces de projet récentes consultées. Restent : choix explicite de proposition et master-menu v3 (articles, prix, variantes, combos, prix/canaux et disponibilité par lieu); identité, heures, contact et périmètre des lieux; logo/photos/droits; mappings marchands Clover/Food Hub/Uber Eats/DoorDash/Skip; textes consommateurs FR/EN et validation juridique/confidentialité; cible Coolify/PostgreSQL, opérateur, secrets injectés par l'opérateur, sauvegarde/restauration isolée, rollback, workers, digest et staging; QA navigateur et preuve indépendante `/healthz` + SHA attendu et validation serveur non transactionnelle.
 - Restrictions : aucun courriel/brouillon, achat, paiement, commande, écriture Clover, donnée client, DNS, Coolify, base ou secret modifié; aucun merge, déploiement ou envoi externe. Verdict : NO-GO pour certification 100 % LIVE.
 - Prochaine étape exacte : Matt approuve explicitement le positionnement et le menu maître v3 avec prix/options/disponibilités par canal et succursale; l'opérateur autorisé fournit la cible Coolify/PostgreSQL et le plan de récupération. Ensuite seulement, alignement source, staging isolé, QA et revue avant toute autorisation distincte de release.
+
+
+## Successeur — contrôle du 2026-12-14 00:22 HNE — NO-GO / NON CERTIFIÉ 100 % LIVE
+
+### État GitHub revalidé
+- Dépôt : https://github.com/takatakca/OOEUF.CA ; branche de travail `clone/pppmtl-structure`.
+- Main exact : `1d12d0b73f9d42d66493e1827f8a72277ba74654`.
+- PR #2 : OPEN / DRAFT / UNMERGED, mergeable=true ; HEAD exact avant ce journal : `84fc90e70f83648f9289fd7962b3f9227a34eb37`, base `951a289e70a2dac824338b0ed9d4fe3630d5bef5`, 83 commits, 455 fichiers modifiés. Aucun merge, rebase, synchronisation ou déploiement autorisé/effectué.
+- Actions run `49211941189` sur ce HEAD exact : COMPLETED / SUCCESS, 2/2 jobs. Résultat CI seulement ; aucun certificat de production, Coolify, PostgreSQL LIVE ou SHA servi.
+- Documents de branche relus : `docs/TASK_QUEUE.md`, `docs/DEPLOYMENT.md`, `docs/COMPETITOR-notre-boeuf-de-grace.md`, `docs/PROJECT_STATUS.md`. Les tâches 1–18 et le plan de release restent applicables ; la file exige toujours les décisions Matt/opérateur, ne pas inventer les données ni lancer de mutation.
+
+### Faits publics recontrôlés et réserve d'origine
+- Résultat public indexé de https://ooeuf.ca/ : le titre présente « Déjeuners copieux » à Montréal-Nord et Saint-Léonard ; le menu rendu est très large (ailes/poulet, combos, pizza, sous-marins, poutines, casse-croûte, assiettes, mexicain, pâtes, desserts et breuvages), donc la proposition déjeuner et le catalogue étendu demeurent à réconcilier. Cette capture indexée n'est pas une réponse HTTP directe et ne révèle pas le SHA servi.
+- Contradiction NAP non résolue : la capture publique de la présente vérification affiche Montréal-Nord, 6241 boul. Léger, H1G 6K8, alors que la relève Phase 5 précédente avait relevé NDG, 6280 av. Somerled, H3X 2B6. Le README/COMPANY-INFORMATION et les données candidates citent aussi plusieurs établissements dont Hochelaga. Aucun choix canonique ni correction de production n'est fait sans confirmation du propriétaire et preuve origine/opérateur.
+- Le résultat public montre les items et les prix affichés, mais ne permet pas de certifier le menu maître commercial approuvé, la disponibilité réelle par succursale, les routes Clover ou les intégrations marchandes.
+- Les tentatives précédentes depuis cet environnement vers la racine, `/healthz`, `/api/mobile/v1/catalog`, `/terms` et `/privacy` ont échoué par résolution DNS locale (curl exit 6). Ce constat n'établit pas une panne DNS mondiale ; aucun statut HTTP d'origine, SHA/digest, santé PostgreSQL, sauvegarde/restauration ou chemin de commande serveur n'est prouvé.
+
+### Analyse concurrentielle — contrôle officiel frais
+- Allô mon Coco : FAQ officielle https://allomoncoco.com/foire-aux-questions/ confirme commande web pour cueillette/livraison et cartes-cadeaux physiques/électroniques. Le benchmark précédent documente aussi le menu enfants et les renseignements nutrition/allergènes ; ne pas transposer ces fonctionnalités sans données et approbations OOEUF.
+- L'Oeufrier : page officielle des emplacements https://www.loeufrier.ca/pages/emplacements expose un localisateur et de nombreuses succursales. Le benchmark précédent relève une architecture distincte déjeuner/dîner/enfants/boissons/lève-tôt, commande web, cartes-cadeaux et fidélité.
+- Notre-Boeuf-de-Grâce demeure le benchmark confort-food : commande en ligne et parcours de choix de restaurant avant menu selon le relevé officiel précédent.
+- Opportunités OOEUF priorisées, sans copie concurrente : (1) proposition et menu approuvés cohérents, (2) menu et CTA propres à chaque succursale, (3) disponibilité de commande et destination de paiement réellement vérifiées, (4) clarté des catégories et des services actifs. Enfants, allergènes, cadeaux, fidélité, notes et réseaux sociaux uniquement après preuve et approbation.
+
+### Fait et vérifié dans ce cycle
+- Relecture du journal Phase 5 Drive et des notes de branche citées ci-dessus.
+- Relecture du README, du fichier d'audit LIVE du 11 décembre, du PR #2, du HEAD main et des cinq derniers workflows pertinents.
+- Confirmation de l'état exact PR #2 et du succès CI 2/2 sur le HEAD `84fc90e...`.
+- Rafraîchissement du benchmark direct à partir des pages officielles accessibles.
+- Aucun code applicatif, aucune donnée client, aucun compte marchand, aucun secret, aucune config, aucun DNS, aucune base, aucun achat, paiement, commande, email, brouillon ou envoi externe modifié. Aucun merge ni déploiement.
+
+### Blocages restants — release NO-GO
+1. **Matt / propriétaire :** confirmer le concept de marque (déjeuner vs casse-croûte/all-day), le menu maître v3 complet (articles, prix, variantes, combos, prix par canal et disponibilité par lieu), et la liste officielle des succursales.
+2. **Matt / propriétaire :** arbitrer l'adresse et l'identité NDG/Montréal-Nord, Hochelaga (inclusion et code postal), téléphone, heures, WhatsApp et services réellement actifs. Confirmer les mappings Clover, Uber Eats, DoorDash et Skip par succursale ; ne pas réactiver les liens inactifs/virtuels.
+3. **Matt / créatif :** fournir/approuver le logo officiel, les photos originales et les droits. Dernière matrice connue : 0/12 photos et 0/3 pages logo certifiées.
+4. **Matt + réviseur juridique qualifié :** approuver les textes consommateurs Terms/Privacy FR/EN et les divulgations des fournisseurs de géolocalisation/carte. Aucun texte légal ne doit être inventé.
+5. **Opérateur autorisé :** confirmer cible Coolify, application/environnement, PostgreSQL de production, secret injection par canal sécurisé, isolation staging, sauvegarde et restauration isolée réussie, rollback réversible, workers et digest d'artefact.
+6. **Après seulement :** staging isolé, tests exact-SHA `/healthz`, catalogue, POST non transactionnel `/api/mobile/v1/orders/check` avec `{}` et résultat attendu `valid:false` / `menu_changed`, contrôles DB/schema/tenant en lecture seule, QA navigateur/mobile et rapport horodaté. Une autorisation distincte est nécessaire avant toute release. Ne jamais appeler `/place`, checkout, webhook, impression ou dispatch réel pendant la validation.
+7. **Écart documentaire :** les items 11–13 de TASK_QUEUE et le PROJECT_STATUS conservent des observations publiques plus anciennes ; cet addendum consigne le nouveau conflit sans modifier les faits canoniques ni prétendre résoudre l'identité des établissements.
+
+### Décision
+**NON FINALISÉ — NO-GO pour certification 100 % LIVE.** CI candidate verte ne vaut pas déploiement. Prochaine action utile : obtenir les décisions explicites du propriétaire et les preuves de préparation/récupération de l'opérateur ; ne pas recommencer l'implémentation ni contourner ces portes. Aucun email, brouillon, envoi externe, merge, déploiement, écriture Clover, opération client, paiement ou mutation de production effectué.
