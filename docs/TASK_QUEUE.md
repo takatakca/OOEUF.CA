@@ -162,3 +162,14 @@ Aucune commande, panier, paiement, achat, email, merge, rebase, deployment, écr
 7. Après décisions, SEO vérifie canonical/robots/sitemap/schema/NAP et retire branding BMBD seulement avec accord; mener tests clavier/lecteur écran/contraste, appareils et LCP/INP/CLS.
 
 Aucune tâche ci-dessus n’est autorisée par cette file. Aucun write applicatif/provider/production, achat, commande, paiement, secret, restart Coolify, deploy, deletion, email, merge ou travail sur un autre projet.
+
+
+## 2026-12-14 ~15:15 HNE — delta-check Claude : portes précisées
+
+**Ajout (manquait) — porte 0 : TXT Merchant Center / Search Console d'`ooeuf.ca` (geste Matt).** Absent aux trois passes (13:57, 14:07 et 20:07 UTC ; DNS Google + Cloudflare). Valeur exacte, séquence et retour arrière : Drive « 2026-12-14 08-55 — BIZDEV — PAQUET D'EXÉCUTION PROPRIÉTAIRE », section A ; ne jamais générer d'autre jeton. En bref : Mochahost (Zone Editor, TXT sur `@`, TTL 600, ne rien supprimer) → Search Console (compte `ooeuf.ca@gmail.com`) : VÉRIFIER → Merchant Center 5881528797 : revendiquer le site. Un agent peut ensuite revérifier la propagation (dns.google, Cloudflare).
+
+**Précision — porte de publication (Matt + administrateur).** La production d'ooeuf.ca est le runtime partagé BMBD.CA (`2d547be`). Publier BMBD `main` (aperçu local `3078b9a`) corrige « Appeler BMBD », les titres `/locations`, `/locations/ndg`, `/locations/saint-leonard`, `/track`, `/checkout` et l'écart 193/196. Prérequis consignés par les fils Po Poulet / BMBD : secret Actions de déploiement configuré par l'administrateur, autorisation de Matt, preuve exact-SHA sur les hôtes.
+
+**Restent après publication — à décider, puis à corriger dans BMBD.CA (pas ici) :** itinéraire Maps libellé « Bin Molle & Bin Dure » (`src/config/business.ts`) ; DoorDash 34525477 marqué `live: true` (`src/config/brands.ts`) alors que la fiche est inactive ; `/terms` et `/privacy` 404, pages légales MontrealHub/BMBD (texte OOEUF approuvé requis, Loi 25) ; sitemap avec `/marques` et `/privacy.html` ; lieu « BMBD NDG » de l'API mobile ; titre anglais de `/menu`.
+
+**Inchangé :** Clover 503 (diagnostic opérateur en lecture seule) ; décisions menu, prix, heures, Uber et canonique ; Coolify, PostgreSQL, backup/restore/rollback, staging ; clôture de la ligne GPT-6 « triage CI 49277526083 » par son auteur. Aucune tâche autorisée par cette note.

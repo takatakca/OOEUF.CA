@@ -67,3 +67,12 @@ Rapport complet : [docs/OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md](OOEUF-NDG-SU
 **État : NON FINALISÉ / NO-GO LIVE.** Les décisions de Matt sur menu/branches/canoniques/plateformes/légal et les preuves opérateur Clover/Coolify/PostgreSQL/restore/rollback restent des portes obligatoires. Ne pas fusionner, déployer ou modifier de données sur la seule base de CI.
 
 Sécurité : aucun code applicatif changé; aucune écriture production/Coolify/Clover/merchant/DB/DNS; pas de secret, panier, commande, paiement, achat, email, merge, rebase, reset ou déconnexion; `inntime.ca` intact.
+
+
+## 2026-12-14 ~15:15 HNE — delta-check Claude (Opus 5.5) : site / CI / TXT Merchant Center
+
+- Trois passes en lecture seule, identiques (13:55, 14:07 et 20:07 UTC). Production inchangée : runtime partagé BMBD `2d547be` sur apex/www/alias ; Clover HTTP 503 `Live Clover menu unavailable` ; `/terms` et `/privacy` 404 ; restes BMBD (« Appeler BMBD », titres `/locations`, `/track`, `/checkout`, itinéraire Maps, pages légales MontrealHub, lieu API « BMBD NDG ») ; accueil 193 / menu 196.
+- CI exact-head verte sur toute la série `13b1577` → `3542e7d` ; aucun déploiement.
+- Aperçu local de BMBD `main` `3078b9a` pour ooeuf.ca : une publication réglerait « Appeler OOEUF », les titres OOEUF et l'écart 193/196 ; resteraient l'itinéraire Maps, DoorDash 34525477, le légal, le sitemap, le lieu API et le titre de `/menu`.
+- TXT `google-site-verification` d'ooeuf.ca absent : revendication Merchant Center 5881528797 / Search Console bloquée (geste Matt ; valeur prête dans le paquet BIZDEV du 14 déc. 08:55).
+- NON FINALISÉ / NO-GO LIVE. Aucun changement applicatif, production, Clover, DNS, DB, secret ; aucun courriel, achat, reset.
