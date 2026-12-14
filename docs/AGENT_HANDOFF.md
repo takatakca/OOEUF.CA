@@ -1,3 +1,14 @@
+## 2026-12-14 ~03:24 EST — reprise ChatGPT, cycle 1 (état dépôt / CI / vitrine)
+
+- Dépôt vérifié : `takatakca/OOEUF.CA`, `main` = `1d12d0b73f9d42d66493e1827f8a72277ba74654`; PR [#2](https://github.com/takatakca/OOEUF.CA/pull/2) reste OPEN / DRAFT / UNMERGED / mergeable, base `951a289e70a2dac824338b0ed9d4fe3630d5bef5`, branche `clone/pppmtl-structure`, HEAD contrôlé `6cde040b22f7a456187a33a757d55ee52d69482f`.
+- CI exact-head : [run #103](https://github.com/takatakca/OOEUF.CA/actions/runs/49243761286) sur `6cde040b22f7a456187a33a757d55ee52d69482f` = COMPLETED / SUCCESS, 2/2 jobs et toutes les étapes retournées vertes. Build Nitro, TypeScript, lint, tests sécurité/commande/marque/intégration, migrations et tests PostgreSQL isolés (rôle limité, isolation tenant, paiements atomiques, leases, commandes durables/dispatch) terminés. [#102](https://github.com/takatakca/OOEUF.CA/actions/runs/49243609985) et [#101](https://github.com/takatakca/OOEUF.CA/actions/runs/49243392221) sont aussi SUCCESS sur leurs SHAs respectifs antérieurs; #100 annulée.
+- Lecture publique du 2026-12-14 : accueil OOEUF montre NDG, 6280 av. Somerled, Montréal QC H3X 2B6, téléphone (450) 999-4999 et 193 articles / 17 catégories; deux lieux sont affichés. La vitrine ne révèle pas de SHA de déploiement. Les liens de commande et leurs écarts sont consignés dans le cycle 2 ci-dessous à ajouter après vérification indépendante.
+- Vérification arborescence : le seul workflow Actions du dépôt est `.github/workflows/ci.yml`; aucune pipeline de déploiement GitHub visible. Aucun déploiement/Coolify/PostgreSQL LIVE n'est certifié par la CI ou cette lecture de vitrine.
+- Action utile de ce cycle : état dépôt/PR/CI/vitrine consigné dans cette relève (notes uniquement; aucun code ou paramètre marchand modifié). Aucun merge, déploiement, appel Clover, commande, panier, paiement, achat, e-mail, reset, DNS, secret, base de production ou permission externe.
+- Suite : cycle 2 = relire destinations publiques et barrières de routage; cycle 3 = preuve LIVE/déploiement et blocage Drive. Maintenir PR #2 en brouillon.
+
+---
+
 ## 2026-12-14 ~03:09 EST — reprise OOEUF NDG, trois cycles vérifiés
 
 **Périmètre exact :** `takatakca/OOEUF.CA`, branche `clone/pppmtl-structure`, PR #2 `Clone de pppmtl pour O’oeuf déjeuner`. HEAD code contrôlé : `3d7b86a8a8be7d0ddd7c3966e151c73c035eb7a2`; base PR `951a289e70a2dac824338b0ed9d4fe3630d5bef5`. PR OPEN / DRAFT / UNMERGED / mergeable. Aucun autre dépôt/projet pris en charge.
