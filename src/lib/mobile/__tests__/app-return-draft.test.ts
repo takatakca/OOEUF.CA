@@ -96,6 +96,6 @@ describe("OOEUF legal review drafts", () => {
     expect(html).toContain("TO CONFIRM");
     expect(html).toContain("TO INVENTORY");
     expect(html).toContain("TO REVIEW");
-    expect(html).toContain("no compliance claims");
+    expect(html).toContain("Aucune affirmation de conformité");
   });
 });
