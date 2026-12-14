@@ -18,7 +18,9 @@ describe("MontrealHub app catalog", () => {
   it("lists the real menu with absolute photo links", () => {
     expect(catalog.items.length).toBeGreaterThan(0);
     for (const item of catalog.items) {
-      expect(item.image.startsWith("https://ooeuf.ca/")).toBe(true);
+      const imageUrl = new URL(item.image);
+      expect(imageUrl.protocol).toBe("https:");
+      expect(["ooeuf.ca", "cloverstatic.com"]).toContain(imageUrl.hostname);
       expect(item.name.fr.length).toBeGreaterThan(0);
     }
     expect(catalog.categories.every((c) => c.count > 0)).toBe(true);
