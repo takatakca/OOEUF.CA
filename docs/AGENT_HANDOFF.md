@@ -1,3 +1,28 @@
+## 2026-12-14 ~03:31 EST — clôture de la reprise OOEUF NDG (3 cycles terminés)
+
+### SHA, publications et CI suivies jusqu'au résultat
+
+- Cycle 1 : notes handoff/worklog poussées dans le commit `a749958f07f8efb6f58f792dda90d6961037ed03`; relues sur la branche. CI [#104 / 49244103763](https://github.com/takatakca/OOEUF.CA/actions/runs/49244103763), HEAD exact `a749958f...` : COMPLETED / SUCCESS, 2/2 jobs.
+- Cycle 2 : handoff, worklog et `docs/TASK_QUEUE.md` poussés dans `1c5452d7232d4dfab56ad814006a9be89f2c96cb`; les trois fichiers relus après push. CI [#105 / 49244234787](https://github.com/takatakca/OOEUF.CA/actions/runs/49244234787), HEAD exact `1c5452d7...` : COMPLETED / SUCCESS, 2/2 jobs.
+- Cycle 3 : handoff, worklog et `docs/DEPLOYMENT.md` poussés dans `4c63414321eb8ca84c12cdd37c1bcd7fea84547f`; les trois fichiers relus après push. CI [#106 / 49244343910](https://github.com/takatakca/OOEUF.CA/actions/runs/49244343910), HEAD exact `4c634143...` : COMPLETED / SUCCESS, 2/2 jobs.
+- CI antérieures vérifiées au cours de la reprise : #101 `40291e9d...`, #102 `d6e8f2a1...` et #103 `6cde040b...` toutes COMPLETED / SUCCESS, 2/2 jobs. Run #100 annulé; aucun échec dans les trois runs de cycles.
+- Cette clôture documentaire part du HEAD `4c63414321eb8ca84c12cdd37c1bcd7fea84547f`; aucun code applicatif n'a été modifié pendant ces trois cycles. L'exécution déclenchée par ce commit de clôture doit être lue avant de déclarer la validation CI de ce dernier HEAD.
+
+### Décision finale
+
+**OOEUF NDG reste NON FINALISÉ / NO-GO LIVE.** CI verte = validation de compilation/tests/migrations sur runner; pas une preuve de déploiement. PR #2 reste OPEN / DRAFT / UNMERGED; ne pas merger ni déployer.
+
+Blocages à lever :
+1. Matt/opérateur confirme la bonne fiche Uber, ses heures/postal code, l'ID marchand et la disponibilité par adresse; DoorDash 34525477 reste publiquement inactif bien que la vitrine ait encore le lien.
+2. Résoudre le décalage manifeste 198 / 195 visibles / candidat 175 et approuver les prix, les modificateurs, brochettes, extras et lignes exclues; aucun mapping/prix/Clover n'a été modifié.
+3. Opérateur donne la cible Coolify, topologie partagée/autonome, preuve directe `/healthz` (HTTP + SHA 40 caractères), digest, PostgreSQL, backup/restore et rollback staging isolé. Aucun SHA LIVE vérifié; healthz non accessible via le lecteur.
+4. Google Drive reste **`DISABLED_BY_ADMIN / NOT_AVAILABLE`** (`installed=false`); aucune synchronisation n'a été possible. Nécessite réactivation par l'administrateur.
+5. Matt / réviseur autorisé fournit les approbations identité/coordonnées, identité/menu/photos/logo, mentions légales/confidentialité et mapping marchand avant toute correction ou release.
+
+Aucune commande, aucun panier/checkout, paiement, achat, e-mail, reset, secret, DNS, accès/écriture PostgreSQL de production, API Clover/marchand, merge, déploiement ou action commerciale. `inntime.ca` n'a pas été touché.
+
+---
+
 ## 2026-12-14 ~03:30 EST — reprise ChatGPT, cycle 3 (LIVE / déploiement / Drive)
 
 - Arbre GitHub relu au HEAD précédent : un seul workflow Actions, `.github/workflows/ci.yml`; chemins relatifs au déploiement trouvés uniquement dans `docs/DEPLOYMENT.md`, `docs/ISOLATED-STAGING-TEST-PREP.md` et le vérificateur hors ligne. Aucun workflow de déploiement, Dockerfile, Compose ou configuration Coolify dans l'arbre.
