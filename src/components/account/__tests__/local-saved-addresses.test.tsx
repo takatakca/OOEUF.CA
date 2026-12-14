@@ -42,6 +42,7 @@ function findAction(node: ReactNode, label: string): (() => void) | undefined {
     const action = findAction(child.props.children, label);
     if (action) return action;
   }
+  return undefined;
 }
 
 beforeEach(() => {
