@@ -68,3 +68,14 @@
 - [x] Coordination: BMBD PR #64 is active TEST-ONLY checkout proof (another thread; no duplicate test work). PR #65 terms shell and #62/#63 metadata are drafts; no approval inferred.
 - [ ] Owner/SEO decides canonical host, brand/location copy, current menu and 11 unresolved items, price exceptions and legal facts. Operator/admin provisions app-scoped Coolify credential and executes authorized release with exact-SHA proof. Operator supplies fresh read-only Clover merchant/location inventory. Legal reviewer approves Terms/Privacy and app-return scheme.
 - No merge, deployment, purchase, order, payment, email, external send, reset, logout, disconnect, Clover/merchant/catalogue/price mutation or action on inntime.ca.
+
+
+## Cycle 5 — Clover live-feed and checkout GET — 2026-12-14
+
+- [x] Fresh GET `/api/public/clover-menu` on `ooeuf.on2go.ca` and `ooeuf.ca`: **HTTP 503**, body `Live Clover menu unavailable`. No merchant credentials, server logs or Clover API tokens accessed.
+- [x] Source route `src/routes/api/public/clover-menu.ts` returns 503 if `fetchLiveInventory()` cannot obtain all three complete collections: items, modifier_groups and categories. The public response does not disclose which upstream collection/config failed.
+- [x] GET `/api/mobile/v1/catalog` returned generatedAt `2026-12-14T09:13:04.890Z`; response extraction was capped at 1,000,000 characters, so full catalogue parity and checkout flags remain unverified.
+- [x] GET `/checkout` on apex and alias returned empty-cart state with BMBD metadata; no form/payment control rendered for the empty cart. No click, cart change, POST, order or payment performed.
+- [ ] Operator: investigate Clover configuration/upstream items, modifier_groups and categories read-only; supply a fresh authorized export/API result, then prove all three reads return complete 200 collections. Do not write Clover or initiate checkout.
+- [ ] Owner/legal/operator gates remain: 11 unmapped items, Poutine Steak +1.44 $, cake modifiers, phone-only offers, location IDs, canonical host, legal approval and app-return deep-link contract.
+- No merge, deployment, secret read, email, external send, purchase, order, payment, reset, logout, disconnect or production mutation.
