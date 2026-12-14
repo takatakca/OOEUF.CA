@@ -381,7 +381,11 @@ export function DeliveryDetails({
                 onClick={() => setShowMap(true)}
                 className="justify-self-start border border-border px-3 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
               >
-                {t("Show map with Google Maps", "Afficher la carte avec Google Maps", "Mostrar mapa con Google Maps")}
+                {t(
+                  "Show map with Google Maps",
+                  "Afficher la carte avec Google Maps",
+                  "Mostrar mapa con Google Maps",
+                )}
               </button>
               <p className="text-[0.65rem] text-muted-foreground">
                 {t(

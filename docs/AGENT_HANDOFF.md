@@ -1,5 +1,12 @@
 # Agent handoff
 
+## 2026-12-13 ~22:40 HNE — correction CI du contrôle carte
+
+- Run 49205210750 sur le commit précédent : build Nitro et TypeScript SUCCESS; lint a échoué sur une seule ligne Prettier dans le libellé du bouton Google Maps; les tests ont été ignorés à cause du lint. La suite PostgreSQL était encore en cours au contrôle. Correction de formatage appliquée dans cette passe; le nouveau run doit être vérifié avant de déclarer la validation CI verte.
+- Les contrôles explicites Photon/Komoot, Nominatim et Google Maps restent inchangés. Aucun appel externe, géolocalisation, commande ou paiement n'a été exécuté.
+- Le commit précédent 2ccd7f9 contient les changements fonctionnels et le test SSR; la correction actuelle ne change que le formatage et les notes de relève. Toujours NON FINALISÉ LIVE.
+
+
 ## 2026-12-13 ~22:35 HNE — consentement explicite avant géocodage et carte
 
 - Reprise de la dernière relève : adresses locales déjà traitées dans le commit 8fb8f480 (autosave supprimé; anciennes adresses visibles et supprimables sans compte); HEAD parent de cette passe `9ff5f3e4c8edb4290d29cf04dabe979165f175cd`. PR #2 ouverte/brouillon/non fusionnée. CI 49204685826 sur `9ff5f3e4c8edb4290d29cf04dabe979165f175cd` = COMPLETED/SUCCESS, 2/2 jobs.
