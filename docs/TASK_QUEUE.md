@@ -114,3 +114,29 @@
 - [x] Non-zero store-price variances: Poutine Steak +$1.44; whole cheesecake +$6.58 (modifier-only). No price or row changed.
 - [ ] Operator supplies authorized read-only Clover merchant/location export; owner approves the unresolved 11 rows, three phone-only rows and both price exceptions.
 - No Clover write, data mutation, order, payment, merge, deployment or external message.
+
+
+## 2026-12-14 — Successeur OOEUF NDG 9/15 (13 cycles indépendants, lecture seule)
+
+Rapport détaillé : [OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md](OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md).
+
+- PR #2 demeure OPEN / DRAFT / UNMERGED; HEAD applicatif vérifié avant documentation : `5b604a8f0c067e6d25da4526bdd27f9b064b7914`; `main` : `1d12d0b73f9d42d66493e1827f8a72277ba74654`; compare DIVERGED 154 ahead / 1 behind. Run exact SHA `49294399267` SUCCESS 2/2; aucun artefact; CI seulement.
+- Issues ouvertes : la seule entrée est PR #2; zéro issue distincte. La PR #43 n'a pas été trouvée dans ce dépôt.
+- Vitrine : accueil 193 articles; `/menu` 17 catégories / 196 produits; horaires NDG et SL 11 h–23 h; NDG 6280 av. Somerled H3X 2B6, téléphone 450-999-4999. Rewards et achat de cartes-cadeaux en ligne non actifs; CTA « Appeler BMBD ».
+- Plateformes : Uber Eats NDG H4B 2V5 / 16:30–03:15, « Livraison non disponible » à la lecture mais disponibilité adresse-dépendante; DoorDash 34525477 affiche « OOeuf n'est pas actif » alors que le lien demeure sur le site. Aucun compte marchand modifié.
+- Identité publique : titres `/locations` et `/track` encore Bin Molle & Bin Dure; suivi BMBD Direct; carte Google Maps NDG libellée Bin Molle & Bin Dure. À résoudre après décision Matt/SEO.
+- Clover : dernier GET consigné dans l'audit de routes à 09:13 UTC = HTTP 503, corps exact `Live Clover menu unavailable`; nouvelle lecture directe impossible via l'inspecteur. Ce n'est pas une preuve de 503 Coolify. Opérateur autorisé : diagnostics GET / export des collections items, modifier_groups, categories, présence booléenne des variables et mapping merchant/location sans exposer de secret.
+- SEO / legal / mobile : `/terms` et `/privacy` précédemment notés 404; pages privacy/deletion/app-return publiques antérieurement notées MontrealHub/BMBD; la relecture directe actuelle est inaccessible. Les brouillons du candidat restent explicitement noindex et non approuvés. Décision du propriétaire/legal requise.
+- Candidat source : seul workflow `.github/workflows/ci.yml`; aucun workflow de déploiement, Dockerfile ou compose. Notes du candidat seulement; rien ne prouve la mise en production.
+- Sécurité/accessibilité/performance : code candidat contient nosniff, referrer-policy, SAMEORIGIN, CSP limitée à frame-ancestors, no-store/noindex sur routes privées; CSS focus-visible et prefers-reduced-motion, contrôles ARIA/alt. Aucun test live d'en-têtes, axe/WAVE, clavier/lecteur d'écran, Lighthouse ou LCP/INP/CLS; non certifié.
+
+**À faire — aucun changement autorisé par cette note :**
+1. Matt tranche menu maître, périmètre succursales, offres téléphone, prix/modificateurs et incohérences 12 / 198 / 195 / 196 / 193.
+2. Matt/SEO confirme hôte canonique, identité/horaires/contacts, carte et copies des pages locations/track/support.
+3. Opérateur marchand fournit un export Clover fresh read-only, IDs merchant/location, disponibilités et réponse détaillée aux trois collections; aucun secret, aucune écriture.
+4. Opérateur/admin fournit cible Coolify, topologie, SHA + digest, PostgreSQL, sauvegarde/restauration, rollback et staging isolé; pas de déploiement dans ce cycle.
+5. Matt/merchant confirme l'état et la correspondance Uber Eats / DoorDash avant correction des liens; pas de modification de fiche ou d'URL.
+6. Propriétaire + réviseur qualifié approuvent Terms, Privacy, suppression et schéma app-return avant publication.
+7. Après décisions : logo/photos validés, réseaux/rating/Skip/Birdeye confirmés; audits accessibilité et performances réels.
+
+Aucune commande, panier, paiement, achat, email, merge, rebase, deployment, écriture Clover/merchant, Coolify, DB, DNS, secret ou action sur `inntime.ca` n'a été effectué. Drive n'a pas été synchronisé : aucun connecteur Drive disponible dans cette session et recherche Library sans résultat.
