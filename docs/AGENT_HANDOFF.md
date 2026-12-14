@@ -672,3 +672,43 @@ Safety: no login/logout, email or external send, purchase, order, payment, Clove
 - All 196 rows have blank `clover_merchant_id` and `clover_location_id`. Only the catering row has a live verification timestamp/source; it is BMBD shared-source visibility, not Clover verification, and the live Clover feed is HTTP 503.
 - Two non-zero store-price variance rows remain: Poutine Steak `+$1.44`; whole cheesecake `+$6.58` (modifier-only mapping, not an approved standalone price). No row or price was changed.
 - This integrity pass confirms the crosswalk is useful as an audit, not an approved live Clover/location mapping. Owner approval and operator export remain mandatory.
+
+
+## 2026-12-14 — successor 9/15 OOEUF NDG — handoff final de cette passe
+
+Rapport à lire en premier : [OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md](OOEUF-NDG-SUCCESSOR-READONLY-2026-12-14.md). La file mise à jour est dans [TASK_QUEUE.md](TASK_QUEUE.md), l'état dans [PROJECT_STATUS.md](PROJECT_STATUS.md).
+
+### Exact état récupéré
+
+- Repo `takatakca/OOEUF.CA`; `main` lu `1d12d0b73f9d42d66493e1827f8a72277ba74654`.
+- PR #2 reste OPEN / DRAFT / UNMERGED sur `clone/pppmtl-structure`; HEAD applicatif de la passe `5b604a8f0c067e6d25da4526bdd27f9b064b7914`, parent `a3d80574b1d813e97516b22a002535311a7f08fd`. Compare DIVERGED 154 ahead / 1 behind, merge-base `951a289e70a2dac824338b0ed9d4fe3630d5bef5`.
+- Run exact-head `49294399267` SUCCESS 2/2 au SHA `5b604a8f0c067e6d25da4526bdd27f9b064b7914`, sans artifact. La seule workflow est `.github/workflows/ci.yml`; aucun CD workflow, Dockerfile ou compose trouvé.
+- Issues ouvertes : aucune issue distincte de PR #2. PR #43 non trouvée dans ce dépôt.
+- Cette session a ajouté seulement des notes de continuité sur la branche PR : claim WORKLOG commit `c2666be338937d0177ae7d0fd5d97b8c28129a59`; rapport `1c3884d0bb1f803ec0d704cced142dfc644ce672`; TASK_QUEUE `2238a738b81786fe3d608b06fb9b14d8d32e8f91`; PROJECT_STATUS `c5d4520f88d9a2b94759636102239402b77a5fb7`. Aucune source applicative modifiée.
+
+### Vérifié aujourd'hui sur la vitrine publique
+
+- Accueil : 193 articles, NDG/SL affichés, adresse et téléphone NDG cohérents avec le master (6280 Somerled H3X 2B6; 450-999-4999); 11 h–23 h affiché dans le pied de page pour NDG et SL. Reward/gift-card online non disponibles; aperçu app marqué démo; support « Appeler BMBD ».
+- Menu : 17 catégories / 196 produits. Le compteur accueil 193 n'est pas égal au total menu 196; à rapprocher avec le crosswalk 196 (193 commandables + 3 téléphone seulement). Pas d'action panier.
+- Uber Eats NDG affiche H4B 2V5 et 16:30–03:15; « Livraison non disponible » à la lecture, FAQ dépendant de l'adresse. DoorDash 34525477 affiche « OOeuf n'est pas actif » alors que le lien est visible sur l'accueil. Candidate marque DD `live:false`; ne pas considérer candidate comme live.
+- `/locations` et `/track` ont encore les titres Bin Molle & Bin Dure; la carte NDG nomme aussi Bin Molle & Bin Dure; le suivi offre BMBD Direct.
+- Dernier 503 Clover consigné : HTTP 503, corps `Live Clover menu unavailable` (14-12 09:13 UTC). Nouvelle ouverture directe de l'endpoint a échoué côté lecteur web : `URL https://ooeuf.ca/api/public/clover-menu is not accessible via this tool.` Ne pas en déduire un 503 actuel ou une panne Coolify. /healthz, /terms, /privacy, /robots.txt et /sitemap.xml aussi non vérifiables par l'inspecteur dans cette passe; notes précédentes enregistrent /terms et /privacy 404 à un contrôle antérieur.
+- Code candidat : en-têtes sécurité défensifs mais CSP helper limité à frame-ancestors; SEO root/preview noindex et route sitemap/robots présentes; focus-visible, reduced-motion, aria/alt trouvés. Aucun test live d'en-têtes, a11y complet, Lighthouse/CWV ou test sur appareils.
+
+### Prochaine action — ne pas décider à la place de Matt
+
+1. Matt approuve le menu de référence, les 12 rails vs les 196/198/195/193 publics/master, les 11 lignes sans item Clover, prix/modificateurs, promos téléphone et bols exclus.
+2. Matt confirme l'identité/étendue des succursales, horaires, téléphone, host canonique, carte et support; propriétaire/SEO tranche les titres/labels BMBD.
+3. Opérateur marchand lit seulement les booléens de présence du token/merchant ID, fait les GET autorisés des collections items / modifier_groups / categories, et fournit export frais avec merchant/location IDs et disponibilité; aucun secret ni write.
+4. Opérateur/admin fournit cible Coolify, SHA + digest, Postgres, sauvegarde/restauration, rollback et preuve de staging isolé. Ne pas fusionner ou déployer sans autorisation expresse et procédure répétable.
+5. Owner/legal approuve Terms/Privacy/suppression/contact/SLA et schéma app-return; réconcilier liens Uber/DD avec les fiches de marchand.
+6. Ensuite seulement : approuver logo/photos, présence sociale/ratings et lancer vrai audit a11y/performance/LCP-INP-CLS.
+
+### Règles de relève
+
+- Reprendre d'abord PR #2, branche et CI par SHA actuel; ces notes/commits font avancer la branche et remplacent l'ancien checkpoint `c726d8c… / 49252098119`.
+- Ne pas rebase/synchroniser les 154 commits de la branche avec main et ne pas fusionner.
+- Un vieux claim `active: triage exact-head CI failure 49277526083` existe toujours plus haut dans WORKLOG; il précède cette passe et pointe vers un ancien HEAD. Ne pas supposer qu'il décrit l'état actuel; le réconcilier seulement dans le cadre du travail proprement assigné, sans réouvrir une correction applicative parallèle.
+- Aucun travail du projet BMBD PR #64/#65 n'a été dupliqué; ne pas faire de changements à BMBD depuis ce handoff.
+- Drive : aucune intégration Drive disponible dans cette session; recherche Library infructueuse. Ne pas prétendre que la note Drive est synchronisée.
+- Verdict : **NON FINALISÉ / NO-GO LIVE**. Aucun email, reset, logout, disconnect, achat, commande, paiement, write Clover/merchant, production/Coolify/DNS/DB, merge, deploy, secret, ni action sur `inntime.ca`.
