@@ -150,6 +150,19 @@ describe("mobile catalog request origin", () => {
     ).toBe("https://dejeuner.ooeuf.ca");
   });
 
+  it("canonicalizes the ON2GO alias and rejects unrecognized preview hosts", () => {
+    expect(
+      requestOrigin(request("http://internal", { "x-forwarded-host": "ooeuf.on2go.ca" })),
+    ).toBe("https://ooeuf.ca");
+    expect(
+      requestOrigin(
+        request("https://ooeuf.ca/api/mobile/v1/catalog", {
+          "x-forwarded-host": "evil.31-220-96-134.sslip.io",
+        }),
+      ),
+    ).toBe("https://ooeuf.ca");
+  });
+
   it("falls back to the default brand when neither host is recognized", () => {
     expect(requestOrigin(request("https://internal.example/api/mobile/v1/catalog"))).toBe(
       "https://ooeuf.ca",
