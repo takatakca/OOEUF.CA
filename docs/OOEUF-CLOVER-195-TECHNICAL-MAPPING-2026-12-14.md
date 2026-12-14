@@ -34,8 +34,8 @@
 | Item-level Clover mappings | 181 | 162 exact + 3 combo aliases + 16 sous-marin size variants |
 | Rows represented only by modifier candidates / no standalone item | 11 | Brochettes, whole cakes, extras and substitution require arbitration |
 | Phone-only display rows | 3 | No Clover item expected |
-| Item-level price matches | 0 | Snapshot vs master store price, including size modifier calculation |
-| Item-level price mismatches | 181 | See Poutine Steak below |
+| Item-level price matches | 180 | Snapshot vs master store price, including size modifier calculation |
+| Item-level price mismatches | 1 | Poutine Steak only; see below |
 
 ### Price and modifier exceptions
 
@@ -90,3 +90,10 @@
 - Allô mon Coco official menu: https://allomoncoco.com/en/menu/ (brunch, eggs Benedict, casseroles, waffles, crêpes/pancakes, light breakfasts, omelets, kids, lunch and beverages).
 - L'Oeufrier official home and location directory: https://www.loeufrier.ca/ and https://www.loeufrier.ca/en/pages/emplacements (46 Quebec locations; NDG and Saint-Léonard listings; breakfast, lunch, kids, gift cards and loyalty).
 - Notre-Boeuf-de-Grâce official home: https://www.notreboeufdegrace.ca/en/home (burger and fast-casual positioning; fresh beef and house-made fries, poutine gravy, sauces and shakes).
+
+
+## Superseding live-count addendum — 2026-12-14
+
+This document remains the historical **195-row baseline** derived from the Drive 198-item master. Fresh production verification found a newer shared BMBD source commit: [BMBD.CA PR #46 merge commit 2d547be](https://github.com/takatakca/BMBD.CA/commit/2d547be0f50e200a4da926d0d208ee5696ef772a), which adds the owner-ordered Clover item `service traiteur NOEL` (ID `7X4NWSHNHSJTM`, store $434.88, platform $521.86). The item is visible on the live OOEUF Family Combos route with an Ajouter control. Current live menu is 196 total (193 commandable + 3 phone-only promotions), from a 199-row shared master. See [the current 196-row crosswalk](OOEUF-CLOVER-LIVE-196-ITEM-MAPPING-2026-12-14.csv) and [public LIVE route audit](OOEUF-PUBLIC-LIVE-ROUTE-AUDIT-2026-12-14.md).
+
+The earlier statement that `service=bmbd` was an identity mismatch is superseded: this SHA belongs to BMBD.CA and the shared BMBD health route intentionally returns `service:"bmbd"`. The live SHA is nevertheless behind BMBD main; no current-main deployment is proven. The current legal/mobile-return and shared-service blockers are recorded in the public route audit.
