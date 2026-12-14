@@ -70,13 +70,13 @@ function pppHomeHead() {
       {
         name: "description",
         content:
-          "Order pickup or delivery from O’oeuf déjeuner in Notre-Dame-de-Grâce, 6280 Av. Somerled. Burgers, hot dogs, poutine and combo deals. Call (450) 999-4999.",
+          "Explore the O’oeuf déjeuner menu and available ordering options in Notre-Dame-de-Grâce, 6280 Av. Somerled. Call (450) 999-4999.",
       },
       { property: "og:title", content: "O’oeuf déjeuner NDG | Burgers · Hot-dogs · Poutine" },
       {
         property: "og:description",
         content:
-          "Voice and text food search, pickup or delivery, combos and O’oeuf Rewards — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Browse the O’oeuf menu, search for dishes and check available ordering options — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
