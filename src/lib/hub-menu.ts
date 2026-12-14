@@ -1,9 +1,8 @@
-import { brandDishIds, DEFAULT_BRAND_ID, getBrand } from "@/config/brands";
 import { categories, menuItems, type MenuItem } from "@/data/menu";
 
-// Membership is explicit. A missing rail or Clover mapping must never expose the shared catalogue.
-const cloverIds = new Set(brandDishIds(getBrand(DEFAULT_BRAND_ID)));
-const hubItems = menuItems.filter((item) => item.cloverItemId && cloverIds.has(item.cloverItemId));
+// The owner-approved storefront uses the full published NDG menu. Featured brand rails are separate;
+// they must not restrict the customer-facing catalogue. A product still needs a real Clover item mapping.
+const hubItems = menuItems.filter((item) => item.cloverItemId);
 const hubSiteIds = new Set(hubItems.map((item) => item.id));
 
 export function isHubItemId(itemId: string): boolean {

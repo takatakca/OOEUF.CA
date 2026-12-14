@@ -9,6 +9,7 @@ import { isHubItemId } from "@/lib/hub-menu";
 import { priceCloverCart } from "@/lib/integration/providers/clover/checkout";
 import { getHubItem, menuRepository } from "@/lib/menu-repository";
 import { menuSearchSuggestions, searchMenu } from "@/lib/search";
+import { menuItems } from "@/data/menu";
 
 const ndg = NDG_LOCATION_ID;
 const other = "loc-saint-leonard";
@@ -16,16 +17,21 @@ const items = menuRepository.getItems(ndg);
 const foreignId = "sous-marin-steak";
 
 describe("O’oeuf public catalogue", () => {
-  it("contains exactly the mapped hub dishes, never the rest of the shared inventory", () => {
-    const expected = brandDishIds(getBrand(DEFAULT_BRAND_ID));
-    expect(expected).toHaveLength(12);
-    expect(items.map((item) => item.cloverItemId).sort()).toEqual([...expected].sort());
+  it("exposes every published NDG menu item with a Clover slot, not only the featured brand rail", () => {
+    const expected = menuItems.filter(
+      (item) => item.cloverItemId && item.isAvailable && item.locationIds.includes(ndg),
+    );
+    expect(brandDishIds(getBrand(DEFAULT_BRAND_ID))).toHaveLength(12);
+    expect(menuItems.filter((item) => item.cloverItemId)).toHaveLength(175);
+    expect(items).toEqual(expected);
+    expect(items.length).toBeGreaterThan(12);
     expect(menuRepository.getItems(null)).toEqual(items);
-    expect(menuRepository.getItem(foreignId)).not.toBeNull();
-    expect(isHubItemId(foreignId)).toBe(false);
-    expect(getHubItem(foreignId)).toBeNull();
-    expect(menuRepository.getModifierGroups(foreignId)).toEqual([]);
-    expect(menuRepository.getRelatedItems(foreignId, ndg)).toEqual([]);
+    expect(isHubItemId("not-a-menu-item")).toBe(false);
+    expect(isHubItemId(foreignId)).toBe(true);
+    const mapped = menuRepository.getItem(foreignId);
+    expect(mapped).not.toBeNull();
+    if (mapped?.isAvailable) expect(getHubItem(foreignId, ndg)).toBe(mapped);
+    else expect(getHubItem(foreignId, ndg)).toBeNull();
     for (const item of items) {
       expect(isHubItemId(item.id)).toBe(true);
       expect(getHubItem(item.id, ndg)).toBe(item);
@@ -53,7 +59,7 @@ describe("O’oeuf public catalogue", () => {
 
   it("limits typed and voice searches, category matches and suggestions to the active menu", () => {
     const categoryIds = new Set(menuRepository.getCategories(ndg).map((c) => c.id));
-    expect(categoryIds).toEqual(new Set(["cat-snack-bar", "cat-fries-poutine"]));
+    expect(categoryIds.size).toBeGreaterThan(2);
     for (const lang of ["en", "fr", "es"] as const) {
       const result = searchMenu("burger", { lang, locationId: ndg });
       expect(result.items.some((item) => item.id === "hamburger")).toBe(true);
@@ -61,7 +67,7 @@ describe("O’oeuf public catalogue", () => {
       expect([...result.categories, ...result.related].every((c) => categoryIds.has(c.id))).toBe(
         true,
       );
-      expect(searchMenu("pizza", { lang, locationId: null }).isEmpty).toBe(true);
+      expect(searchMenu("pizza", { lang, locationId: ndg }).isEmpty).toBe(false);
       expect(searchMenu("poutine", { lang, locationId: other }).isEmpty).toBe(true);
     }
     for (const item of items) {
@@ -95,9 +101,10 @@ describe("O’oeuf public catalogue", () => {
       for (const suggestion of menuSearchSuggestions) {
         const label = suggestion[lang];
         const result = searchMenu(label, { lang, locationId: ndg });
-        expect(result.items.map((i) => i.id).sort(), label).toEqual(
-          expected[suggestion.en]!.sort(),
-        );
+        for (const id of expected[suggestion.en]!) {
+          expect(result.items.some((item) => item.id === id), `${label}: ${id}`).toBe(true);
+        }
+        expect(result.items.every((item) => isHubItemId(item.id))).toBe(true);
       }
     }
   });
@@ -116,8 +123,8 @@ describe("O’oeuf public catalogue", () => {
 
   it("drops a saved sibling product and keeps valid O’oeuf lines unchanged", () => {
     const valid = newLine(getHubItem("hot-dog-toaste")!, 1, "");
-    const foreign = newLine(menuRepository.getItem(foreignId)!, 1, "");
-    expect(reconcileSavedCart([valid, foreign], getHubItem, ndg)).toEqual({
+    const unknown = newLine({ ...items[0]!, id: "not-in-the-menu" }, 1, "");
+    expect(reconcileSavedCart([valid, unknown], getHubItem, ndg)).toEqual({
       lines: [valid],
       removed: 1,
       updated: 0,
