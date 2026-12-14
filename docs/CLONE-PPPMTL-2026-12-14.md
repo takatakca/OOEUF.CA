@@ -17,8 +17,9 @@ de marque, sauf logo/textes/nom, plus les 72 adresses Revenu Québec.
   non écrasés par le clone.
 - Exclus du clone (comme BMBD/Pita) : `QUADRO-HOLDINGS/` (factures/courriels),
   `mobile/`, documents marketing PPP à la racine, workflows de déploiement PPP.
-- Binaires (356 fichiers images) : copiés tels quels de la source par le
-  workflow temporaire `clone-binaries-sync-20261214.yml`, retiré avant fusion.
+- Méthode réelle : branche créée depuis main; binaires et CI non transportables par le connecteur (texte UTF-8 seulement, permission workflows refusée 403) — voir blocage ci-dessous. Le connecteur GitHub ne pousse que du texte
+  UTF-8 et n'a pas la permission workflows (403 vérifié) : les 356 binaires
+  et le fichier CI ne peuvent pas être poussés par cette voie.
 - Aucun déplacement de domaine Coolify, aucun achat, aucun envoi externe.
   Le site live reste servi par l'app bmbd tant que Matt ne décide pas du
   déploiement de ce dépôt.
