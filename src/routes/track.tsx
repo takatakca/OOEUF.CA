@@ -219,6 +219,12 @@ function TrackPage() {
                   {t("Check status", "Vérifier l'état")}
                 </button>
               </form>
+              <p className="mt-3 max-w-xl text-xs text-muted-foreground">
+                {t(
+                  "For privacy, this lookup only shows orders already accessible in this browser or to your signed-in account. The phone number is a filter, not proof of access. Use the browser you ordered from or sign in to the account used at checkout.",
+                  "Pour protéger vos renseignements, cette recherche affiche uniquement les commandes déjà accessibles dans ce navigateur ou à votre compte connecté. Le numéro de téléphone est un filtre, pas une preuve d'accès. Utilisez le navigateur ayant servi à commander ou connectez-vous au compte utilisé au paiement.",
+                )}
+              </p>
 
               {foundOrder && (
                 <div className="mt-6 border border-border bg-card p-5">

@@ -115,6 +115,13 @@ function OrderSupportPage() {
             {t("Find my order", "Trouver ma commande", "Buscar mi pedido")}
           </button>
         </div>
+        <p className="mt-3 text-xs text-muted-foreground">
+          {t(
+            "For privacy, this lookup only shows orders already accessible in this browser or to your signed-in account. The phone number is a filter, not proof of access. Use the browser you ordered from or sign in to the account used at checkout.",
+            "Pour protéger vos renseignements, cette recherche affiche uniquement les commandes déjà accessibles dans ce navigateur ou à votre compte connecté. Le numéro de téléphone est un filtre, pas une preuve d'accès. Utilisez le navigateur ayant servi à commander ou connectez-vous au compte utilisé au paiement.",
+            "Por privacidad, esta búsqueda solo muestra pedidos ya accesibles en este navegador o en su cuenta iniciada. El teléfono es un filtro, no una prueba de acceso. Use el mismo navegador con el que hizo el pedido o inicie sesión en la cuenta utilizada al pagar.",
+          )}
+        </p>
 
         {found && (
           <div className="mt-4 border border-border bg-card p-4">
