@@ -1,5 +1,17 @@
 # Agent handoff
 
+## 2026-12-13 ~22:35 HNE — consentement explicite avant géocodage et carte
+
+- Reprise de la dernière relève : adresses locales déjà traitées dans le commit 8fb8f480 (autosave supprimé; anciennes adresses visibles et supprimables sans compte); HEAD parent de cette passe `9ff5f3e4c8edb4290d29cf04dabe979165f175cd`. PR #2 ouverte/brouillon/non fusionnée. CI 49204685826 sur `9ff5f3e4c8edb4290d29cf04dabe979165f175cd` = COMPLETED/SUCCESS, 2/2 jobs.
+- **Photon/Komoot :** aucune recherche n'est plus déclenchée par la frappe. Le texte saisi n'est envoyé à Photon/Komoot qu'après clic sur « Rechercher des suggestions »; la notice précise les données transmises et la saisie manuelle reste possible.
+- **Nominatim :** le reverse geocoding reste déclenché seulement après clic sur « Me localiser » et autorisation géolocalisation du navigateur; une notice indique que les coordonnées partent à OpenStreetMap/Nominatim.
+- **Google Maps :** l'iframe n'est plus chargée automatiquement dès qu'une adresse est complète. Elle apparaît seulement après clic « Afficher la carte avec Google Maps »; la notice précise que l'adresse est transmise à Google. `referrerPolicy=no-referrer`.
+- **Test ajouté :** rendu SSR hors réseau confirme la présence des actions explicites et l'absence d'iframe/liste de suggestions avant clic. CI du nouveau commit à vérifier. Aucun appel réseau ou géolocalisation effectué.
+- **RESTE :** validation par Matt/réviseur juridique des fournisseurs, finalités, transferts et libellés de confidentialité; vérifier les flux en vrai navigateur uniquement avec approbation et sans envoyer d'adresse personnelle. Les anciennes adresses persistent dans `ppp.session.v1` jusqu'à suppression manuelle ou nettoyage navigateur; aucune TTL. Les textes clients FR/EN restent non approuvés.
+- **Toujours bloqué :** identité/coordonnées/heures/adresses/menu v3/photos/logo/mappings par succursale; Coolify + PostgreSQL staging, restauration/rollback, SHA/digest origin et tests LIVE. PR base `951a289e` alors que ref main lue `1d12d0b7`; aucun merge/rebase sans autorisation.
+- **Restrictions :** aucun email, achat, paiement, commande, envoi externe, lookup, géolocalisation, écriture Clover, secret, reset, DNS/Coolify/DB, plan payant, merge ou déploiement. Verdict NON FINALISÉ LIVE.
+
+
 ## 2026-12-13 — browser-local saved-address controls (following eafe1ade)
 
 - Previous CI 49203781814 on eafe1ade03a5971825c63e8add403370e2a7405a directly verified SUCCESS 2/2. PR #2 draft/unmerged, main directly read as 1d12d0b7.

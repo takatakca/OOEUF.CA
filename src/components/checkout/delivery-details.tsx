@@ -41,32 +41,37 @@ export function DeliveryDetails({
   const [active, setActive] = useState(-1);
   const [locating, setLocating] = useState(false);
   const [locateError, setLocateError] = useState<string | null>(null);
-  const typed = useRef(false);
+  const [searching, setSearching] = useState(false);
+  const [showMap, setShowMap] = useState(false);
+  const searchController = useRef<AbortController | null>(null);
 
-  useEffect(() => setQuery(value.street), [value.street]);
-
-  // Suggestions follow the typing, a little after the last key (fair use of the free service).
   useEffect(() => {
-    if (!typed.current || query.trim().length < 3) {
-      setSuggestions([]);
-      return;
-    }
+    setQuery(value.street);
+    setShowMap(false);
+  }, [value.street, value.city, value.postalCode]);
+
+  // Do not send typed address text to Photon until the customer explicitly asks for suggestions.
+  useEffect(() => () => searchController.current?.abort(), []);
+
+  const requestSuggestions = async () => {
+    if (query.trim().length < 3) return;
+    searchController.current?.abort();
     const controller = new AbortController();
-    const timer = setTimeout(() => {
-      void searchAddresses(query, controller.signal).then((found) => {
-        setSuggestions(found);
-        setActive(-1);
-        setOpen(found.length > 0);
-      });
-    }, 300);
-    return () => {
-      clearTimeout(timer);
-      controller.abort();
-    };
-  }, [query]);
+    searchController.current = controller;
+    setSearching(true);
+    setSuggestions([]);
+    setOpen(false);
+    const found = await searchAddresses(query, controller.signal);
+    if (controller.signal.aborted) return;
+    setSearching(false);
+    setSuggestions(found);
+    setActive(-1);
+    setOpen(found.length > 0);
+  };
 
   const choose = (s: AddressSuggestion) => {
-    typed.current = false;
+    searchController.current?.abort();
+    setSearching(false);
     setOpen(false);
     onChange({
       ...value,
@@ -79,7 +84,7 @@ export function DeliveryDetails({
   };
 
   const pickSaved = (a: SavedAddress) => {
-    typed.current = false;
+    setOpen(false);
     onChange({
       street: a.street,
       unit: a.unit ?? "",
@@ -155,7 +160,10 @@ export function DeliveryDetails({
             )}
             value={query}
             onChange={(e) => {
-              typed.current = true;
+              searchController.current?.abort();
+              setSearching(false);
+              setSuggestions([]);
+              setOpen(false);
               setQuery(e.target.value);
               onChange({ ...value, street: e.target.value, lat: null, lng: null });
             }}
@@ -218,11 +226,39 @@ export function DeliveryDetails({
             ))}
           </ul>
         )}
+        {query.trim().length >= 3 && (
+          <div className="mt-2 grid gap-2 sm:grid-cols-[auto_1fr] sm:items-center">
+            <button
+              type="button"
+              onClick={() => void requestSuggestions()}
+              disabled={searching}
+              className="border border-border px-3 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary disabled:opacity-60"
+            >
+              {searching
+                ? t("Searching…", "Recherche…", "Buscando…")
+                : t("Find address suggestions", "Rechercher des suggestions", "Buscar sugerencias")}
+            </button>
+            <p className="text-[0.65rem] text-muted-foreground">
+              {t(
+                "Only if you click this button, the text you typed is sent to Photon/Komoot (OpenStreetMap) for address suggestions. You can also type the full address yourself.",
+                "Seulement si vous cliquez ici, le texte saisi est envoyé à Photon/Komoot (OpenStreetMap) pour obtenir des suggestions. Vous pouvez aussi saisir l’adresse complète vous-même.",
+                "Solo si pulsas este botón, el texto escrito se envía a Photon/Komoot (OpenStreetMap) para sugerencias. También puedes escribir la dirección completa.",
+              )}
+            </p>
+          </div>
+        )}
         {streetMissing && (
           <span className={hintClass}>
             {t("Address required", "Adresse obligatoire", "Dirección obligatoria")}
           </span>
         )}
+        <p className="mt-1 text-[0.65rem] text-muted-foreground">
+          {t(
+            "If you choose Locate me, your device coordinates are sent to OpenStreetMap/Nominatim to look up the address.",
+            "Si vous choisissez Me localiser, les coordonnées de votre appareil sont envoyées à OpenStreetMap/Nominatim pour rechercher l’adresse.",
+            "Si eliges Ubicarme, las coordenadas de tu dispositivo se envían a OpenStreetMap/Nominatim para buscar la dirección.",
+          )}
+        </p>
         {locateError && (
           <span className="mt-1 block text-xs text-muted-foreground">{locateError}</span>
         )}
@@ -319,14 +355,44 @@ export function DeliveryDetails({
       )}
 
       {mapQuery && (
-        <CheckoutMap
-          query={mapQuery}
-          title={t(
-            "Delivery address map",
-            "Carte de l'adresse de livraison",
-            "Mapa de la dirección",
+        <div className="grid gap-2">
+          {showMap ? (
+            <>
+              <CheckoutMap
+                query={mapQuery}
+                title={t(
+                  "Delivery address map",
+                  "Carte de l'adresse de livraison",
+                  "Mapa de la dirección",
+                )}
+              />
+              <button
+                type="button"
+                onClick={() => setShowMap(false)}
+                className="justify-self-start text-xs uppercase tracking-widest text-muted-foreground underline focus-ppp"
+              >
+                {t("Hide map", "Masquer la carte", "Ocultar mapa")}
+              </button>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                onClick={() => setShowMap(true)}
+                className="justify-self-start border border-border px-3 py-2 text-xs font-bold uppercase tracking-widest focus-ppp hover:border-primary"
+              >
+                {t("Show map with Google Maps", "Afficher la carte avec Google Maps", "Mostrar mapa con Google Maps")}
+              </button>
+              <p className="text-[0.65rem] text-muted-foreground">
+                {t(
+                  "The address is sent to Google Maps only if you choose to show the map.",
+                  "L’adresse est envoyée à Google Maps seulement si vous choisissez d’afficher la carte.",
+                  "La dirección se envía a Google Maps solo si eliges mostrar el mapa.",
+                )}
+              </p>
+            </>
           )}
-        />
+        </div>
       )}
 
       <p className="text-[0.65rem] text-muted-foreground">

@@ -1,10 +1,7 @@
 /**
- * Address search for the delivery form, from the browser, with free OpenStreetMap services (no key, no cost):
- *   - suggestions while typing: Photon (photon.komoot.io), which allows search-as-you-type at fair use;
- *   - "Use my location": the device's position, then ONE Nominatim reverse lookup per tap
- *     (nominatim.openstreetmap.org; its policy forbids autocomplete, allows this).
- * Data © OpenStreetMap contributors (ODbL) — the form shows the credit. Everything here fails soft: the customer can
- * always type the address by hand.
+ * Address lookup for delivery. No request is made until the customer explicitly clicks "Find address suggestions"
+ * (Photon/Komoot) or "Use my location" (browser geolocation followed by one Nominatim reverse lookup).
+ * Data © OpenStreetMap contributors (ODbL). Both requests fail soft; the customer can always type the address by hand.
  */
 import { RESTAURANT_COORDS, postalCodeOf } from "@/config/delivery";
 

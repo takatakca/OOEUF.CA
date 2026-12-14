@@ -21,3 +21,11 @@ No network request, signup, recovery, callback, order or payment is required for
 The checkout candidate no longer automatically saves the entered address or driver instructions when a payment URL is received. Previously retained addresses remain available for explicit selection in delivery checkout and individual removal both there and in the signed-out account page (no member account needed); the list is no longer limited to three. No new save control is enabled pending owner-approved retention policy. The deletion action calls the existing browser-local store removal method; it is not a server-side data-erasure or order-cancellation operation. Existing data is not bulk-deleted by this change. Verify persistence across reloads in a real browser before release, including storage unavailable or shared-device cases.
 
 The address search candidate contains Photon/Komoot queries, Nominatim reverse geocoding, and a Google Maps iframe. These flows still require owner review of data transfers and user-facing disclosure; no network call to those services was made in these tests.
+
+
+## 2026-12-13 update — explicit user actions for address lookup and maps
+
+- **Photon/Komoot autocomplete:** typing no longer triggers a network request. The browser calls `searchAddresses` only after the customer clicks “Find address suggestions”; the UI explains that the typed text is sent to Photon/Komoot (OpenStreetMap). Manual address entry remains available.
+- **Nominatim reverse geocoding:** still requires the customer to click “Use my location” and grant browser geolocation. The UI now explains that device coordinates are sent to OpenStreetMap/Nominatim for reverse lookup.
+- **Google Maps:** the iframe no longer loads automatically when an address becomes complete. It is mounted only after the customer clicks “Show map with Google Maps”; the UI explains that the address is sent to Google Maps. The iframe now uses `referrerPolicy="no-referrer"`.
+- These are source-level controls only. No geocoder, geolocation, map iframe, order, payment or external request was activated during the review. Provider terms, processing roles, data transfers and final privacy disclosures still require owner/legal review.
