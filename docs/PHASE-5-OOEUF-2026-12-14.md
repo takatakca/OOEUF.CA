@@ -75,3 +75,8 @@ P1 — After P0:
 
 ## 6. Final decision
 NO-GO for 100% LIVE certification. The website is publicly accessible and the candidate CI workflow succeeded, but PR #2 is unmerged, deployment identity and production DB are unproven, and essential menu/merchant/legal/brand decisions remain. No code, production data, merchant account, order, payment, or external communication was changed. Continue only after the listed owner/operator blockers are resolved; then repeat each acceptance check and record exact timestamps, HTTP responses, SHA, database evidence and rollback reference.
+
+## Journal write verification — 2026-12-14 04:15 UTC
+- This Phase 5 report was committed to the PR branch in commit 4d6eec5e1e5cbf29fa39d7a2c29754736a6939cd and read back successfully (blob ab3ee4e041f0332425c4ab7a6030189b223f1ce3).
+- After the documentation commit, PR #2 head is now 4d6eec5e1e5cbf29fa39d7a2c29754736a6939cd; it remains open, draft=true, merged=false. The prior CI run 49208744865 was for the preceding code/doc head acef5aeb5a9a3ceae19cc73854edd07a38cfa478, not this new documentation-only head. No new CI run was triggered or claimed.
+- Drive journal created at https://docs.google.com/document/d/1X2dVWRPWmTm6vubHNw9KtewwUUuztka4U86eAD_GK5E/edit and read back successfully.
