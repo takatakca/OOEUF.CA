@@ -16,6 +16,9 @@
 import { menuRepository } from "@/lib/menu-repository";
 import {
   BRANDS,
+  DEFAULT_BRAND_ID,
+  brandOrigin,
+  getBrand,
   GROUP_PHONE,
   KITCHENS,
   PLATFORM_NAMES,
@@ -294,15 +297,74 @@ export function errorBody(error: OrderError | null) {
   return { ok: false as const, order: null, token: null, error };
 }
 
-/** The public origin of this request (the brand domain the app talks to). */
+/** Parse a single forwarded host as a host only; reject URLs, credentials and path fragments. */
+function parseRequestHost(raw: string | null): { hostname: string; port: string } | null {
+  const candidate = (raw ?? "").split(",")[0]?.trim() ?? "";
+  if (!candidate || /[\\/?#@\s]/.test(candidate)) return null;
+
+  try {
+    const parsed = new URL("http://" + candidate);
+    if (parsed.username || parsed.password || parsed.pathname !== "/" || parsed.search || parsed.hash)
+      return null;
+    return {
+      hostname: parsed.hostname.toLowerCase().replace(/\.$/, ""),
+      port: parsed.port,
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** Resolve only known brand hosts or known project preview hosts to an absolute public origin. */
+function approvedRequestOrigin(raw: string | null): string | null {
+  const parsed = parseRequestHost(raw);
+  if (!parsed) return null;
+  const { hostname, port } = parsed;
+  const suffix = port ? ":" + port : "";
+  const brandHost = hostname.replace(/^(www|preview)\./, "");
+  const brand = BRANDS.find((entry) => entry.domain === brandHost);
+
+  if (brand) {
+    // Production brand domains are canonical HTTPS origins; never trust X-Forwarded-Proto.
+    return hostname.startsWith("preview.")
+      ? "https://" + hostname + suffix
+      : brandOrigin(brand);
+  }
+
+  const firstLabel = hostname.split(".")[0] ?? "";
+  const previewBrand = BRANDS.find(
+    (entry) => entry.domain.replace(/\./g, "-") === firstLabel || entry.id === firstLabel,
+  );
+  const isProjectPreview =
+    hostname.endsWith(".sslip.io") ||
+    hostname.endsWith(".nip.io") ||
+    hostname.endsWith(".localhost");
+
+  if (isProjectPreview && previewBrand) return "http://" + hostname + suffix;
+
+  // Plain loopback hosts are useful in local development, but never accepted in production.
+  if (
+    process.env.NODE_ENV !== "production" &&
+    (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]")
+  ) {
+    return "http://" + hostname + suffix;
+  }
+
+  return null;
+}
+
+/** The public origin of this request, constrained to configured brand and preview hosts. */
 export function requestOrigin(request: Request): string {
+  const fallback = brandOrigin(getBrand(DEFAULT_BRAND_ID));
   try {
     const url = new URL(request.url);
-    const host = request.headers.get("x-forwarded-host") ?? url.host;
-    const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
-    return `${proto === "http" && !/^(localhost|127\.)/.test(host) ? "https" : proto}://${host}`;
+    return (
+      approvedRequestOrigin(request.headers.get("x-forwarded-host")) ??
+      approvedRequestOrigin(url.host) ??
+      fallback
+    );
   } catch {
-    return "https://ooeuf.ca";
+    return fallback;
   }
 }
 

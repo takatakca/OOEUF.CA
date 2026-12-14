@@ -3,6 +3,7 @@ import {
   deviceScope,
   mobileCatalog,
   parseReceipts,
+  requestOrigin,
   receiptAllows,
 } from "@/lib/mobile/mobile-api.server";
 import { signOrderGrant, verifyOrderGrant } from "@/lib/security/order-access.server";
@@ -84,5 +85,74 @@ describe("MontrealHub app receipts", () => {
     const urls = appReturnUrls("https://ooeuf.ca", "ord_abc12345");
     expect(urls.success).toBe("https://ooeuf.ca/app-return.html?order=ord_abc12345&paid=1");
     expect(urls.cancel).toContain("payment=cancelled");
+  });
+});
+
+describe("mobile catalog request origin", () => {
+  const request = (url: string, headers: Record<string, string> = {}) =>
+    new Request(url, { headers });
+
+  it("uses canonical HTTPS origins for configured production brand hosts", () => {
+    expect(requestOrigin(request("http://internal", { "x-forwarded-host": "ooeuf.ca" }))).toBe(
+      "https://ooeuf.ca",
+    );
+    expect(
+      requestOrigin(
+        request("http://internal", {
+          "x-forwarded-host": "www.ooeuf.ca",
+          "x-forwarded-proto": "http",
+        }),
+      ),
+    ).toBe("https://ooeuf.ca");
+    expect(requestOrigin(request("http://internal", { "x-forwarded-host": "dejeuner.ooeuf.ca" }))).toBe(
+      "https://dejeuner.ooeuf.ca",
+    );
+  });
+
+  it("preserves only recognized project preview hosts", () => {
+    expect(
+      requestOrigin(
+        request("http://internal", {
+          "x-forwarded-host": "ooeuf-ca.31-220-96-134.sslip.io",
+        }),
+      ),
+    ).toBe("http://ooeuf-ca.31-220-96-134.sslip.io");
+    expect(requestOrigin(request("http://internal", { "x-forwarded-host": "preview.ooeuf.ca" }))).toBe(
+      "https://preview.ooeuf.ca",
+    );
+    expect(
+      requestOrigin(request("http://internal", { "x-forwarded-host": "nutrishake.localhost:3000" })),
+    ).toBe("http://nutrishake.localhost:3000");
+  });
+
+  it("ignores untrusted forwarded hosts and protocols", () => {
+    expect(
+      requestOrigin(
+        request("https://ooeuf.ca/api/mobile/v1/catalog", {
+          "x-forwarded-host": "evil.example.com",
+          "x-forwarded-proto": "javascript",
+        }),
+      ),
+    ).toBe("https://ooeuf.ca");
+    expect(
+      requestOrigin(
+        request("https://ooeuf.ca/api/mobile/v1/catalog", {
+          "x-forwarded-host": "ooeuf.ca.evil.example.com",
+        }),
+      ),
+    ).toBe("https://ooeuf.ca");
+    expect(
+      requestOrigin(
+        request("https://dejeuner.ooeuf.ca/api/mobile/v1/catalog", {
+          "x-forwarded-host": "https://evil.example.com/path",
+        }),
+      ),
+    ).toBe("https://dejeuner.ooeuf.ca");
+  });
+
+  it("falls back to the default brand when neither host is recognized", () => {
+    expect(requestOrigin(request("https://internal.example/api/mobile/v1/catalog"))).toBe(
+      "https://ooeuf.ca",
+    );
   });
 });
