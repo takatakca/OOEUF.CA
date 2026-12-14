@@ -1,3 +1,16 @@
+## 2026-12-14 ~03:30 EST — reprise ChatGPT, cycle 3 (LIVE / déploiement / Drive)
+
+- Arbre GitHub relu au HEAD précédent : un seul workflow Actions, `.github/workflows/ci.yml`; chemins relatifs au déploiement trouvés uniquement dans `docs/DEPLOYMENT.md`, `docs/ISOLATED-STAGING-TEST-PREP.md` et le vérificateur hors ligne. Aucun workflow de déploiement, Dockerfile, Compose ou configuration Coolify dans l'arbre.
+- Tentative de lecture publique directe de `https://ooeuf.ca/healthz` et `https://www.ooeuf.ca/healthz` via le lecteur web : les deux retournent l'erreur du lecteur **« Internal Error — URL ... is not accessible via this tool »**. Ceci ne fournit aucun code HTTP, corps JSON ou SHA; cela ne prouve ni panne du service ni absence de route. La page d'accueil ne publie aucun SHA de build.
+- La préparation de staging existante est explicitement **PREPARED, NOT EXECUTED** : aucun hostname Coolify approuvé, aucun restore/rollback isolé, aucun digest d'artefact fourni. Aucun accès à la base de production ni aux secrets.
+- Drive revérifié via le catalogue d'intégrations : Google Drive **`status=DISABLED_BY_ADMIN`**, **`installation_policy=NOT_AVAILABLE`**, **`installed=false`**. Aucun outil de lecture/écriture Google Drive disponible dans cette session. Synchronisation impossible; aucune note Drive modifiée ou créée.
+- Action utile de ce cycle : les preuves et limites LIVE sont ajoutées à `docs/DEPLOYMENT.md` et à cette relève. Aucun appel de production, configuration Coolify, DB, DNS, secret, fournisseur, commande, paiement, reset, e-mail ou changement d'application.
+- **Blocage externe exact :** `DISABLED_BY_ADMIN / NOT_AVAILABLE` (Google Drive); côté LIVE, cible Coolify/architecture partagée ou autonome, autorité opérateur, SHA/digest, PostgreSQL, sauvegarde/restauration et rollback isolé ne sont pas fournis/vérifiables ici.
+- **Prochaine étape précise :** l'opérateur autorisé fournit par canal sûr le nom exact de l'application et de l'environnement Coolify, les hôtes et la topologie (partagée vs autonome), puis une preuve GET en lecture seule du `/healthz` et du SHA 40 caractères + digest correspondant; il confirme PostgreSQL, référence de sauvegarde, restauration réussie et rollback en staging isolé (DB jetable, rôle restreint, files vides, egress fournisseur bloqué). Après ce préalable et autorisation explicite, exécuter seulement les probes non transactionnelles documentées. Les confirmations métier de menus/prix/IDs marchands restent séparées.
+- PR #2 reste OPEN / DRAFT / UNMERGED; les CI vertes ne sont pas une preuve de déploiement. Aucun merge ou promotion autorisé par ce checkpoint.
+
+---
+
 ## 2026-12-14 ~03:27 EST — reprise ChatGPT, cycle 2 (destinations livraison / routage)
 
 - Nouvelle lecture de la vitrine [OOEUF](https://ooeuf.ca/) : les deux liens Uber Eats et DoorDash sont toujours rendus publiquement; aucune commande, aucun panier et aucun checkout n'ont été ouverts.

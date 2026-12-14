@@ -1,3 +1,11 @@
+## 2026-12-14 ~03:30 EST — contrôle LIVE / Coolify (cycle 3, lecture seule)
+
+- Arbre GitHub courant : seul workflow Actions `.github/workflows/ci.yml`; aucun workflow de déploiement, Dockerfile, Compose ou fichier de cible Coolify n'est visible. Les notes de staging restent une préparation, pas une exécution.
+- Tentatives de lecture de `https://ooeuf.ca/healthz` et `https://www.ooeuf.ca/healthz` : lecteur web renvoie **Internal Error / URL not accessible via this tool** pour les deux; aucun statut HTTP, corps, identité de service ou SHA LIVE n'a pu être capturé. La vitrine publique ne montre pas de SHA. Ne pas interpréter l'erreur du lecteur comme une panne serveur ni comme l'absence de l'endpoint.
+- `docs/ISOLATED-STAGING-TEST-PREP.md` reste PREPARED, NOT EXECUTED : Coolify cible/hostname et topologie (shared/standalone) non fournis, restauration isolée non exécutée, rollback non répété, digest d'artefact absent. Pas de preuve PostgreSQL de production.
+- **Gate operator :** fournir l'application + environnement Coolify exacts, hôtes et architecture, preuve GET directe de `/healthz` avec SHA attendu et digest indépendant; confirmer PostgreSQL, sauvegarde et test de restauration, rollback, et staging séparé. Avant la recette staging : DB jetable, rôle limité, files/queues vides, workers maîtrisés et sortie réseau vers fournisseurs bloquée. Suivre uniquement les probes non transactionnelles du plan; ne jamais invoquer `/place`, checkout, paiement, impression ou dispatch.
+- Aucun secret, changement DNS, accès ou écriture base de production, déploiement, merge ou action commerciale n'a été tenté.
+
 # Deployment
 
 Target: Coolify, PostgreSQL only (no MongoDB, no WordPress). LIVE keys only, never test mode. Secret names are in .env.example (names only, never values). Before saying "deployed": check /healthz returns the expected commit and exercise a server-side path. Not done yet.
