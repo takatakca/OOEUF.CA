@@ -661,3 +661,14 @@ Safety: no login/logout, email or external send, purchase, order, payment, Clove
 - BMBD main `src/lib/integration/integrations.functions.ts` blob `03a319da4118d536a4b368ddfb6adc55f3b8dd19` confirms `/admin/integrations` data is GET-only and protected by `requireAdmin()`. It exposes credential-presence booleans, readiness, location mapping and recent event types; it never returns secret values. It is a configuration/readiness view, not proof that Clover REST reads succeed.
 - Exact operator action: an already-authorized admin should inspect only the presence booleans for `CLOVER_MERCHANT_ID` and `CLOVER_API_TOKEN`/`CLOVER_API_KEY`, the location mapping and safe event metadata; then use approved read-only diagnostics/server logs to test all three Clover collections. Do not send or paste credential values. The current deployed code has no newer per-resource failure instrumentation, so the main-branch event names cannot be assumed available until that code is separately approved and deployed.
 - No admin login, secret read, Clover API call, merchant write, BMBD code change, deployment or action on another active BMBD PR was performed.
+
+
+## 2026-12-14 ~04:46 EST — 196-row Clover crosswalk integrity pass (read-only)
+
+- Reparsed the current `docs/OOEUF-CLOVER-LIVE-196-ITEM-MAPPING-2026-12-14.csv` at blob `56058b6f42ad0e913d683a4ff6a2824cc638b4e4`: 196 data rows, 29 columns.
+- 182 rows carry a Clover item ID; there are 174 unique IDs because exactly 8 IDs each appear twice for the 7-inch and 14-inch variants of the same submarine. These are size variants, not 8 unexplained duplicates.
+- 14 rows have no standalone Clover item ID: 3 phone-only display rows and 11 other unresolved rows (trio/modifier-only, cake/cheesecake modifier-only, partial modifier candidates and no dedicated substitution modifier).
+- Status totals: 162 exact item mappings, 3 alias/combo mappings, 16 base-item-with-size-modifier rows, 3 phone-only rows, 11 other no-standalone/partial rows and 1 BMBD-source-only catering item.
+- All 196 rows have blank `clover_merchant_id` and `clover_location_id`. Only the catering row has a live verification timestamp/source; it is BMBD shared-source visibility, not Clover verification, and the live Clover feed is HTTP 503.
+- Two non-zero store-price variance rows remain: Poutine Steak `+$1.44`; whole cheesecake `+$6.58` (modifier-only mapping, not an approved standalone price). No row or price was changed.
+- This integrity pass confirms the crosswalk is useful as an audit, not an approved live Clover/location mapping. Owner approval and operator export remain mandatory.

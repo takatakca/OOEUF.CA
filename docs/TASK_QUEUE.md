@@ -103,3 +103,14 @@
 - [x] Verified BMBD `/admin/integrations` is GET-only and `requireAdmin()` protected; it returns presence booleans/readiness and safe recent event metadata, never secret values. It does not prove the upstream REST endpoints respond.
 - [ ] Authorized operator: use an existing admin session to inspect only credential-presence booleans, location mapping and safe event metadata; check authorized server logs and perform read-only GET verification for all three Clover collections. No credential values or writes.
 - No login, secret read, Clover API call, merchant write, BMBD code change, deployment or action on BMBD PR #64/#65.
+
+
+## Cycle 8 — deterministic integrity check of current 196-row crosswalk — 2026-12-14 ~04:46 EST
+
+- [x] Parsed current CSV blob `56058b6f42ad0e913d683a4ff6a2824cc638b4e4`: 196 records / 29 columns.
+- [x] 182 rows contain Clover IDs / 174 unique IDs; all 8 duplicate-ID groups are the same submarine item represented as 7-inch and 14-inch rows.
+- [x] 14 rows lack standalone item IDs: 3 phone-only + 11 other modifier-only/partial/substitution gaps. Status totals: 162 exact, 3 alias/combo, 16 base+size modifier, 3 phone-only, 11 other gaps, 1 BMBD-source-only catering row.
+- [x] `clover_merchant_id` and `clover_location_id` are blank on all 196 rows. The only live timestamp is the catering row from BMBD shared source; it is not a Clover-live proof.
+- [x] Non-zero store-price variances: Poutine Steak +$1.44; whole cheesecake +$6.58 (modifier-only). No price or row changed.
+- [ ] Operator supplies authorized read-only Clover merchant/location export; owner approves the unresolved 11 rows, three phone-only rows and both price exceptions.
+- No Clover write, data mutation, order, payment, merge, deployment or external message.
