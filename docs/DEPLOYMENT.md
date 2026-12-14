@@ -53,3 +53,11 @@ Hold staging promotion. If traffic has already switched, the authorized operator
 - PR #2 candidate HEAD `c726d8ca73fd97d66fc00a3f7f9533e79ec2b122` passes exact-head CI run `49252098119` (2/2 jobs), but has no build artifact. The repository tree contains only the CI workflow and no deploy workflow, Dockerfile or Compose file.
 - No Coolify target, app-scoped operator credential, isolated staging hostname, production PostgreSQL evidence, restore/rollback rehearsal, immutable digest or approved release authorization is available in this audit. No merge/deployment was attempted.
 - The previous 03:30 reader limitation is superseded only for these two current GET checks; it was a tool-access limitation, not proof of server outage. Current verdict remains NO-GO until exact release and server-side behavior are verified.
+
+
+## 2026-12-14 ~04:38 EST — Clover 503 cause narrowed by source comparison
+
+- At deployed BMBD SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`, `fetchLiveInventory()` returns null if `CLOVER_MERCHANT_ID` or `CLOVER_API_TOKEN`/`CLOVER_API_KEY` is missing, or if any REST read of `items`, `modifier_groups` or `categories` fails. `/api/public/clover-menu` maps null to 503. Public 503 does not distinguish these causes.
+- BMBD main `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d` is 64 commits ahead / 0 behind and adds non-secret, bounded failure events per resource/reason/status. This diagnostic change is not present in the deployed file; no rollout is assumed.
+- `/admin/integrations` is a GET-only, `requireAdmin()`-protected status view. It shows credential-presence booleans, readiness, location mappings and safe event metadata; it never reveals secret values and does not test network availability. Authorized operator only.
+- Operator must inspect existing configuration presence and location mapping, then use approved read-only server logs/API checks to test each collection. Do not paste secrets, change credentials, call Clover write APIs or deploy without separate approval and exact-SHA proof.

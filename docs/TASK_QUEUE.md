@@ -94,3 +94,12 @@
 - [ ] Owner/legal: approve OOEUF Terms/Privacy/deletion process and support contact/SLA; mobile owner approves app-return scheme/contract.
 - [ ] Operator/admin: authorized Coolify app/environment and staging target, isolated PostgreSQL/worker proof, backup/restore/rollback, artifact digest and exact-SHA release proof.
 - No merge, deployment, purchase, order, payment, email/external send, secret read, reset, logout, disconnect, production database access, Clover/provider mutation or action on `inntime.ca`.
+
+
+## Cycle 7 — source-level explanation of public Clover 503 — 2026-12-14 ~04:38 EST
+
+- [x] Read deployed BMBD `api.server.ts` at SHA `2d547be0f50e200a4da926d0d208ee5696ef772a`: missing `CLOVER_API_TOKEN`/`CLOVER_API_KEY` or `CLOVER_MERCHANT_ID` returns null; otherwise any failed `items`, `modifier_groups` or `categories` REST read returns null; public route maps null to 503.
+- [x] Compared BMBD main `240dcb32b4be4fa8e0647c3677d8e38b7ad3116d`: 64 commits ahead / 0 behind. Its `api.server.ts` adds bounded, non-secret resource/reason/status events, but this code is not present at the deployed SHA. Do not infer main instrumentation is live.
+- [x] Verified BMBD `/admin/integrations` is GET-only and `requireAdmin()` protected; it returns presence booleans/readiness and safe recent event metadata, never secret values. It does not prove the upstream REST endpoints respond.
+- [ ] Authorized operator: use an existing admin session to inspect only credential-presence booleans, location mapping and safe event metadata; check authorized server logs and perform read-only GET verification for all three Clover collections. No credential values or writes.
+- No login, secret read, Clover API call, merchant write, BMBD code change, deployment or action on BMBD PR #64/#65.
