@@ -1,5 +1,12 @@
 # Agent handoff
 
+## 2026-12-13 — candidate privacy minimization (following ef3c47d1)
+
+- Prior legal audit complete; no approved client terms/privacy text. CI 49202973565 on ef3c47d11cc4cad432b0932ccd6b4452ed075132 was SUCCESS 2/2; main directly read as 1d12d0b7. PR #2 remains draft/unmerged.
+- New independent work: newsletter and callback placeholders no longer request personal data while services are not implemented; recovery screen hides email and blocks handler while customer backend is disabled. Existing acquisition hook already prevents the popup while accounts are disabled and was left unchanged. Four offline render regressions added; CI result for this new commit must be checked separately in the PR conversation.
+- Internal facts for legal reviewer: [data-flow review](OOEUF-DATA-FLOW-REVIEW.md); not legal policy. Local browser storage includes saved delivery addresses; further removal/retention review remains. No provider, storage schema, legal text, customer data, merchant, payment or live deployment changed.
+- Pending: Matt approves legal text and operational facts, menu/prices, assets, locations and merchant mapping; Coolify/PG staging, restore/rollback, origin SHA/digest and actual functional acceptance remain blocked. No merge/deploy without explicit authorization. Next independent priority after CI: check local delivery-address deletion and shared-device retention controls.
+
 ## 2026-12-13 22:00 HNE — audit légal ciblé et veille concurrentielle — NON FINALISÉ LIVE
 
 - **Reprise exacte :** journal Drive OOEUF relu jusqu'à la relève du 13 décembre vers 21 h 49 HNE; canonical docs GitHub relus sur `8969c1f40d104db0ec1b6c945a109dae0cf2f3b3`. PR #2 toujours OPEN / DRAFT / UNMERGED, branche `clone/pppmtl-structure`, base `main` `951a289e70a2dac824338b0ed9d4fe3630d5bef5`. Aucun redémarrage du projet.

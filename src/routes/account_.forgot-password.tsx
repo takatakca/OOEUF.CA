@@ -4,7 +4,7 @@ import { MailCheck } from "lucide-react";
 import { AuthShell } from "@/components/account/auth-shell";
 import { Field } from "@/components/account/field";
 import { usePPP } from "@/context/ppp-store";
-import { authRepository } from "@/lib/customer/repositories";
+import { authRepository, backendEnabled } from "@/lib/customer/repositories";
 import { emailError, maskEmail } from "@/lib/customer/validation";
 import { canonicalUrl } from "@/config/site";
 
@@ -14,10 +14,17 @@ export const Route = createFileRoute("/account_/forgot-password")({
       { title: "Reset your O’oeuf password | O’oeuf déjeuner NDG" },
       {
         name: "description",
-        content: "Request a secure password reset link for your O’oeuf customer account.",
+        content: backendEnabled
+          ? "Request a secure password reset link for your O’oeuf customer account."
+          : "O’oeuf account recovery is not available yet.",
       },
       { property: "og:title", content: "Reset your O’oeuf password" },
-      { property: "og:description", content: "Request a secure password reset link." },
+      {
+        property: "og:description",
+        content: backendEnabled
+          ? "Request a secure password reset link."
+          : "Account recovery is not available yet.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },
       { name: "robots", content: "noindex" },
@@ -37,6 +44,7 @@ function ForgotPasswordPage() {
 
   async function submit(e: React.FormEvent) {
     e.preventDefault();
+    if (!backendEnabled) return;
     setTouched(true);
     if (emailError(email)) return;
     setPending(true);
@@ -45,6 +53,28 @@ function ForgotPasswordPage() {
     setPending(false);
     if (result.ok) setSentTo(email.trim());
     else setNotice(result.message);
+  }
+
+  if (!backendEnabled) {
+    return (
+      <AuthShell
+        eyebrow={t("Account help", "Aide au compte", "Ayuda con la cuenta")}
+        title={t(
+          "Account recovery unavailable",
+          "Récupération de compte indisponible",
+          "Recuperación de cuenta no disponible",
+        )}
+        intro={t(
+          "Customer accounts are not available yet. No email address is needed here.",
+          "Les comptes clients ne sont pas encore disponibles. Aucun courriel n’est nécessaire ici.",
+          "Las cuentas de clientes aún no están disponibles. No se necesita un correo electrónico.",
+        )}
+      >
+        <Link to="/account" className="text-accent underline focus-ppp">
+          {t("Account information", "Information sur les comptes", "Información de cuentas")}
+        </Link>
+      </AuthShell>
+    );
   }
 
   return (
