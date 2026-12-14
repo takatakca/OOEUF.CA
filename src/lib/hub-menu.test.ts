@@ -102,7 +102,10 @@ describe("O’oeuf public catalogue", () => {
         const label = suggestion[lang];
         const result = searchMenu(label, { lang, locationId: ndg });
         for (const id of expected[suggestion.en]!) {
-          expect(result.items.some((item) => item.id === id), `${label}: ${id}`).toBe(true);
+          expect(
+            result.items.some((item) => item.id === id),
+            `${label}: ${id}`,
+          ).toBe(true);
         }
         expect(result.items.every((item) => isHubItemId(item.id))).toBe(true);
       }
