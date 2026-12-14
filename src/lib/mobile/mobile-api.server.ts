@@ -344,7 +344,7 @@ function approvedRequestOrigin(raw: string | null): string | null {
 
   // Plain loopback hosts are useful in local development, but never accepted in production.
   if (
-    process.env.NODE_ENV !== "production" &&
+    process.env["NODE_ENV"] !== "production" &&
     (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]")
   ) {
     return "http://" + hostname + suffix;
