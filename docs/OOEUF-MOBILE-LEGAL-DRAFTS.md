@@ -15,7 +15,7 @@ Status: **working drafts only — not approved, not a release, not a legal notic
 
 ## Test evidence
 
-`src/lib/mobile/__tests__/app-return-draft.test.ts` checks all three URL variants, the documented deep-link scheme, order-ID validation, noindex and the no-payment-proof wording. These are repository tests; they do not prove a native app installation, Clover callback, payment, or production route.
+`src/lib/mobile/__tests__/app-return-draft.test.ts` checks all three URL variants, the documented deep-link scheme, order-ID validation, noindex and the no-payment-proof wording. The 2026-12-14 hardening also verifies that the app link is revealed only after validation, the order id is encoded and rendered via `textContent`, no automatic navigation/window open occurs, cancellation/failure take precedence over an untrusted `paid=1` flag, the return page performs no fetch/XHR/form/resource load, and both legal drafts remain noindex with no form/input/script/mailto/tel/external URL. Exact code-head CI run 49235553215 on `ef08450eff70e938e44a8dfda13f2261de7f9086` passed 2/2 jobs. These are repository tests; they do not prove a native app installation, Clover callback, payment, or production route.
 
 ## Catalogue reconciliation — no source mutation
 
