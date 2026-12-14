@@ -60,7 +60,9 @@ describe("O’oeuf public catalogue", () => {
   it("limits typed and voice searches, category matches and suggestions to the active menu", () => {
     const categoryIds = new Set(menuRepository.getCategories(ndg).map((c) => c.id));
     expect(categoryIds.size).toBeGreaterThan(2);
-    const poutineCategory = menuRepository.getCategories(ndg).find((category) => category.id === "cat-fries-poutine");
+    const poutineCategory = menuRepository
+      .getCategories(ndg)
+      .find((category) => category.id === "cat-fries-poutine");
     expect(poutineCategory?.nameFr).toBe("Frites & Poutines");
     expect(poutineCategory?.descriptionFr).toContain("treize poutines");
     for (const lang of ["en", "fr", "es"] as const) {
@@ -158,7 +160,10 @@ describe("O’oeuf public catalogue", () => {
         ...groups.flatMap((group) =>
           group.choices.map((choice) => {
             const minimum = group.min ?? (group.required ? 1 : 0);
-            const selected = [choice.id, ...(base[group.id]?.split(",") ?? []).filter((id) => id !== choice.id)];
+            const selected = [
+              choice.id,
+              ...(base[group.id]?.split(",") ?? []).filter((id) => id !== choice.id),
+            ];
             for (const candidate of group.choices) {
               if (selected.length >= Math.max(minimum, 1)) break;
               if (!selected.includes(candidate.id)) selected.push(candidate.id);
