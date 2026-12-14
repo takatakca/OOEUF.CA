@@ -1,6 +1,6 @@
 import { categories, menuItems, type MenuItem } from "@/data/menu";
 
-// The owner-approved storefront uses the full published NDG menu. Featured brand rails are separate;
+// The owner-approved storefront uses all currently mapped Clover products. Featured brand rails are separate;
 // they must not restrict the customer-facing catalogue. A product still needs a real Clover item mapping.
 const hubItems = menuItems.filter((item) => item.cloverItemId);
 const hubSiteIds = new Set(hubItems.map((item) => item.id));

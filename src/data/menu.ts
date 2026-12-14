@@ -123,9 +123,9 @@ const NDG = "loc-ndg-somerled";
 export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c }));
 
 /**
- * 175 published NDG items across 17 categories, generated from the restaurant's
- * live ordering menu. Facts (names, prices, promos, option groups) are real;
- * customer-facing wording is O’oeuf's own.
+ * 174 unique Clover-mapped products from the owner-approved shared menu across 17 categories.
+ * The 196-row crosswalk also includes size variants, modifier-only/partial rows and phone-only placements;
+ * these are not fabricated as additional standalone products.
  */
 const popularSet = new Set(mostOrderedItemIds);
 

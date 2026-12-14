@@ -1,4 +1,4 @@
-// AUTO-GENERATED from the published O’oeuf NDG ordering menu (facts only; wording is original O’oeuf copy).
+// AUTO-GENERATED from the owner-approved shared menu and Clover snapshot (facts only; wording is original O’oeuf copy).
 // Regenerating: see /tmp/ppp/gen2.py. Do not hand-edit prices or item names here.
 import foodPizza from "@/assets/food-pizza.jpg";
 import foodChicken from "@/assets/food-chicken.jpg";
@@ -909,6 +909,20 @@ export const generatedItems: GeneratedItem[] = [
     price: 55.19,
     compareAtPrice: null,
     image: comboPita,
+    modifierGroups: [],
+  },
+  {
+    id: "service-traiteur-noel",
+    categoryId: "cat-family-combos",
+    nameEn: "Christmas catering service",
+    nameFr: "Service traiteur NOEL",
+    descriptionEn: "Complete catering service for 15 people.",
+    descriptionFr: "Service traiteur complet pour 15 personnes.",
+    aliasesEn: ["catering", "christmas catering", "catering service"],
+    aliasesFr: ["traiteur", "service traiteur", "service traiteur noel"],
+    price: 434.88,
+    compareAtPrice: null,
+    image: "https://cloverstatic.com/menu-assets/items/7X4NWSHNHSJTM.jpeg",
     modifierGroups: [],
   },
   {
@@ -3627,33 +3641,6 @@ export const generatedItems: GeneratedItem[] = [
     ],
   },
   {
-    id: "cheesecake-chocolat-chips",
-    categoryId: "cat-desserts",
-    nameEn: "Cheesecake Chocolate CHIPS",
-    nameFr: "Cheesecake CHOCOLAT CHIPS",
-    descriptionEn:
-      "Built with cheesecake Cookies. Choose single slice or whole cake. Extras are confirmed and priced by the kitchen.",
-    descriptionFr:
-      "Monté avec cheesecake Biscuits. Choisissez à la pointe ou entier. Les extras sont confirmés et facturés par la cuisine.",
-    aliasesEn: ["dessert", "cake", "sweet"],
-    aliasesFr: ["dessert", "gateau", "sucre"],
-    price: 9.9,
-    compareAtPrice: null,
-    image: foodDessert,
-    modifierGroups: [
-      {
-        id: "cake-format",
-        labelEn: "Portion",
-        labelFr: "Portion",
-        required: true,
-        choices: [
-          { id: "slice", labelEn: "Single slice", labelFr: "1 morceau", priceDelta: null },
-          { id: "whole", labelEn: "Whole cake", labelFr: "Gâteau complet", priceDelta: null },
-        ],
-      },
-    ],
-  },
-  {
     id: "cheesecake-amaretto",
     categoryId: "cat-desserts",
     nameEn: "Cheesecake Amaretto",
@@ -3932,20 +3919,6 @@ export const generatedItems: GeneratedItem[] = [
     aliasesEn: ["extra", "sauce", "side", "add-on"],
     aliasesFr: ["extra", "sauce", "supplement"],
     price: 3.25,
-    compareAtPrice: null,
-    image: foodPoutine,
-    modifierGroups: [],
-  },
-  {
-    id: "clean-water",
-    categoryId: "cat-extras",
-    nameEn: "CLEAN WATER",
-    nameFr: "CLEAN WATER",
-    descriptionEn: "Made to order in our Somerled kitchen.",
-    descriptionFr: "Préparé à la commande dans notre cuisine de Somerled.",
-    aliasesEn: ["extra", "sauce", "side", "add-on"],
-    aliasesFr: ["extra", "sauce", "supplement"],
-    price: 0.5,
     compareAtPrice: null,
     image: foodPoutine,
     modifierGroups: [],

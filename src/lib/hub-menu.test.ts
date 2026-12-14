@@ -17,12 +17,18 @@ const items = menuRepository.getItems(ndg);
 const foreignId = "sous-marin-steak";
 
 describe("O’oeuf public catalogue", () => {
-  it("exposes every published NDG menu item with a Clover slot, not only the featured brand rail", () => {
+  it("exposes every available owner-approved menu item with a Clover slot, not only the featured brand rail", () => {
     const expected = menuItems.filter(
       (item) => item.cloverItemId && item.isAvailable && item.locationIds.includes(ndg),
     );
     expect(brandDishIds(getBrand(DEFAULT_BRAND_ID))).toHaveLength(12);
-    expect(menuItems.filter((item) => item.cloverItemId)).toHaveLength(175);
+    expect(menuItems.filter((item) => item.cloverItemId)).toHaveLength(174);
+    expect(menuRepository.getItem("clean-water")).toBeNull();
+    expect(menuRepository.getItem("cheesecake-chocolat-chips")).toBeNull();
+    const catering = menuRepository.getItem("service-traiteur-noel");
+    expect(catering?.cloverItemId).toBe("7X4NWSHNHSJTM");
+    expect(catering?.isAvailable).toBe(true);
+    expect(getHubItem("service-traiteur-noel", ndg)).toBe(catering);
     expect(items).toEqual(expected);
     expect(items.length).toBeGreaterThan(12);
     expect(menuRepository.getItems(null)).toEqual(items);
