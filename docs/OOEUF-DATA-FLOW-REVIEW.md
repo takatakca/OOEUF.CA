@@ -15,3 +15,9 @@ Reviewed against the candidate following `ef3c47d1` on 2026-12-13. These are sou
 No policy or consumer terms drafted or approved here. Do not publish `/terms` or `/privacy` until the approved FR/EN text and actual operational facts are available. Skip restaurant agreements are not consumer terms.
 
 No network request, signup, recovery, callback, order or payment is required for the added offline render tests.
+
+## 2026-12-13 — browser-local delivery address minimization
+
+The checkout candidate no longer automatically saves the entered address or driver instructions when a payment URL is received. Previously retained addresses remain available for explicit selection in delivery checkout and individual removal both there and in the signed-out account page (no member account needed); the list is no longer limited to three. No new save control is enabled pending owner-approved retention policy. The deletion action calls the existing browser-local store removal method; it is not a server-side data-erasure or order-cancellation operation. Existing data is not bulk-deleted by this change. Verify persistence across reloads in a real browser before release, including storage unavailable or shared-device cases.
+
+The address search candidate contains Photon/Komoot queries, Nominatim reverse geocoding, and a Google Maps iframe. These flows still require owner review of data transfers and user-facing disclosure; no network call to those services was made in these tests.

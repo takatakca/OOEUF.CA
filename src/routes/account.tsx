@@ -7,6 +7,7 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { SignedOutHero } from "@/components/account/signed-out-hero";
+import { LocalSavedAddresses } from "@/components/account/local-saved-addresses";
 import { PreferredNameStep } from "@/components/account/preferred-name-step";
 import { MemberDashboard } from "@/components/account/member-dashboard";
 import { useCustomerSession } from "@/lib/customer/session";
@@ -52,7 +53,14 @@ function AccountPage() {
           </div>
         )}
 
-        {status === "signed_out" && <SignedOutHero accountsAvailable={accountsAvailable} />}
+        {status === "signed_out" && (
+          <>
+            <SignedOutHero accountsAvailable={accountsAvailable} />
+            <div className="mt-3">
+              <LocalSavedAddresses />
+            </div>
+          </>
+        )}
 
         {status === "onboarding" && <PreferredNameStep />}
 

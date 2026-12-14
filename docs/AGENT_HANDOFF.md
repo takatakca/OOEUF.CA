@@ -1,5 +1,11 @@
 # Agent handoff
 
+## 2026-12-13 — browser-local saved-address controls (following eafe1ade)
+
+- Previous CI 49203781814 on eafe1ade03a5971825c63e8add403370e2a7405a directly verified SUCCESS 2/2. PR #2 draft/unmerged, main directly read as 1d12d0b7.
+- Removed implicit checkout delivery-address persistence (including unit and instructions) after receiving payment URL. No order payload, payment redirect or Interac behavior changed. Existing saved addresses remain explicitly selectable in checkout and individually removable there or on signed-out /account, no account required, all entries visible on expansion. No new address-saving UI pending approved retention policy. Five offline tests added; CI must be checked on this commit.
+- Internal data-flow notes updated; no real customer's data removed, no live transaction. Legal approval, providers and production deployment gates remain open. Next independent priority after CI: review external geocoder/map requests and require a clear, explicit user action before sending an address to a third party.
+
 ## 2026-12-13 — candidate privacy minimization (following ef3c47d1)
 
 - Prior legal audit complete; no approved client terms/privacy text. CI 49202973565 on ef3c47d11cc4cad432b0932ccd6b4452ed075132 was SUCCESS 2/2; main directly read as 1d12d0b7. PR #2 remains draft/unmerged.

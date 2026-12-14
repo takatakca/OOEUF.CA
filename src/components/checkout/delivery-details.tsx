@@ -8,6 +8,7 @@ import {
   postalCodeOf,
 } from "@/config/delivery";
 import { usePPP, type SavedAddress } from "@/context/ppp-store";
+import { LocalSavedAddresses } from "@/components/account/local-saved-addresses";
 import type { Location } from "@/data/menu";
 import { cn } from "@/lib/utils";
 import {
@@ -32,7 +33,7 @@ export function DeliveryDetails({
   /** After "Place order" with an incomplete address. */
   highlight: boolean;
 }) {
-  const { t, savedAddresses } = usePPP();
+  const { t } = usePPP();
   const listId = useId();
   const [query, setQuery] = useState(value.street);
   const [suggestions, setSuggestions] = useState<AddressSuggestion[]>([]);
@@ -132,21 +133,7 @@ export function DeliveryDetails({
 
   return (
     <div className="grid gap-4">
-      {savedAddresses.length > 0 && (
-        <div className="flex flex-wrap gap-2">
-          {savedAddresses.slice(-3).map((a) => (
-            <button
-              key={a.id}
-              type="button"
-              onClick={() => pickSaved(a)}
-              className="flex items-center gap-1.5 border border-border px-3 py-2 text-xs focus-ppp hover:border-primary"
-            >
-              <MapPin className="h-3.5 w-3.5 text-primary" />
-              {a.label || a.street}
-            </button>
-          ))}
-        </div>
-      )}
+      <LocalSavedAddresses onSelect={pickSaved} />
 
       <div className="relative">
         <label htmlFor={`${listId}-street`} className={labelClass}>

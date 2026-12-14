@@ -35,12 +35,7 @@ import {
 import { getInteracOption } from "@/lib/payments/interac.functions";
 import { cartTotals, selectionLabels } from "@/lib/cart";
 import { getHubItem } from "@/lib/menu-repository";
-import {
-  DELIVERY_FEE_CENTS,
-  deliveryAddressLine,
-  postalCodeOf,
-  websiteDeliveryAt,
-} from "@/config/delivery";
+import { DELIVERY_FEE_CENTS, deliveryAddressLine, websiteDeliveryAt } from "@/config/delivery";
 import { canonicalUrl } from "@/config/site";
 import { track } from "@/lib/analytics";
 import { orderError, type OrderError } from "@/lib/orders/errors";
@@ -91,8 +86,6 @@ function CheckoutPage() {
     lang,
     t,
     openLocationSheet,
-    savedAddresses,
-    addSavedAddress,
     clearCart,
   } = usePPP();
   const location = useSelectedLocation();
@@ -291,23 +284,7 @@ function CheckoutPage() {
       });
 
       if (response.ok && response.order?.paymentUrl) {
-        if (
-          delivery &&
-          !savedAddresses.some(
-            (a) =>
-              a.street === address.street &&
-              postalCodeOf(a.postalCode) === postalCodeOf(address.postalCode),
-          )
-        ) {
-          addSavedAddress({
-            street: address.street,
-            unit: address.unit,
-            city: address.city || "Montréal",
-            province: "QC",
-            postalCode: postalCodeOf(address.postalCode) ?? address.postalCode,
-            instructions: address.instructions,
-          });
-        }
+        // Do not retain delivery details in the browser implicitly.
         // Clover Hosted Checkout: the customer pays on Clover's page, then comes back to the order page.
         track("checkout_payment_redirect", { lines: cart.length, mode });
         window.location.assign(response.order.paymentUrl);
