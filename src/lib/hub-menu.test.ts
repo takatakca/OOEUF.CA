@@ -1,6 +1,6 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { brandDishIds, DEFAULT_BRAND_ID, getBrand } from "@/config/brands";
+import { brandDishIds, DEFAULT_BRAND_ID, getBrand, orderLinkUrl } from "@/config/brands";
 import { NDG_LOCATION_ID } from "@/config/locations";
 import { cloverPhotoIds } from "@/data/clover/photos.generated";
 import { cloverSlotFor, cloverSnapshot } from "@/data/clover/overlay";
@@ -151,4 +151,24 @@ describe("O’oeuf public catalogue", () => {
       }
     }
   });
+
+  it("matches the public NDG Uber Eats listing and keeps inactive channels fail-closed", () => {
+    const brand = getBrand(DEFAULT_BRAND_ID);
+    const ndgLinks = brand.kitchens.find((kitchen) => kitchen.kitchen === "ndg")?.orderLinks ?? [];
+    const uber = ndgLinks.find((link) => link.platform === "ubereats");
+    expect(uber).toBeDefined();
+    if (!uber || uber.platform !== "ubereats") throw new Error("NDG Uber Eats link is missing");
+
+    // Public listing checked 2026-12-13: the 20-character path id is the base64url
+    // encoding of this store UUID; the listing itself still reports delivery unavailable.
+    expect(orderLinkUrl(uber, "fr")).toBe(
+      "https://www.ubereats.com/ca-fr/store/ooeufs-express-ndg/bLs3TMOiWVG4jBEUK9USGg",
+    );
+    expect(ndgLinks.find((link) => link.platform === "doordash")?.live).toBe(false);
+
+    const saintLeonardLinks =
+      brand.kitchens.find((kitchen) => kitchen.kitchen === "st-leonard")?.orderLinks ?? [];
+    expect(saintLeonardLinks.every((link) => !link.live)).toBe(true);
+  });
+
 });
