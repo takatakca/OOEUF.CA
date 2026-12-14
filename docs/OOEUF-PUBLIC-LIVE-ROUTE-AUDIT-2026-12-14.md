@@ -80,3 +80,14 @@ OOEUF.CA PR #2 remains OPEN / DRAFT / UNMERGED on `clone/pppmtl-structure`, HEAD
 7. Another thread is already handling BMBD PR #64 checkout proof and PR #65 terms draft; coordinate through BMBD shared notes rather than duplicate that work.
 
 **Safety:** no login/logout, email, external send, purchase, order, payment, reset, disconnect, merge, deployment, Coolify/DNS/Clover/merchant/catalogue/price mutation, production database access, or action on `inntime.ca`.
+
+
+### Fresh Clover and checkout GET — 2026-12-14 09:13 UTC
+
+- `GET https://ooeuf.on2go.ca/api/public/clover-menu` returned **HTTP 503**.
+- `GET https://ooeuf.ca/api/public/clover-menu` returned **HTTP 503**.
+- The public route's exact failure body is `Live Clover menu unavailable`. BMBD source `src/routes/api/public/clover-menu.ts` returns 503 when `fetchLiveInventory()` cannot provide a complete normalized inventory. Source requires all three reads: items, modifier_groups and categories. Public response does not reveal which upstream read failed; no credentials or server logs were accessed.
+- `GET /api/mobile/v1/catalog` returned a large response generated at `2026-12-14T09:13:04.890Z`; the reader capped extraction at 1,000,000 characters, so the full JSON and checkout flags could not be verified.
+- `GET /checkout` on apex and alias returned a page with an empty cart and BMBD checkout metadata; no form, input or payment control was rendered with the cart empty. No checkout or payment path was exercised.
+
+This supersedes any implication that public menu visibility proves live Clover inventory availability. The current 196-row mapping labels the catering item as available in the merged BMBD source only; the live Clover feed is currently unavailable.
