@@ -69,10 +69,10 @@
 
 ## Competitor check
 
-- [Allô mon Coco](https://allomoncoco.com/) — breakfast/brunch-led chain with menu and multi-location footprint; direct breakfast competitor.
-- [L'Oeufrier](https://loeufrier.ca/) — breakfast/brunch menu and multi-location restaurant network; direct breakfast competitor.
-- [Notre-Boeuf-de-Grâce](https://notreboeufdegrace.ca/) — burger-focused restaurant positioning; relevant burger/fast-casual competitor, less direct for breakfast.
-- Strategic implication: resolve OOEUF's intended positioning before promoting the broad pizza/chicken/pita/taco menu as a breakfast brand.
+- [Allô mon Coco](https://allomoncoco.com/en/menu/) — official menu is strongly breakfast/brunch-led: signature brunch, eggs Benedict, casseroles, waffles, crêpes/pancakes, omelets, light breakfasts, kids and lunch; beverages include coffee/tea, smoothies and specialty drinks.
+- [L'Oeufrier](https://www.loeufrier.ca/) — official site offers breakfast, lunch and kids menus plus gift cards and loyalty; its current location page lists **46 Quebec locations**, including NDG and Saint-Léonard.
+- [Notre-Boeuf-de-Grâce](https://www.notreboeufdegrace.ca/en/home) — burger-led fast-casual competitor; official positioning emphasizes fresh beef ground daily and house-made fries, poutine gravy, sauces and shakes, with multiple Montreal-area locations.
+- Strategic implication: OOEUF's current public site describes a broad 193-item fast-food menu, while its historical brand framing leans breakfast. Resolve the intended proposition before using breakfast-led messaging or treating this mixed catalogue as the approved Oeuf v3 menu.
 
 ## Required next actions (no production changes)
 
@@ -83,3 +83,10 @@
 5. Only after owner approval: update the candidate mapping and tests. No merge, deployment, Clover write, merchant/catalogue/price change, order or payment is authorized by this audit.
 
 **Safety:** `inntime.ca` untouched. No email/external message, purchase/order, reset, disconnect, merchant mutation, merge or deployment performed.
+
+
+## Competitor source check — 2026-12-14
+
+- Allô mon Coco official menu: https://allomoncoco.com/en/menu/ (brunch, eggs Benedict, casseroles, waffles, crêpes/pancakes, light breakfasts, omelets, kids, lunch and beverages).
+- L'Oeufrier official home and location directory: https://www.loeufrier.ca/ and https://www.loeufrier.ca/en/pages/emplacements (46 Quebec locations; NDG and Saint-Léonard listings; breakfast, lunch, kids, gift cards and loyalty).
+- Notre-Boeuf-de-Grâce official home: https://www.notreboeufdegrace.ca/en/home (burger and fast-casual positioning; fresh beef and house-made fries, poutine gravy, sauces and shakes).
