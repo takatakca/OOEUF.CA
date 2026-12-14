@@ -25,15 +25,22 @@ export function LocalSavedAddresses({ onSelect }: { onSelect?: (address: SavedAd
       </p>
       <ul className="mt-3 space-y-2">
         {savedAddresses.map((address) => {
-          const label = [address.street, address.unit, address.postalCode].filter(Boolean).join(", ");
+          const label = [address.street, address.unit, address.postalCode]
+            .filter(Boolean)
+            .join(", ");
           return (
-            <li key={address.id} className="flex flex-wrap items-center gap-2 border border-border p-2">
+            <li
+              key={address.id}
+              className="flex flex-wrap items-center gap-2 border border-border p-2"
+            >
               <MapPin className="h-4 w-4 shrink-0 text-primary" aria-hidden="true" />
               <span className="min-w-0 flex-1 break-words text-sm">{label}</span>
               {onSelect && (
                 <button
                   type="button"
-                  aria-label={t("Use address", "Utiliser l’adresse", "Usar dirección") + ": " + label}
+                  aria-label={
+                    t("Use address", "Utiliser l’adresse", "Usar dirección") + ": " + label
+                  }
                   onClick={() => onSelect(address)}
                   className="border border-border px-3 py-2 text-xs focus-ppp hover:border-primary"
                 >

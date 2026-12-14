@@ -68,7 +68,9 @@ describe("browser-local address controls", () => {
     action?.();
     expect(removeSavedAddress).toHaveBeenCalledExactlyOnceWith("address-0");
     expect(onSelect).not.toHaveBeenCalled();
-    expect(savedAddresses.map((address) => address.id)).toEqual(addresses.slice(1).map((a) => a.id));
+    expect(savedAddresses.map((address) => address.id)).toEqual(
+      addresses.slice(1).map((a) => a.id),
+    );
     expect(renderToStaticMarkup(<LocalSavedAddresses />)).not.toContain("Test Street 0");
   });
 

@@ -79,15 +79,7 @@ type Problem =
   "delivery_closed" | "address" | "outside" | "name" | "phone" | "email" | "email_needed";
 
 function CheckoutPage() {
-  const {
-    cart,
-    mode,
-    setMode,
-    lang,
-    t,
-    openLocationSheet,
-    clearCart,
-  } = usePPP();
+  const { cart, mode, setMode, lang, t, openLocationSheet, clearCart } = usePPP();
   const location = useSelectedLocation();
   const { accountsAvailable, customer } = useCustomerSession();
   const submitOrderFn = useServerFn(placeOrder);
