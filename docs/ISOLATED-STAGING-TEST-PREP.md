@@ -22,12 +22,12 @@ The exact workflow run for `6d0689d0d43ebdcaee6871f972ac6d3d78371115` completed 
 The controlling owner instruction is [takatak-v1/docs/INSTRUCTIONS-MATT.md](https://github.com/takatakca/takatak-v1/blob/main/docs/INSTRUCTIONS-MATT.md), dated 2026-12-10 22:00 EST, blob `b025ea1c479cfb1a3f450ec84a701a7a5684d9f6`. It supersedes the conflicting 2026-10-23 Drive catalogue v3 rules for bowls and pickup pricing:
 
 - Master reference: **198**; online menu target: **195**.
-- Three Chef's Bowls are marketing and **excluded from the online menu**.
+- Three Chef's Bowls are marketing and **excluded from the online menu**: “Bol Choix du Chef — Salade régulière”, “Bol Choix du Chef — Salade César” and “Bol Choix du Chef — Salade grecque”.
 - Pickup/ramassage: base price **+15%**; delivery: base price **+20%**.
-- Three takeout promotions remain displayed as **phone-only**; do not create them as online/Clover orderable items.
+- The three phone-only promotions identified in v3 are “Promo — Une pizza large 14\" (emporter seulement)”, “Promo — Repas familial (emporter seulement)” and “Promo — Super familial (emporter seulement)”; they remain display-only and must not be created as online/Clover orderable items.
 - Nineteen Clover items without a timeslot were already created and verified on 2026-12-10; do not recreate them.
 - The v3 document's 19 category totals sum to 198. Its older 3 bowls at +40% online and pickup at poster price are superseded by the later Matt instruction. v3 still documents TRIO +$5 / COMBO +$7; no conflicting later instruction was found in the files read in this pass.
-- No primary source verifies a 199th master item; do not infer a duplicate or equate it with CLEAN WATER.
+- The v3 document is internally inconsistent: its opening summary says 198 and its 19 category totals sum to 198, but its final section says 199 and gives the arithmetic 176 - 7 + 30 = 199. The newer 2026-12-10 Matt instruction explicitly sets the master at 198 / online at 195 and controls the policy, but no row-level evidence resolves the extra v3 count. Do not silently delete/merge a row or assume it is CLEAN WATER.
 
 **Scope mismatch still present in candidate code:** `src/data/catalog.generated.ts` has 175 generated products / 17 categories sourced from the Po Poulet NDG menu; `src/config/brands.ts` has 12 OOEUF rail IDs and `src/lib/hub-menu.ts` filters the customer-facing OOEUF menu to those mapped IDs. The older OOEUF `docs/DECISIONS.md` 12-item scope conflicts with Matt's newer same-menu-across-franchises instruction. The current public OOEUF page displays 193 products / 17 categories; Uber Eats exposes 18 categories including Chef's Bowls. These are four different states and must not be conflated. The 198→195 row-level online manifest, the three phone-only promotion display rules and the OOEUF candidate mapping still need a deterministic, read-only reconciliation before any catalogue change. **No item, price, modifier, bowl, promotion, mapping or Clover record was changed in this pass.**
 
