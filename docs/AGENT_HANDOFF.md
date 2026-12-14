@@ -1,3 +1,37 @@
+## 2026-12-14 ~03:09 EST — reprise OOEUF NDG, trois cycles vérifiés
+
+**Périmètre exact :** `takatakca/OOEUF.CA`, branche `clone/pppmtl-structure`, PR #2 `Clone de pppmtl pour O’oeuf déjeuner`. HEAD code contrôlé : `3d7b86a8a8be7d0ddd7c3966e151c73c035eb7a2`; base PR `951a289e70a2dac824338b0ed9d4fe3630d5bef5`. PR OPEN / DRAFT / UNMERGED / mergeable. Aucun autre dépôt/projet pris en charge.
+
+### Cycle 1 — GitHub, CI, site public
+
+- CI exacte [49239033069](https://github.com/takatakca/OOEUF.CA/actions/runs/49239033069) sur le HEAD code ci-dessus : COMPLETED / SUCCESS, 2/2 jobs; build Nitro, TypeScript, lint, tests applicatifs, migrations et tests PostgreSQL éphémères tous verts.
+- Lecture publique du jour : accueil `ooeuf.ca` consultable, 193 articles / 17 catégories, deux lieux; Rewards et achat cadeau indiqués non disponibles; la section d'aide affiche encore « Appeler BMBD ». Aucun SHA de production dans la page.
+- Les commentaires de relève PR #2 `7691842604`, `7691851724` et `7691881990` contiennent les preuves de chaque cycle et ont été relus après publication.
+
+### Cycle 2 — barrières source et absence de livraison
+
+- L'arbre au HEAD code contient seulement `.github/workflows/ci.yml`; aucun workflow de déploiement, Dockerfile/compose ou script de livraison identifié.
+- `brands.ts` marque Uber Eats NDG `live: true` et DoorDash `34525477` `live: false`; le registre d'exposition publique construit les liens selon ces drapeaux.
+- Le endpoint mobile `orders/check` utilise `mobileCheck` (validation seulement); `mobilePlace` est séparé et n'a pas été appelé. `/healthz` annonce uniquement la liveness du handler et un SHA build/runtime si disponible; un HTTP 200 ne certifie pas Clover.
+- `src/server.ts` démarre les workers Clover et BMO lorsque `DATABASE_URL` existe. Un éventuel staging doit donc être isolé, avec DB jetable/queues vides et trafic fournisseur bloqué. `backendEnabled=false` pour les adapters client.
+- Le détail est dans le commentaire PR `7691851724`, relu après publication.
+
+### Cycle 3 — manifeste et snapshot Clover, lecture seule
+
+- Manifeste maître : 198 lignes (192 candidats commandables + 3 promotions téléphone seulement = 195 visibles; 3 bols exclus en ligne).
+- Candidat : 175 produits / 17 catégories. Table Clover : 175 sites uniques et 175 IDs uniques; 175/175 IDs présents dans le snapshot versionné et 0 divergence de nom après normalisation.
+- Snapshot historique du 2026-10-29 : 178 articles, 176 disponibles. Deux lignes mappées sont déjà indisponibles dans cette copie : `Cheesecake CHOCOLAT CHIPS` et `CLEAN WATER`, retirés/discontinués dans le manifeste. Cela ne décrit pas l'inventaire Clover courant.
+- Les 175 articles candidats ne certifient pas la couverture des 192 lignes commandables du manifeste. Aucun ajout/suppression/prix/mapping n'a été déduit de ce snapshot ancien.
+- Lecture du jour des destinations publiques : DoorDash `34525477` affiche « OOeuf n'est pas actif » alors que le lien reste présent sur la page; Uber Eats affiche « Livraison non disponible », code postal H4B 2V5 et 16 h 30–03 h 15, divergents des données canoniques documentées. Le lecteur web n'a pas pu accéder à `/healthz`; code HTTP et SHA de production restent inconnus.
+
+### État et prochaine action
+
+**Non finalisé / NO-GO release.** Il manque : correspondance approuvée des 192 lignes du menu vers IDs Clover, prix de base, modificateurs et lieu; arbitrages Matt sur identité/positionnement, lieux/téléphone/heures, logo/photos et plateformes; textes clients / confidentialité approuvés; cible Coolify et autorité explicites, PostgreSQL, backup + restauration isolée, rollback, staging séparé, puis preuve origine `/healthz` avec SHA attendu + digest et test serveur non transactionnel autorisé. Ne pas fusionner ni déployer sur preuve CI seule.
+
+**Google Drive :** connecteur signalé exactement `DISABLED_BY_ADMIN / NOT_AVAILABLE` dans cette session; aucun accès lecture/écriture et aucune synchronisation Drive possible. Reprendre la synchronisation quand l'accès est rétabli, sans créer de doublon.
+
+Aucun code modifié, aucun appel à Clover/API marchande, aucune commande, aucun panier/checkout, paiement, achat, email, reset, secret, DNS, base de production, merge ou déploiement.
+
 ## 2026-12-14 02:29 EST — exact-head CI et durcissement hors réseau des brouillons mobile/juridiques
 
 - Reprise depuis le checkpoint final `3bc7526cf638c0fc0cbc2b8bf7e6ba72aa765cc2`: le run exact-head [49233832675](https://github.com/takatakca/OOEUF.CA/actions/runs/49233832675) est désormais COMPLETED/SUCCESS, 2/2 jobs. Toutes les étapes qualité (release checker hors réseau, build Nitro, TypeScript, lint, tests) et PostgreSQL (migrations, rôle limité, isolation tenant, paiements atomiques, leases, intégrations) ont réussi. Cette preuve CI ne prouve pas la production.
