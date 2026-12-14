@@ -451,3 +451,11 @@ Re-read GitHub handoff/worklog/task queue and Google Drive matrix/journal. Run 4
 - Draft design/validation/reconciliation recorded in `docs/OOEUF-MOBILE-LEGAL-DRAFTS.md` blob `768827859895b4dd654bef823f6d3ef66ccb3a18`. No Clover inventory API, order, payment, provider account or customer data accessed. No menu price, product count, bowl availability, location or provider mapping changed.
 - Current branch head at first post-change check was `59e0ef49f4553f7a37020927268ff1a7ce7419b4`; run [49233573262](https://github.com/takatakca/OOEUF.CA/actions/runs/49233573262) was PENDING at that check. The documentation updates below will advance the PR head again; that exact final head's CI must be checked separately before claiming it green.
 - No merge, deployment, Clover/merchant write, order, payment, reset, purchase, email, session email, DNS, production DB or secret change. PR #2 stays DRAFT. Legal drafts are not publishable. Verdict remains NON FINALISÉ / LIVE not certified.
+
+
+## 2026-12-14 02:05 EST — final exact-head CI checkpoint after draft files
+
+- PR #2 current head at verification: `a86166d8595c9aa55b23d677ff7f5a0e35e60b54`; PR OPEN / DRAFT / UNMERGED.
+- Exact-head workflow run [49233669715](https://github.com/takatakca/OOEUF.CA/actions/runs/49233669715) was still PENDING on the first and repeated check; no jobs had been returned yet. Do not claim the new draft/test commits are CI-green until a terminal result is available. The requested historical CI #49225800940 and intervening CI #49231880358 remain SUCCESS 2/2 on their own exact SHAs.
+- Draft file blobs verified by readback: app-return `07d9030dafd40810a888295db769fe095cc16fb3`; privacy `c6750ce282a7e668acebadb7d9d29e91a676eb84`; data-deletion `6b055ec85255e8f3de394ceedaea99d35a334cc5`; app-return test `712b15e14de87885d80d82428bb6c8cf90889533`; reconciliation document `768827859895b4dd654bef823f6d3ef66ccb3a18`. Drive supervisor checkpoint read back at revision `AIABs5-i3UWes60A5sJDi8uQEm_Z6BR8TfZZoy19Jey3_akmajj87ujeOGB3Vyav0iEkS1kWIIK0xlbVXtk8V3l97yHBr4VR0caQ29aLkqU`.
+- No catalogue, pricing, bowl, merchant, legal assertion or production behavior changed. All three HTML pages are drafts with noindex. PR remains unmerged and undeployed.
