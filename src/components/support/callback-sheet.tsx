@@ -23,8 +23,7 @@ interface CallbackSheetProps {
 export function CallbackSheet({ trigger, defaultLocationSlug }: CallbackSheetProps) {
   const { t } = usePPP();
   const locations = restaurantLocations.filter(
-    (l) =>
-      l.lifecycleStatus === "open" && (!defaultLocationSlug || l.slug === defaultLocationSlug),
+    (l) => l.lifecycleStatus === "open" && (!defaultLocationSlug || l.slug === defaultLocationSlug),
   );
 
   return (
