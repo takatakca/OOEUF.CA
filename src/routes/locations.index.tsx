@@ -17,12 +17,12 @@ export const Route = createFileRoute("/locations/")({
       {
         name: "description",
         content:
-          "Every O’oeuf déjeuner location: open restaurants in Notre-Dame-de-Grâce and Sainte-Catherine E, stores coming soon, and our original Montréal-Nord kitchen.",
+          "Find O’oeuf déjeuner locations in Montréal, view their addresses and details, and check available ordering options.",
       },
       { property: "og:title", content: "O’oeuf déjeuner Locations" },
       {
         property: "og:description",
-        content: "Find an open O’oeuf, see what's coming soon, and read our location history.",
+        content: "Find O’oeuf locations, view their details and check available ordering options.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/locations") },
