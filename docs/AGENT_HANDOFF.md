@@ -1,3 +1,14 @@
+## 2026-12-14 ~03:27 EST — reprise ChatGPT, cycle 2 (destinations livraison / routage)
+
+- Nouvelle lecture de la vitrine [OOEUF](https://ooeuf.ca/) : les deux liens Uber Eats et DoorDash sont toujours rendus publiquement; aucune commande, aucun panier et aucun checkout n'ont été ouverts.
+- [Uber Eats NDG](https://www.ubereats.com/ca-fr/store/ooeufs-express-ndg/bLs3TMOiWVG4jBEUK9USGg) identifie **O'OEUFS EXPRESS (NDG)** au 6280 Avenue Somerled, mais affiche l'adresse postale **H4B 2V5** et les heures **16 h 30–03 h 15**, différentes de la fiche OOEUF qui affiche **H3X 2B6** et **11 h–23 h**. Uber montre « Livraison non disponible » au moment de la lecture; sa FAQ précise toutefois que la disponibilité dépend de l'adresse de livraison saisie. Donc disponibilité générale non conclue; incohérence de fiche à faire confirmer par l'opérateur.
+- [DoorDash 34525477](https://www.doordash.com/fr-CA/store/34525477/) affiche explicitement « OOeuf n'est pas actif » / « n'est pas offert sur DoorDash pour le moment » alors que la vitrine publique continue de rendre son lien.
+- Source candidate relue : objet `BRANDS[id="ppp"]` de `src/config/brands.ts` marque Uber Eats NDG `live: true` et DoorDash `34525477` `live: false`; `external-presence.ts` construit les canaux à partir des liens marqués `live`. L'écart entre vitrine actuelle et indicateur source candidat ne permet pas d'identifier le commit servi; SHA LIVE absent. Ne pas modifier l'état commerçant ni réactiver/réécrire l'URL par inférence.
+- Action utile de ce cycle : les deux destinations et leur divergence vitrine/source sont ajoutées à la file de tâches et à la relève, avec demande de validation opérateur de l'identité, du postal code, des heures et de la disponibilité par adresse. Aucune modification Clover, Uber, DoorDash, menu, prix, site publié ou production.
+- Prochaine action précise : Matt / opérateur autorisé vérifie, dans les comptes commerçants, la fiche NDG, la bonne adresse officielle, les heures réelles, l'ID marchand et les destinations actives; ensuite seulement, préparer une correction candidate séparée et la faire approuver. Aucun compte marchand n'a été ouvert par cette session.
+
+---
+
 ## 2026-12-14 ~03:24 EST — reprise ChatGPT, cycle 1 (état dépôt / CI / vitrine)
 
 - Dépôt vérifié : `takatakca/OOEUF.CA`, `main` = `1d12d0b73f9d42d66493e1827f8a72277ba74654`; PR [#2](https://github.com/takatakca/OOEUF.CA/pull/2) reste OPEN / DRAFT / UNMERGED / mergeable, base `951a289e70a2dac824338b0ed9d4fe3630d5bef5`, branche `clone/pppmtl-structure`, HEAD contrôlé `6cde040b22f7a456187a33a757d55ee52d69482f`.

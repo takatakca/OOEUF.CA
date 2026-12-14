@@ -46,3 +46,11 @@
 - **Competitor check (2026-12-14):** Allô mon Coco's official menu is brunch-led (eggs Benedict, casseroles, waffles, crêpes/pancakes, omelets, light breakfast, kids and lunch); L'Oeufrier's official directory lists 46 Quebec locations including NDG and Saint-Léonard, with breakfast/lunch/kids, gift cards and loyalty; Notre-Boeuf-de-Grâce is burger/fast-casual led with fresh beef and house-made fries/poutine/sauces. See the technical audit for official source links.
 
 **Next actions:** owner approval of menu/prices and the 11 unresolved rows; operator-provided fresh read-only Clover export/API inspection for item/modifier/location IDs; owner/operator diagnosis of the bmbd /healthz identity mismatch; reconcile the public 193 vs manifest 195 count. No merge, deployment, Clover/merchant/catalogue/price write, order or payment. `inntime.ca` untouched.
+
+
+## 2026-12-14 — vérification destinations publiques NDG (cycle 2)
+
+- Vitrine OOEUF lue le 2026-12-14 : le lien Uber Eats et le lien DoorDash sont tous deux encore visibles.
+- Uber Eats « O'OEUFS EXPRESS (NDG) » affiche 6280 Avenue Somerled, postal **H4B 2V5** et heures **16:30–03:15**; la vitrine OOEUF affiche **H3X 2B6** et **11:00–23:00**. Au moment de la lecture, Uber affiche « Livraison non disponible », mais sa FAQ indique que la disponibilité dépend de l'adresse de livraison. Ne pas conclure à une indisponibilité générale ni corriger la fiche sans validation du compte marchand.
+- DoorDash store **34525477** affiche « OOeuf n'est pas actif » alors que la vitrine continue de présenter le lien. Le code candidat `src/config/brands.ts` (marque `ppp`) le marque `live: false`; Uber Eats NDG est `live: true`. Le registre candidat masque les canaux non marqués live, ce qui ne prouve pas la version actuellement servie.
+- **Blocage / décision requise :** Matt ou l'opérateur commerçant autorisé confirme l'identité de chaque fiche, l'adresse/postal code, les heures et la disponibilité par adresse, puis fournit les IDs marchands et URLs officielles par succursale. Ensuite seulement, corriger le candidat et revalider le rendu public lors d'un déploiement distinct autorisé. Aucun compte marchand consulté, aucun lien modifié, aucune commande/paiement effectués.
