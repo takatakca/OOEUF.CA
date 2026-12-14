@@ -192,7 +192,10 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
 
   it("rejects stale or forged shared-menu lines even in a mixed storefront cart", () => {
     const hub = requestFor(menuRepository.getItem("hot-dog-toaste")!);
-    const foreign = requestFor(menuRepository.getItem("sous-marin-steak")!);
+    const foreign = requestFor({
+      ...menuRepository.getItem("sous-marin-steak")!,
+      id: "shared-catalogue-only-item",
+    });
     expect(validateStorefrontOrder(hub)).toEqual(validateOrder(hub));
     for (const lines of [foreign.lines, [...hub.lines, ...foreign.lines]]) {
       expect(validateStorefrontOrder({ ...hub, lines }).errors[0]?.code).toBe("menu_changed");

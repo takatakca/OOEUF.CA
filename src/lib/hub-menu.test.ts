@@ -60,6 +60,9 @@ describe("O’oeuf public catalogue", () => {
   it("limits typed and voice searches, category matches and suggestions to the active menu", () => {
     const categoryIds = new Set(menuRepository.getCategories(ndg).map((c) => c.id));
     expect(categoryIds.size).toBeGreaterThan(2);
+    const poutineCategory = menuRepository.getCategories(ndg).find((category) => category.id === "cat-fries-poutine");
+    expect(poutineCategory?.nameFr).toBe("Frites & Poutines");
+    expect(poutineCategory?.descriptionFr).toContain("treize poutines");
     for (const lang of ["en", "fr", "es"] as const) {
       const result = searchMenu("burger", { lang, locationId: ndg });
       expect(result.items.some((item) => item.id === "hamburger")).toBe(true);
@@ -114,6 +117,8 @@ describe("O’oeuf public catalogue", () => {
 
   it("excludes off-menu placements and filters offers by dish and location", () => {
     expect(menuRepository.getOffers(ndg).map((offer) => offer.itemId)).toEqual([
+      "3-mcx-frites-sauce-salade-de-chou-pepsi",
+      "4-mcx-frites-sauce-salade-de-chou-pepsi",
       "poutine-classique",
     ]);
     expect(menuRepository.getOffers(other)).toEqual([]);
@@ -124,7 +129,7 @@ describe("O’oeuf public catalogue", () => {
     }
   });
 
-  it("drops a saved sibling product and keeps valid O’oeuf lines unchanged", () => {
+  it("drops a saved unknown product and keeps valid O’oeuf lines unchanged", () => {
     const valid = newLine(getHubItem("hot-dog-toaste")!, 1, "");
     const unknown = newLine({ ...items[0]!, id: "not-in-the-menu" }, 1, "");
     expect(reconcileSavedCart([valid, unknown], getHubItem, ndg)).toEqual({
@@ -138,12 +143,28 @@ describe("O’oeuf public catalogue", () => {
     for (const item of items) {
       const groups = item.modifierGroups ?? [];
       const base = Object.fromEntries(
-        groups.filter((group) => group.required).map((group) => [group.id, group.choices[0]!.id]),
+        groups
+          .filter((group) => (group.min ?? (group.required ? 1 : 0)) > 0)
+          .map((group) => [
+            group.id,
+            group.choices
+              .slice(0, group.min ?? 1)
+              .map((choice) => choice.id)
+              .join(","),
+          ]),
       );
       const cases = [
         base,
         ...groups.flatMap((group) =>
-          group.choices.map((choice) => ({ ...base, [group.id]: choice.id })),
+          group.choices.map((choice) => {
+            const minimum = group.min ?? (group.required ? 1 : 0);
+            const selected = [choice.id, ...(base[group.id]?.split(",") ?? []).filter((id) => id !== choice.id)];
+            for (const candidate of group.choices) {
+              if (selected.length >= Math.max(minimum, 1)) break;
+              if (!selected.includes(candidate.id)) selected.push(candidate.id);
+            }
+            return { ...base, [group.id]: selected.slice(0, Math.max(minimum, 1)).join(",") };
+          }),
         ),
       ];
       for (const selections of cases) {

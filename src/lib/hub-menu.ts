@@ -19,18 +19,5 @@ export function hubCategoriesFor(locationId: string | null) {
   const visible = new Set(hubItemsFor(locationId).map((item) => item.categoryId));
   return categories
     .filter((category) => visible.has(category.id))
-    .map((category) => {
-      // The shared category advertises standalone fries and thirteen poutines.
-      if (category.id !== "cat-fries-poutine") return category;
-      return {
-        ...category,
-        nameEn: "Poutines",
-        nameFr: "Poutines",
-        nameEs: "Poutines",
-        descriptionEn: "Classic and bacon poutine.",
-        descriptionFr: "Poutine classique et poutine au bacon.",
-        descriptionEs: "Poutine clásica y poutine con tocino.",
-      };
-    })
     .sort((a, b) => a.sortOrder - b.sortOrder);
 }
