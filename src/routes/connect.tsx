@@ -6,7 +6,6 @@ import { MobileOrderBar } from "@/components/layout/mobile-order-bar";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { SearchOverlay } from "@/components/search/search-overlay";
 import { LocationSheet } from "@/components/layout/location-sheet";
-import { StayInTheLoop } from "@/components/marketing/stay-in-the-loop";
 import { pppSocials } from "@/components/home/follow-ppp";
 import { GoogleGlyph } from "@/components/brand/social-icons";
 import { usePPP } from "@/context/ppp-store";
@@ -18,16 +17,16 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/connect")({
   head: () => ({
     meta: [
-      { title: "Find O’oeuf déjeuner Online | NDG Montréal" },
+      { title: "Find PPP Pizzeria Online | NDG Montréal" },
       {
         name: "description",
         content:
-          "Order O’oeuf déjeuner in NDG direct, or on Uber Eats, DoorDash and Skip. Follow O’oeuf on Instagram, TikTok, Facebook and X, and find us on Google.",
+          "Order PPP Pizzeria in NDG direct, or on Uber Eats, DoorDash and Skip. Follow PPP on Instagram, TikTok, Facebook and X, and find us on Google.",
       },
-      { property: "og:title", content: "Find O’oeuf déjeuner Online" },
+      { property: "og:title", content: "Find PPP Pizzeria Online" },
       {
         property: "og:description",
-        content: "Every way to order, follow and reach O’oeuf déjeuner at 6280 Av. Somerled, NDG.",
+        content: "Every way to order, follow and reach PPP Pizzeria at 6280 Av. Somerled, NDG.",
       },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/connect") },
@@ -47,13 +46,13 @@ function ConnectPage() {
       <PPPHeader />
       <main className="mx-auto max-w-[110rem] px-3 pt-24 sm:px-6 lg:pt-28">
         <h1 className="font-display text-5xl uppercase leading-[0.85] sm:text-7xl">
-          {t("Find O’oeuf", "Trouver O’oeuf")}{" "}
+          {t("Find PPP", "Trouver PPP")}{" "}
           <span className="text-flame">{t("online", "en ligne")}</span>
         </h1>
         <p className="mt-3 max-w-2xl text-sm text-muted-foreground">
           {t(
-            "Order O’oeuf déjeuner in Notre-Dame-de-Grâce for pickup or delivery — direct with O’oeuf, or on Uber Eats, DoorDash and Skip.",
-            "Commandez O’oeuf déjeuner à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec O’oeuf, ou sur Uber Eats, DoorDash et Skip.",
+            "Order PPP Pizzeria in Notre-Dame-de-Grâce for pickup or delivery — direct with PPP, or on Uber Eats, DoorDash and Skip.",
+            "Commandez PPP Pizzeria à Notre-Dame-de-Grâce pour cueillette ou livraison — direct avec PPP, ou sur Uber Eats, DoorDash et Skip.",
           )}
         </p>
 
@@ -66,7 +65,7 @@ function ConnectPage() {
               to="/order"
               className="press-tap cta-glow flex items-center justify-between gap-3 bg-primary p-5 font-display text-2xl uppercase leading-none text-primary-foreground focus-ppp"
             >
-              {t("O’oeuf Direct", "O’oeuf Direct")}
+              {t("PPP Direct", "PPP Direct")}
               <ArrowUpRight className="h-5 w-5" />
             </Link>
             {orderingChannels.map((c) => (
@@ -76,7 +75,6 @@ function ConnectPage() {
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackExternalOrder(c.id)}
-                aria-label={c.labelEn}
                 className="press-tap group flex flex-col justify-between gap-4 border border-border bg-card p-4 transition-all hover:-translate-y-0.5 hover:border-primary focus-ppp"
               >
                 <img
@@ -103,7 +101,7 @@ function ConnectPage() {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => trackSocialLink(s.id)}
-                  aria-label={`Visit O’oeuf déjeuner on ${s.name}`}
+                  aria-label={`Visit PPP Pizzeria on ${s.name}`}
                   className="group inline-flex items-center gap-2 border border-border px-5 py-3 transition-transform duration-200 hover:scale-[1.08] hover:border-primary focus-ppp"
                 >
                   <s.Icon className="h-5 w-5 text-primary" />
@@ -138,7 +136,7 @@ function ConnectPage() {
               ].map((d) => (
                 <li key={d.name}>
                   <a
-                    href={d.href ?? undefined}
+                    href={d.href}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="flex items-center justify-between border border-border px-4 py-3 text-sm uppercase tracking-widest transition-colors hover:border-primary focus-ppp"
@@ -200,9 +198,12 @@ function ConnectPage() {
           </div>
         </section>
 
-        <section className="mt-8">
-          <StayInTheLoop />
-        </section>
+        <Link
+          to="/offers"
+          className="mt-8 inline-flex border border-border px-5 py-3 font-display text-lg uppercase focus-ppp"
+        >
+          {t("See current offers", "Voir les offres en cours", "Ver las ofertas actuales")}
+        </Link>
       </main>
       <PPPFooter />
       <MobileOrderBar />

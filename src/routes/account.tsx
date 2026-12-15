@@ -7,7 +7,6 @@ import { LocationSheet } from "@/components/layout/location-sheet";
 import { OrderSheet } from "@/components/layout/order-sheet";
 import { usePPP } from "@/context/ppp-store";
 import { SignedOutHero } from "@/components/account/signed-out-hero";
-import { LocalSavedAddresses } from "@/components/account/local-saved-addresses";
 import { PreferredNameStep } from "@/components/account/preferred-name-step";
 import { MemberDashboard } from "@/components/account/member-dashboard";
 import { useCustomerSession } from "@/lib/customer/session";
@@ -16,14 +15,13 @@ import { canonicalUrl } from "@/config/site";
 export const Route = createFileRoute("/account")({
   head: () => ({
     meta: [
-      { title: "My O’oeuf Account | O’oeuf déjeuner NDG" },
+      { title: "My PPP Account | PPP Pizzeria NDG" },
       { name: "robots", content: "noindex" },
       {
         name: "description",
-        content:
-          "Your O’oeuf NDG account: recent orders, rewards points, favourites and gift cards.",
+        content: "Your PPP NDG account: recent orders, rewards points, favourites and gift cards.",
       },
-      { property: "og:title", content: "My O’oeuf Account" },
+      { property: "og:title", content: "My PPP Account" },
       { property: "og:description", content: "Recent orders, rewards, favourites and gift cards." },
       { property: "og:type", content: "website" },
       { property: "og:url", content: canonicalUrl("/account") },
@@ -53,14 +51,7 @@ function AccountPage() {
           </div>
         )}
 
-        {status === "signed_out" && (
-          <>
-            <SignedOutHero accountsAvailable={accountsAvailable} />
-            <div className="mt-3">
-              <LocalSavedAddresses />
-            </div>
-          </>
-        )}
+        {status === "signed_out" && <SignedOutHero accountsAvailable={accountsAvailable} />}
 
         {status === "onboarding" && <PreferredNameStep />}
 

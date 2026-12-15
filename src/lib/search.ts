@@ -1,14 +1,5 @@
-import type { Lang, MenuCategory, MenuItem } from "@/data/menu";
-import { hubCategoriesFor, hubItemsFor } from "@/lib/hub-menu";
+import { categories, menuItems, type Lang, type MenuCategory, type MenuItem } from "@/data/menu";
 import { expandFoodTerm } from "@/data/food-terms";
-
-/** Shared shortcuts for the home page and search overlay. */
-export const menuSearchSuggestions: Record<Lang, string>[] = [
-  { en: "Poutine", fr: "Poutine", es: "Poutine" },
-  { en: "Burger", fr: "Burger", es: "Hamburguesa" },
-  { en: "Hot dog", fr: "Hot-dog", es: "Perro caliente" },
-  { en: "Onion rings", fr: "Rondelles d’oignon", es: "Aros de cebolla" },
-];
 
 export function normalize(value: string) {
   return value
@@ -88,7 +79,6 @@ const STOP_WORDS = new Set([
 
 export function tokenize(query: string) {
   return normalize(query)
-    .replace(/\b(?:perros? calientes?|hot dogs?)\b/g, "hotdog")
     .split(" ")
     .filter((w) => w.length > 1 && !STOP_WORDS.has(w));
 }
@@ -109,8 +99,13 @@ export interface SearchResults {
 
 /** Deterministic pairing rules — replaceable by a server-side semantic service later. */
 const RELATED_CATEGORIES: Record<string, string[]> = {
-  "cat-fries-poutine": ["cat-snack-bar"],
-  "cat-snack-bar": ["cat-fries-poutine"],
+  "cat-pizza": ["cat-sides", "cat-combos"],
+  "cat-chicken": ["cat-pita", "cat-combos"],
+  "cat-pita": ["cat-sides", "cat-combos"],
+  "cat-burgers": ["cat-sides", "cat-combos"],
+  "cat-sides": ["cat-combos", "cat-burgers"],
+  "cat-combos": ["cat-sides", "cat-dessert"],
+  "cat-dessert": ["cat-combos"],
 };
 
 function haystack(parts: Array<string | string[]>) {
@@ -123,7 +118,7 @@ function haystack(parts: Array<string | string[]>) {
 /**
  * The catalog is static, so every searchable string is normalized once at
  * module load. Keystroke-time search then only scans short lowercase strings —
- * no per-render normalization of the catalogue.
+ * no per-render normalization of 175 items.
  */
 interface ItemIndex {
   names: string;
@@ -133,7 +128,7 @@ interface ItemIndex {
 }
 
 const CATEGORY_INDEX = new Map<string, { names: string; aliases: string; desc: string }>(
-  hubCategoriesFor(null).map((c) => [
+  categories.map((c) => [
     c.id,
     {
       names: haystack([c.nameEn, c.nameFr, c.nameEs ?? ""]),
@@ -144,24 +139,12 @@ const CATEGORY_INDEX = new Map<string, { names: string; aliases: string; desc: s
 );
 
 const ITEM_INDEX = new Map<string, ItemIndex>(
-  hubItemsFor(null).map((i) => [
+  menuItems.map((i) => [
     i.id,
     {
       names: haystack([i.nameEn, i.nameFr, i.nameEs ?? ""]),
-      // Generated items inherit category-wide aliases (including "hot dog" for every burger).
-      // Keep those for category discovery and use only the dish's own wording for item matches.
-      aliases: haystack(
-        [i.aliasesEn, i.aliasesFr, i.aliasesEs ?? []]
-          .flat()
-          .filter(
-            (a) => !CATEGORY_INDEX.get(i.categoryId)?.aliases.split(" | ").includes(normalize(a)),
-          ),
-      ),
-      desc: haystack([
-        i.descriptionEn.split("Served on its own — add")[0] ?? "",
-        i.descriptionFr,
-        i.descriptionEs ?? "",
-      ]),
+      aliases: haystack([i.aliasesEn, i.aliasesFr, i.aliasesEs ?? []]),
+      desc: haystack([i.descriptionEn, i.descriptionFr, i.descriptionEs ?? ""]),
       // Only the choices that define the item (required groups): Clover's add-on groups (extra drink,
       // suggested desserts…) are offered on almost every item and would make every search match everything.
       options: haystack(
@@ -170,7 +153,8 @@ const ITEM_INDEX = new Map<string, ItemIndex>(
           .flatMap((g) => [
             g.labelEn,
             g.labelFr,
-            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr]),
+            g.labelEs ?? "",
+            ...g.choices.flatMap((c) => [c.labelEn, c.labelFr, c.labelEs ?? ""]),
           ]),
       ),
     },
@@ -201,7 +185,7 @@ function scoreCategory(cat: MenuCategory, terms: string[]) {
   return score;
 }
 
-function scoreItem(item: MenuItem, terms: string[], includeOptions = false) {
+function scoreItem(item: MenuItem, terms: string[]) {
   const idx = ITEM_INDEX.get(item.id);
   if (!idx) return 0;
   let score = 0;
@@ -211,7 +195,7 @@ function scoreItem(item: MenuItem, terms: string[], includeOptions = false) {
       else if (idx.names.includes(term)) score += 7;
       if (idx.aliases.includes(term)) score += 5;
       if (idx.desc.includes(term)) score += 2;
-      if (includeOptions && idx.options.includes(term)) score += 3;
+      if (idx.options.includes(term)) score += 3;
     }
   }
   return score;
@@ -227,8 +211,9 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
     return { query, terms, categories: [], items: [], related: [], isEmpty: true };
   }
 
-  const available = hubItemsFor(context.locationId ?? null);
-  const categories = hubCategoriesFor(context.locationId ?? null);
+  const available = menuItems.filter(
+    (i) => i.isAvailable && (!context.locationId || i.locationIds.includes(context.locationId)),
+  );
 
   const scoredCats = categories
     .map((c) => ({ c, s: scoreCategory(c, terms) }))
@@ -237,16 +222,13 @@ export function searchMenu(query: string, context: SearchContext): SearchResults
 
   const matchedCatIds = new Set(scoredCats.map((x) => x.c.id));
 
-  // Only fall back to option and category matches when no actual dish matches.
-  // For example, searching for onion rings must not list every burger with optional onions.
-  const scoredItems = available.map((i) => ({ i, s: scoreItem(i, terms) })).filter((x) => x.s > 0);
-  if (!scoredItems.length) {
-    for (const i of available) {
-      const s = scoreItem(i, terms, true) + (matchedCatIds.has(i.categoryId) ? 3 : 0);
-      if (s > 0) scoredItems.push({ i, s });
-    }
-  }
-  scoredItems.sort((a, b) => b.s - a.s);
+  const scoredItems = available
+    .map((i) => ({
+      i,
+      s: scoreItem(i, terms) + (matchedCatIds.has(i.categoryId) ? 3 : 0),
+    }))
+    .filter((x) => x.s > 0)
+    .sort((a, b) => b.s - a.s);
 
   const resultCats = scoredCats.map((x) => x.c);
   const relatedIds = new Set<string>();

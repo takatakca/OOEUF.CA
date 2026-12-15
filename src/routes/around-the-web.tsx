@@ -19,28 +19,25 @@ import { getSummariesSync } from "@/lib/reputation/repositories";
 import { NDG_LOCATION_ID, restaurantLocations } from "@/config/locations";
 import { canonicalUrl } from "@/config/site";
 
-const CANONICAL = canonicalUrl("/around-the-web");
-
 export const Route = createFileRoute("/around-the-web")({
   head: () => ({
     meta: [
-      { title: "Talking About O’oeuf — Around the Web | O’oeuf déjeuner" },
+      { title: "Talking About PPP — Around the Web | PPP Pizzeria Montréal" },
       {
         name: "description",
         content:
-          "Every place O’oeuf déjeuner shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
+          "Every place PPP Pizzeria shows up online: Google, review platforms, directories, social accounts, delivery marketplaces, and a history section for the original Montréal-Nord identity.",
       },
-      { property: "og:title", content: "Talking About O’oeuf — Around the Web" },
+      { property: "og:title", content: "Talking About PPP — Around the Web" },
       {
         property: "og:description",
-        content:
-          "A single directory of O’oeuf déjeuner's real online presence, current and historic.",
+        content: "A single directory of PPP Pizzeria's real online presence, current and historic.",
       },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: CANONICAL },
+      { property: "og:url", content: canonicalUrl("/around-the-web") },
       { name: "twitter:card", content: "summary" },
     ],
-    links: [{ rel: "canonical", href: CANONICAL }],
+    links: [{ rel: "canonical", href: canonicalUrl("/around-the-web") }],
     scripts: [
       {
         type: "application/ld+json",
@@ -53,7 +50,7 @@ export const Route = createFileRoute("/around-the-web")({
               "@type": "ListItem",
               position: 2,
               name: "Around the Web",
-              item: CANONICAL,
+              item: canonicalUrl("/around-the-web"),
             },
           ],
         }),
@@ -128,8 +125,8 @@ function AroundTheWebPage() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               {t(
-                "O’oeuf doesn't republish customer reviews here. Read them where they were written, on the platforms customers trust.",
-                "O’oeuf ne republie pas les avis ici. Lisez-les là où ils ont été écrits, sur les plateformes de confiance.",
+                "PPP doesn't republish customer reviews here. Read them where they were written, on the platforms customers trust.",
+                "PPP ne republie pas les avis ici. Lisez-les là où ils ont été écrits, sur les plateformes de confiance.",
               )}
             </p>
             <div className="mt-6">
@@ -151,10 +148,10 @@ function AroundTheWebPage() {
 
         <PresenceBand
           eyebrow={t("Follow the kitchen", "Suivez la cuisine")}
-          title={t("O’oeuf, day to day", "O’oeuf, au quotidien")}
+          title={t("PPP, day to day", "PPP, au quotidien")}
           intro={t(
-            "New drops, specials and what's coming out of the fryer — posted by the O’oeuf team on the accounts below.",
-            "Nouveautés, spéciaux et ce qui sort de la friteuse — publiés par l'équipe O’oeuf sur les comptes ci-dessous.",
+            "New drops, specials and what's coming out of the fryer — posted by the PPP team on the accounts below.",
+            "Nouveautés, spéciaux et ce qui sort de la friteuse — publiés par l'équipe PPP sur les comptes ci-dessous.",
           )}
           records={social}
           actionLabel={t("Follow", "Suivre")}
@@ -162,10 +159,10 @@ function AroundTheWebPage() {
 
         <PresenceBand
           eyebrow={t("Order your way", "Commandez à votre façon")}
-          title={t("Where you can order O’oeuf", "Où commander O’oeuf")}
+          title={t("Where you can order PPP", "Où commander PPP")}
           intro={t(
-            "Delivery marketplaces carry the O’oeuf menu too. Prices and fees are set by each platform.",
-            "Les plateformes de livraison proposent aussi le menu O’oeuf. Les prix et frais sont fixés par chaque plateforme.",
+            "Delivery marketplaces carry the PPP menu too. Prices and fees are set by each platform.",
+            "Les plateformes de livraison proposent aussi le menu PPP. Les prix et frais sont fixés par chaque plateforme.",
           )}
           records={ordering}
           actionLabel={t("Order here", "Commander ici")}
@@ -181,8 +178,8 @@ function AroundTheWebPage() {
             </h2>
             <p className="mt-2 max-w-2xl text-sm text-muted-foreground">
               {t(
-                "O’oeuf began on Rue Léger in Montréal-Nord. Those pages still exist online, so we point at them honestly — they belong to that first kitchen, not to the Somerled restaurant serving you today.",
-                "O’oeuf a commencé rue Léger, à Montréal-Nord. Ces pages existent toujours en ligne, alors nous les indiquons honnêtement — elles appartiennent à cette première cuisine, pas au restaurant de Somerled qui vous sert aujourd'hui.",
+                "PPP began on Rue Léger in Montréal-Nord. Those pages still exist online, so we point at them honestly — they belong to that first kitchen, not to the Somerled restaurant serving you today.",
+                "PPP a commencé rue Léger, à Montréal-Nord. Ces pages existent toujours en ligne, alors nous les indiquons honnêtement — elles appartiennent à cette première cuisine, pas au restaurant de Somerled qui vous sert aujourd'hui.",
               )}
             </p>
             <div className="mt-6 grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
@@ -201,7 +198,7 @@ function AroundTheWebPage() {
 
         <Reveal as="section" className="mt-16">
           <h2 className="font-display text-2xl uppercase leading-none">
-            {t("Every O’oeuf link, in one place", "Tous les liens O’oeuf, au même endroit")}
+            {t("Every PPP link, in one place", "Tous les liens PPP, au même endroit")}
           </h2>
           <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-4">
             {everything.map((r) => (
@@ -218,8 +215,8 @@ function AroundTheWebPage() {
               </h2>
               <p className="mt-2 max-w-xl text-sm text-muted-foreground">
                 {t(
-                  "Ordering straight from O’oeuf keeps the menu, the prices and the crew all in one place.",
-                  "Commander directement chez O’oeuf garde le menu, les prix et l'équipe au même endroit.",
+                  "Ordering straight from PPP keeps the menu, the prices and the crew all in one place.",
+                  "Commander directement chez PPP garde le menu, les prix et l'équipe au même endroit.",
                 )}
               </p>
             </div>
@@ -234,7 +231,7 @@ function AroundTheWebPage() {
                 to="/locations"
                 className="press-tap inline-flex items-center justify-center border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp"
               >
-                {t("Find a O’oeuf", "Trouver un O’oeuf")}
+                {t("Find a PPP", "Trouver un PPP")}
               </Link>
             </div>
           </div>

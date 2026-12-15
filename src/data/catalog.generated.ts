@@ -1,4 +1,4 @@
-// AUTO-GENERATED from the owner-approved shared menu and Clover snapshot (facts only; wording is original O’oeuf copy).
+// AUTO-GENERATED from the published PPP NDG ordering menu (facts only; wording is original PPP copy).
 // Regenerating: see /tmp/ppp/gen2.py. Do not hand-edit prices or item names here.
 import foodPizza from "@/assets/food-pizza.jpg";
 import foodChicken from "@/assets/food-chicken.jpg";
@@ -18,7 +18,7 @@ export const generatedCategories: GeneratedCategory[] = [
     nameEn: "Fried Chicken",
     nameFr: "Poulet frit",
     descriptionEn: "Pressure-fried chicken by the piece with fries, coleslaw and a drink.",
-    descriptionFr: "Poulet frit au morceau avec frites, salade de chou et breuvage.",
+    descriptionFr: "Poulet frit au morceau avec frites, salade de chou et boisson.",
     aliasesEn: ["fried chicken", "chicken"],
     aliasesFr: ["poulet frit", "poulet"],
     image: foodChicken,
@@ -44,7 +44,7 @@ export const generatedCategories: GeneratedCategory[] = [
     descriptionEn:
       "Eighteen numbered trios: burgers, hot-dogs, pitas, pasta and pizza, drink included.",
     descriptionFr:
-      "Dix-huit trios numérotés : burgers, hot-dogs, pitas, pâtes et pizza, breuvage incluse.",
+      "Dix-huit trios numérotés : burgers, hot-dogs, pitas, pâtes et pizza, boisson incluse.",
     aliasesEn: ["trio", "combo", "meal deal"],
     aliasesFr: ["trio", "combo", "repas"],
     image: comboBurger,
@@ -57,7 +57,7 @@ export const generatedCategories: GeneratedCategory[] = [
     nameFr: "Combos familiaux",
     descriptionEn: "Feed the whole table: four plates, four pitas or a taco spread with drinks.",
     descriptionFr:
-      "Pour toute la table : quatre assiettes, quatre pitas ou un trio tacos avec breuvages.",
+      "Pour toute la table : quatre assiettes, quatre pitas ou un trio tacos avec boissons.",
     aliasesEn: ["family", "sharing", "group"],
     aliasesFr: ["famille", "partage", "groupe"],
     image: comboPita,
@@ -300,11 +300,11 @@ export const generatedItems: GeneratedItem[] = [
     id: "trio-2-cheeseburger-6-ailes-de-poulet-boisson-gazeus",
     categoryId: "cat-trios",
     nameEn: "Trio #2 — Cheeseburger + 6 chicken wings + soft drink",
-    nameFr: "Trio #2 — Cheeseburger + 6 ailes de poulet + breuvage gazeux",
+    nameFr: "Trio #2 — Cheeseburger + 6 ailes de poulet + boisson gazeuse",
     descriptionEn:
       "Built with cheeseburger + 6 chicken wings + soft drink. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec cheeseburger + 6 ailes de poulet + breuvage gazeux. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec cheeseburger + 6 ailes de poulet + boisson gazeuse. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["trio", "combo", "meal deal"],
     aliasesFr: ["trio", "combo", "repas"],
     price: 20.39,
@@ -358,11 +358,11 @@ export const generatedItems: GeneratedItem[] = [
     id: "trio-5-burger-poulet-6-ailes-de-poulet-boisson-gazeu",
     categoryId: "cat-trios",
     nameEn: "Trio #5 — Burger chicken + 6 chicken wings + soft drink",
-    nameFr: "Trio #5 — Burger poulet + 6 ailes de poulet + breuvage gazeux",
+    nameFr: "Trio #5 — Burger poulet + 6 ailes de poulet + boisson gazeuse",
     descriptionEn:
       "Built with burger chicken + 6 chicken wings + soft drink. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec burger poulet + 6 ailes de poulet + breuvage gazeux. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec burger poulet + 6 ailes de poulet + boisson gazeuse. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["trio", "combo", "meal deal"],
     aliasesFr: ["trio", "combo", "repas"],
     price: 20.39,
@@ -604,11 +604,11 @@ export const generatedItems: GeneratedItem[] = [
     id: "trio-6-burger-double-poulet-mozza-rondelles-d-oignon",
     categoryId: "cat-trios",
     nameEn: "Trio #6 — Burger double chicken mozza + onion rings + soft drink",
-    nameFr: "Trio #6 — Burger double poulet mozza + rondelles d'oignon + breuvage gazeux",
+    nameFr: "Trio #6 — Burger double poulet mozza + rondelles d'oignon + boisson gazeuse",
     descriptionEn:
       "Built with burger double chicken mozza + onion rings + soft drink. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec burger double poulet mozza + rondelles d'oignon + breuvage gazeux. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec burger double poulet mozza + rondelles d'oignon + boisson gazeuse. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["trio", "combo", "meal deal"],
     aliasesFr: ["trio", "combo", "repas"],
     price: 25.19,
@@ -620,11 +620,11 @@ export const generatedItems: GeneratedItem[] = [
     id: "trio-3-cheeseburger-double-rondelles-d-oignon-boisso",
     categoryId: "cat-trios",
     nameEn: "Trio #3 — Cheeseburger double + onion rings + soft drink",
-    nameFr: "Trio #3 — Cheeseburger double + rondelles d'oignon + breuvage gazeux",
+    nameFr: "Trio #3 — Cheeseburger double + rondelles d'oignon + boisson gazeuse",
     descriptionEn:
       "Built with cheeseburger double + onion rings + soft drink. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec cheeseburger double + rondelles d'oignon + breuvage gazeux. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec cheeseburger double + rondelles d'oignon + boisson gazeuse. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["trio", "combo", "meal deal"],
     aliasesFr: ["trio", "combo", "repas"],
     price: 20.39,
@@ -668,11 +668,11 @@ export const generatedItems: GeneratedItem[] = [
     id: "trio-4-2-burgers-poulet-frite-boisson-gazeuse",
     categoryId: "cat-trios",
     nameEn: "Trio #4 — 2 burgers chicken + fries + soft drink",
-    nameFr: "Trio #4 — 2 burgers poulet + frite + breuvage gazeux",
+    nameFr: "Trio #4 — 2 burgers poulet + frite + boisson gazeuse",
     descriptionEn:
       "Built with 2 burgers chicken + fries + soft drink. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec 2 burgers poulet + frite + breuvage gazeux. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec 2 burgers poulet + frite + boisson gazeuse. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["trio", "combo", "meal deal"],
     aliasesFr: ["trio", "combo", "repas"],
     price: 25.19,
@@ -839,11 +839,11 @@ export const generatedItems: GeneratedItem[] = [
     id: "trio-1-2-hamburgers-frite-boisson-gazeuse",
     categoryId: "cat-trios",
     nameEn: "Trio #1 — 2 hamburgers + fries + soft drink",
-    nameFr: "Trio #1 — 2 hamburgers + frite + breuvage gazeux",
+    nameFr: "Trio #1 — 2 hamburgers + frite + boisson gazeuse",
     descriptionEn:
       "Built with 2 hamburgers + fries + soft drink. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec 2 hamburgers + frite + breuvage gazeux. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec 2 hamburgers + frite + boisson gazeuse. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["trio", "combo", "meal deal"],
     aliasesFr: ["trio", "combo", "repas"],
     price: 19.19,
@@ -859,7 +859,7 @@ export const generatedItems: GeneratedItem[] = [
     descriptionEn:
       "Built with combo family 12 tacos with toppings and sauces included of your choice, plus 4 drinks. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec combo familial 12 tacos avec garnitures et sauces incluses au choix, plus 4 breuvages. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec combo familial 12 tacos avec garnitures et sauces incluses au choix, plus 4 boissons. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["family", "sharing", "group"],
     aliasesFr: ["famille", "partage", "groupe"],
     price: 43.19,
@@ -875,7 +875,7 @@ export const generatedItems: GeneratedItem[] = [
     descriptionEn:
       "Built with 4 plates of your choice and 4 drinks. Choose house, Greek or Caesar salad. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec 4 assiettes au choix et 4 breuvages. Choisissez salade maison, grecque ou César. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec 4 assiettes au choix et 4 boissons. Choisissez salade maison, grecque ou César. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["family", "sharing", "group"],
     aliasesFr: ["famille", "partage", "groupe"],
     price: 76.79,
@@ -903,7 +903,7 @@ export const generatedItems: GeneratedItem[] = [
     descriptionEn:
       "Built with 4 pitas of your choice, with toppings and sauces for each pita, plus 4 drinks. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec 4 pitas au choix, avec garnitures et sauces pour chaque pita, plus 4 breuvages. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec 4 pitas au choix, avec garnitures et sauces pour chaque pita, plus 4 boissons. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["family", "sharing", "group"],
     aliasesFr: ["famille", "partage", "groupe"],
     price: 55.19,
@@ -914,15 +914,16 @@ export const generatedItems: GeneratedItem[] = [
   {
     id: "service-traiteur-noel",
     categoryId: "cat-family-combos",
-    nameEn: "Christmas catering service",
-    nameFr: "Service traiteur NOEL",
-    descriptionEn: "Complete catering service for 15 people.",
-    descriptionFr: "Service traiteur complet pour 15 personnes.",
-    aliasesEn: ["catering", "christmas catering", "catering service"],
-    aliasesFr: ["traiteur", "service traiteur", "service traiteur noel"],
+    nameEn: "service traiteur NOEL",
+    nameFr: "service traiteur NOEL",
+    descriptionEn: "SERVICE TRAITEUR COMPLET 15 PERSONNE",
+    descriptionFr: "SERVICE TRAITEUR COMPLET 15 PERSONNE",
+    aliasesEn: ["family", "sharing", "group", "catering", "christmas"],
+    aliasesFr: ["famille", "partage", "groupe", "traiteur", "noel"],
     price: 434.88,
     compareAtPrice: null,
-    image: "https://cloverstatic.com/menu-assets/items/7X4NWSHNHSJTM.jpeg",
+    image:
+      "https://cloverstatic.com/menu-assets/items/7X4NWSHNHSJTM.jpeg?v=1797017209104?1797017213928",
     modifierGroups: [],
   },
   {
@@ -1329,7 +1330,7 @@ export const generatedItems: GeneratedItem[] = [
     nameFr: "Combo #11 — Pizza Moyenne + sous-marin + Pepsi",
     descriptionEn: "Built with pizza Medium + sub + Pepsi. Includes a pizza, a sub and a drink.",
     descriptionFr:
-      "Monté avec pizza Moyenne + sous-marin + Pepsi. Inclut une pizza, un sous-marin et un breuvage.",
+      "Monté avec pizza Moyenne + sous-marin + Pepsi. Inclut une pizza, un sous-marin et une boisson.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 44.28,
@@ -1344,7 +1345,7 @@ export const generatedItems: GeneratedItem[] = [
     nameFr: "Combo #12 — Pizza Large + sous-marin + Pepsi",
     descriptionEn: "Built with pizza Large + sub + Pepsi. Includes a pizza, a sub and a drink.",
     descriptionFr:
-      "Monté avec pizza Large + sous-marin + Pepsi. Inclut une pizza, un sous-marin et un breuvage.",
+      "Monté avec pizza Large + sous-marin + Pepsi. Inclut une pizza, un sous-marin et une boisson.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 49.74,
@@ -1408,7 +1409,7 @@ export const generatedItems: GeneratedItem[] = [
     descriptionEn:
       "Built with pizza Bambino + 2 pieces chicken + salad and sauce + fries + Pepsi. Combo pizza and fried chicken with fries, sauce, salad and drink depending on the size. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec pizza Bambino + 2 morceaux poulet + salade et sauce + frite + Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et breuvage selon le format. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec pizza Bambino + 2 morceaux poulet + salade et sauce + frite + Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et boisson selon le format. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 32.7,
@@ -1424,7 +1425,7 @@ export const generatedItems: GeneratedItem[] = [
     descriptionEn:
       "Built with pizza Small + 3 pieces chicken + salad and sauce + fries + 2 Pepsi. Combo pizza and fried chicken with fries, sauce, salad and drink depending on the size. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec pizza Petite + 3 morceaux poulet + salade et sauce + frite + 2 Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et breuvage selon le format. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec pizza Petite + 3 morceaux poulet + salade et sauce + frite + 2 Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et boisson selon le format. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 35.7,
@@ -1442,7 +1443,7 @@ export const generatedItems: GeneratedItem[] = [
     descriptionEn:
       "Built with pizza Medium + 4 pieces chicken + salad and sauce + fries + 4 cans of Pepsi. Combo pizza and fried chicken with fries, sauce, salad and drink depending on the size. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec pizza Moyenne + 4 morceaux poulet + salade et sauce + frite + 4 canettes de Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et breuvage selon le format. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec pizza Moyenne + 4 morceaux poulet + salade et sauce + frite + 4 canettes de Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et boisson selon le format. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 42.6,
@@ -1460,7 +1461,7 @@ export const generatedItems: GeneratedItem[] = [
     descriptionEn:
       "Built with pizza Large + 5 pieces chicken + salad and sauce + fries + 4 cans of Pepsi. Combo pizza and fried chicken with fries, sauce, salad and drink depending on the size. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec pizza Large + 5 morceaux poulet + salade et sauce + frite + 4 canettes de Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et breuvage selon le format. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec pizza Large + 5 morceaux poulet + salade et sauce + frite + 4 canettes de Pepsi. Combo pizza et poulet frit avec frites, sauce, salade et boisson selon le format. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 49.19,
@@ -1490,9 +1491,9 @@ export const generatedItems: GeneratedItem[] = [
     nameEn: "Combo #6 — Pizza Small + 12 wings or 15 nuggets + 2 Pepsi",
     nameFr: "Combo #6 — Pizza Petite + 12 ailes ou 15 croquettes + 2 Pepsi",
     descriptionEn:
-      "Built with pizza Small + 12 wings or 15 nuggets + 2 Pepsi or 1 fries. Combo pizza with choice wings or nuggets. Extras are confirmed and priced by the kitchen.",
+      "Built with pizza Small + 12 wings or 15 nuggets + 2 Pepsi. Combo pizza with choice wings or nuggets. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec pizza Petite + 12 ailes ou 15 croquettes + 2 Pepsi ou 1 frite. Combo pizza avec choix ailes ou croquettes. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec pizza Petite + 12 ailes ou 15 croquettes + 2 Pepsi. Combo pizza avec choix ailes ou croquettes. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 36.12,
@@ -1506,9 +1507,9 @@ export const generatedItems: GeneratedItem[] = [
     nameEn: "Combo #7 — Pizza Medium + 15 wings or 18 nuggets + 4 cans of Pepsi",
     nameFr: "Combo #7 — Pizza Moyenne + 15 ailes ou 18 croquettes + 4 canettes de Pepsi",
     descriptionEn:
-      "Built with pizza Medium + 15 wings or 18 nuggets + 4 cans of Pepsi or 2 fries. Combo pizza with choice wings or nuggets. Extras are confirmed and priced by the kitchen.",
+      "Built with pizza Medium + 15 wings or 18 nuggets + 4 cans of Pepsi. Combo pizza with choice wings or nuggets. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec pizza Moyenne + 15 ailes ou 18 croquettes + 4 canettes de Pepsi ou 2 frites. Combo pizza avec choix ailes ou croquettes. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec pizza Moyenne + 15 ailes ou 18 croquettes + 4 canettes de Pepsi. Combo pizza avec choix ailes ou croquettes. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 44.94,
@@ -1522,9 +1523,9 @@ export const generatedItems: GeneratedItem[] = [
     nameEn: "Combo #8 — Pizza Large + 20 wings or 25 nuggets + 4 cans of Pepsi",
     nameFr: "Combo #8 — Pizza Large + 20 ailes ou 25 croquettes + 4 canettes de Pepsi",
     descriptionEn:
-      "Built with pizza Large + 20 wings or 25 nuggets + 4 cans of Pepsi or 2 fries. Combo pizza with choice wings or nuggets. Extras are confirmed and priced by the kitchen.",
+      "Built with pizza Large + 20 wings or 25 nuggets + 4 cans of Pepsi. Combo pizza with choice wings or nuggets. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec pizza Large + 20 ailes ou 25 croquettes + 4 canettes de Pepsi ou 2 frites. Combo pizza avec choix ailes ou croquettes. Les extras sont confirmés et facturés par la cuisine.",
+      "Monté avec pizza Large + 20 ailes ou 25 croquettes + 4 canettes de Pepsi. Combo pizza avec choix ailes ou croquettes. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 51.48,
@@ -1603,7 +1604,7 @@ export const generatedItems: GeneratedItem[] = [
     nameFr: "Combo #9 — Pizza Bambino + sous-marin + Pepsi",
     descriptionEn: "Built with pizza Bambino + sub + Pepsi. Includes a pizza, a sub and a drink.",
     descriptionFr:
-      "Monté avec pizza Bambino + sous-marin + Pepsi. Inclut une pizza, un sous-marin et un breuvage.",
+      "Monté avec pizza Bambino + sous-marin + Pepsi. Inclut une pizza, un sous-marin et une boisson.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 33.72,
@@ -1618,7 +1619,7 @@ export const generatedItems: GeneratedItem[] = [
     nameFr: "Combo #10 — Pizza Petite + sous-marin + Pepsi",
     descriptionEn: "Built with pizza Small + sub + Pepsi. Includes a pizza, a sub and a drink.",
     descriptionFr:
-      "Monté avec pizza Petite + sous-marin + Pepsi. Inclut une pizza, un sous-marin et un breuvage.",
+      "Monté avec pizza Petite + sous-marin + Pepsi. Inclut une pizza, un sous-marin et une boisson.",
     aliasesEn: ["pizza deal", "combo pizza", "promo"],
     aliasesFr: ["promo pizza", "combo pizza"],
     price: 37.08,
@@ -1882,9 +1883,9 @@ export const generatedItems: GeneratedItem[] = [
     nameEn: "Poutine Steak",
     nameFr: "Poutine Steak",
     descriptionEn:
-      "Built with poutine Bacon. Choose mini to large. Extras are confirmed and priced by the kitchen.",
+      "Fries, cheese curds and gravy topped with pieces of beef steak. Extras are confirmed and priced by the kitchen.",
     descriptionFr:
-      "Monté avec poutine Bacon. Choisissez du mini au grand format. Les extras sont confirmés et facturés par la cuisine.",
+      "Frites, fromage en grains, sauce et morceaux de steak. Les extras sont confirmés et facturés par la cuisine.",
     aliasesEn: ["poutine", "fries", "cheese curds"],
     aliasesFr: ["poutine", "frites", "fromage"],
     price: 10.8,
@@ -3641,6 +3642,33 @@ export const generatedItems: GeneratedItem[] = [
     ],
   },
   {
+    id: "cheesecake-chocolat-chips",
+    categoryId: "cat-desserts",
+    nameEn: "Cheesecake Chocolate CHIPS",
+    nameFr: "Cheesecake CHOCOLAT CHIPS",
+    descriptionEn:
+      "Built with cheesecake Cookies. Choose single slice or whole cake. Extras are confirmed and priced by the kitchen.",
+    descriptionFr:
+      "Monté avec cheesecake Biscuits. Choisissez à la pointe ou entier. Les extras sont confirmés et facturés par la cuisine.",
+    aliasesEn: ["dessert", "cake", "sweet"],
+    aliasesFr: ["dessert", "gateau", "sucre"],
+    price: 9.9,
+    compareAtPrice: null,
+    image: foodDessert,
+    modifierGroups: [
+      {
+        id: "cake-format",
+        labelEn: "Portion",
+        labelFr: "Portion",
+        required: true,
+        choices: [
+          { id: "slice", labelEn: "Single slice", labelFr: "1 morceau", priceDelta: null },
+          { id: "whole", labelEn: "Whole cake", labelFr: "Gâteau complet", priceDelta: null },
+        ],
+      },
+    ],
+  },
+  {
     id: "cheesecake-amaretto",
     categoryId: "cat-desserts",
     nameEn: "Cheesecake Amaretto",
@@ -3919,6 +3947,20 @@ export const generatedItems: GeneratedItem[] = [
     aliasesEn: ["extra", "sauce", "side", "add-on"],
     aliasesFr: ["extra", "sauce", "supplement"],
     price: 3.25,
+    compareAtPrice: null,
+    image: foodPoutine,
+    modifierGroups: [],
+  },
+  {
+    id: "clean-water",
+    categoryId: "cat-extras",
+    nameEn: "CLEAN WATER",
+    nameFr: "CLEAN WATER",
+    descriptionEn: "Made to order in our Somerled kitchen.",
+    descriptionFr: "Préparé à la commande dans notre cuisine de Somerled.",
+    aliasesEn: ["extra", "sauce", "side", "add-on"],
+    aliasesFr: ["extra", "sauce", "supplement"],
+    price: 0.5,
     compareAtPrice: null,
     image: foodPoutine,
     modifierGroups: [],

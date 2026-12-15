@@ -20,7 +20,7 @@ import {
 } from "@/lib/cart";
 import { useBrand } from "@/context/brand";
 import { keepKnownSelections } from "@/lib/modifiers";
-import { getHubItem } from "@/lib/menu-repository";
+import { menuRepository } from "@/lib/menu-repository";
 import { isLang } from "@/i18n/types";
 import { translate, type TranslationKey } from "@/i18n";
 
@@ -129,7 +129,7 @@ const defaults: Persisted = {
 const PPPContext = createContext<Store | null>(null);
 
 export function PPPProvider({ children }: { children: ReactNode }) {
-  // Franchise domains start in French (Québec); O’oeuf keeps English. A saved choice still wins.
+  // Franchise domains start in French (Québec); PPP keeps English. A saved choice still wins.
   const brand = useBrand();
   const [state, setState] = useState<Persisted>(() =>
     brand.id === "ppp" ? defaults : { ...defaults, lang: "fr" },
@@ -169,7 +169,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
           const savedCart = stored.cart;
           const recovery = reconcileSavedCart(
             savedCart,
-            getHubItem,
+            menuRepository.getItem,
             stored.locationId ?? defaults.locationId,
           );
           stored.cart = recovery.lines;
@@ -236,7 +236,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
       },
       clearRecentSearches: () => persist({ ...state, recentSearches: [] }),
       addToCart: (itemId, quantity, instructions, selections) => {
-        const item = getHubItem(itemId);
+        const item = menuRepository.getItem(itemId);
         if (!item || !canAddCartLine(item, quantity, selections ?? {}, state.locationId)) return;
         track("cart_item_added", { itemId, quantity });
         persist({
@@ -284,7 +284,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         return en;
       },
       addFavourite: (itemId) => {
-        if (!getHubItem(itemId, state.locationId) || state.favourites.includes(itemId)) return;
+        if (state.favourites.includes(itemId)) return;
         track("favourite_added", { itemId });
         persist({ ...state, favourites: [...state.favourites, itemId] });
       },
@@ -309,7 +309,7 @@ export function PPPProvider({ children }: { children: ReactNode }) {
         const added: string[] = [];
         const cart = [...state.cart];
         for (const line of lines) {
-          const item = getHubItem(line.itemId);
+          const item = menuRepository.getItem(line.itemId);
           if (!item) continue;
           const selections = keepKnownSelections(item.modifierGroups ?? [], line.selections ?? {});
           if (!canAddCartLine(item, line.quantity, selections, state.locationId)) continue;

@@ -1,5 +1,5 @@
 /**
- * Fast dependency-free structural preflight for the O’oeuf PostgreSQL migrations.
+ * Fast dependency-free structural preflight for the PPP PostgreSQL migrations.
  * This is not a SQL parser: the disposable PostgreSQL CI service is still the
  * only authoritative syntax/permission check. This detects truncated/doubled
  * migration files before a psql run (incident: malformed 0002 on 2026-10-16).

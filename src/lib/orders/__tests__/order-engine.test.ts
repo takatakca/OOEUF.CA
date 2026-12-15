@@ -6,13 +6,7 @@ import { statusForEvent, statusForProviderStatus, normalizeEventName } from "../
 import { orderToUniversalDraft, draftToUniversalDraft } from "../order-mapping";
 import { classifyProviderFailure, orderError } from "../errors";
 import { foodhubAdapters } from "@/lib/integration/providers/foodhub/bridge";
-import {
-  createOrder,
-  getOrderById,
-  listCustomerOrders,
-  validateOrder,
-  validateStorefrontOrder,
-} from "../order-service";
+import { createOrder, getOrderById, listCustomerOrders, validateOrder } from "../order-service";
 import { resetOrderStoreForTests, saveOrder } from "../order-store.server";
 import { menuItems } from "@/data/menu";
 import { menuRepository } from "@/lib/menu-repository";
@@ -190,25 +184,20 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
     notes: "",
   });
 
-  it("rejects stale or forged shared-menu lines even in a mixed storefront cart", () => {
-    const hub = requestFor(menuRepository.getItem("hot-dog-toaste")!);
-    const foreign = requestFor({
-      ...menuRepository.getItem("sous-marin-steak")!,
-      id: "shared-catalogue-only-item",
-    });
-    expect(validateStorefrontOrder(hub)).toEqual(validateOrder(hub));
-    for (const lines of [foreign.lines, [...hub.lines, ...foreign.lines]]) {
-      expect(validateStorefrontOrder({ ...hub, lines }).errors[0]?.code).toBe("menu_changed");
+  it("rejects the three retained Clover deep links before creating any order", () => {
+    for (const id of ["clean-water", "cheesecake-chocolat-chips", "service-traiteur-noel"]) {
+      const product = menuRepository.getItem(id);
+      if (!product || product.locationIds.length === 0) {
+        throw new Error(`Expected retained Clover product and location for ${id}`);
+      }
+      expect(product.isAvailable, id).toBe(false);
+      const request = requestFor(product);
+      expect(
+        validateOrder(request).errors.map((error) => error.code),
+        id,
+      ).toContain("item_unavailable");
+      expect(createOrder(request).ok, id).toBe(false);
     }
-  });
-
-  it("keeps an unpublished or unknown location out of checkout", () => {
-    const input = requestFor(menuRepository.getItem("hot-dog-toaste")!);
-    const failure = (locationId: string) =>
-      validateStorefrontOrder({ ...input, locationId }).errors[0]?.code;
-    expect(failure("loc-saint-leonard")).toBe("location_not_mapped");
-    expect(failure("unlisted")).toBe("no_location");
-    expect(validateStorefrontOrder({} as typeof input).errors[0]?.code).toBe("menu_changed");
   });
 
   it("rejects products that the merchant marked sold out before creating an order", () => {
@@ -231,7 +220,7 @@ describe("pre-launch checkout catalog isolation and bounded input", () => {
     const other = restaurantLocations.find(
       (location) => !product.locationIds.includes(location.id),
     );
-    if (!other) throw new Error("Expected another real O’oeuf location");
+    if (!other) throw new Error("Expected another real PPP location");
     const request = { ...requestFor(product), locationId: other.id };
     expect(validateOrder(request).errors.map((e) => e.code)).toContain("item_unavailable");
     expect(createOrder(request).ok).toBe(false);
@@ -381,7 +370,7 @@ describe("order mapping", () => {
     expect(universal.lines[0]?.modifiers[0]?.externalChoiceId).toBe("TEST-LG");
   });
 
-  it("retains the O’oeuf destination and delivery details without vendor payloads", () => {
+  it("retains the PPP destination and delivery details without vendor payloads", () => {
     const universal = orderToUniversalDraft(order);
     expect(universal.locationId).toBe("ndg");
     expect(universal.orderType).toBe("DELIVERY");

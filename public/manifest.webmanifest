@@ -1,7 +1,7 @@
 {
-  "name": "O’oeuf déjeuner",
-  "short_name": "O’oeuf déjeuner",
-  "description": "Order burgers, hot dogs and poutine from O’oeuf déjeuner, Notre-Dame-de-Grâce and Saint-Léonard.",
+  "name": "PPP Pizzeria Montreal",
+  "short_name": "PPP Pizzeria",
+  "description": "Order chicken, pizza and poutine from PPP Pizzeria Montreal, Notre-Dame-de-Grâce.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -15,13 +15,13 @@
   ],
   "icons": [
     {
-      "src": "/icons/ooeuf-512.png",
+      "src": "/icons/ppp-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/icons/ooeuf-512.png",
+      "src": "/icons/ppp-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"

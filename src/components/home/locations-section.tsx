@@ -1,3 +1,4 @@
+import { locationHoursText, locationLabel } from "@/lib/location-hours";
 import {
   Clock,
   ExternalLink,
@@ -31,7 +32,8 @@ const serviceIcons: Record<string, typeof Wifi> = {
 export function LocationsSection() {
   const { t, lang, openOrderSheet } = usePPP();
   const store = useSelectedRestaurantLocation();
-  const serviceOptions = store.id === "loc-ndg-somerled" ? pppBusiness.serviceOptions : [];
+  const isNdg = store.id === "loc-ndg-somerled";
+  const serviceOptions = isNdg ? pppBusiness.serviceOptions : [];
   const orderable = canOrder(store);
   const google = store.google;
   const googleProfile = {
@@ -47,15 +49,20 @@ export function LocationsSection() {
         {/* Store visual + map */}
         <Reveal className="relative">
           <div className="relative h-56 overflow-hidden lg:h-[22rem]">
-            <img
-              src={storefront}
-              alt=""
-              loading="lazy"
-              className="ken-burns h-full w-full object-cover"
-            />
+            {isNdg && (
+              <img
+                src={storefront}
+                alt={t(
+                  "PPP Pizzeria on Avenue Somerled in Notre-Dame-de-Grâce at night",
+                  "PPP Pizzeria sur l'avenue Somerled à Notre-Dame-de-Grâce, le soir",
+                )}
+                loading="lazy"
+                className="ken-burns h-full w-full object-cover"
+              />
+            )}
             <div className="absolute inset-0 bg-gradient-to-r from-background/80 via-background/25 to-transparent" />
             <p className="absolute bottom-3 left-4 font-display text-4xl uppercase leading-[0.85] lg:text-6xl">
-              {t("Your O’oeuf", "Votre O’oeuf", "Tu O’oeuf")}
+              {t("Your PPP", "Votre PPP")}
               <span className="block text-flame">{store.neighborhood}</span>
             </p>
           </div>
@@ -85,7 +92,7 @@ export function LocationsSection() {
           <div className="flex flex-wrap items-start justify-between gap-3">
             <div className="min-w-0">
               <h2 className="font-display text-3xl uppercase leading-none lg:text-5xl">
-                {t("O’oeuf déjeuner", "O’oeuf déjeuner")}
+                {t("PPP Pizzeria", "PPP Pizzeria")}
               </h2>
               <p className="mt-1 font-display text-lg uppercase tracking-[0.2em] text-accent">
                 {store.neighborhood}
@@ -106,11 +113,10 @@ export function LocationsSection() {
                   <Star className="h-4 w-4 fill-accent text-accent" />
                 </span>
                 <span className="block text-[0.6rem] uppercase tracking-widest text-muted-foreground">
-                  {googleProfile.reviewCount}{" "}
-                  {t("Google reviews", "avis Google", "reseñas de Google")}
+                  {googleProfile.reviewCount} {t("Google reviews", "avis Google")}
                 </span>
-                <span className="block text-[0.5rem] uppercase tracking-widest text-muted-foreground/60">
-                  {t("synced", "màj", "actualizado")} {googleProfile.lastSyncedAt}
+                <span className="block text-[0.5rem] uppercase tracking-widest text-muted-foreground">
+                  {t("synced", "màj")} {googleProfile.lastSyncedAt}
                 </span>
               </a>
             )}
@@ -136,28 +142,19 @@ export function LocationsSection() {
             ) : (
               <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
                 <Phone className="h-4 w-4 shrink-0 text-primary" />
-                {t(
-                  "Phone line not published yet",
-                  "Ligne téléphonique pas encore publiée",
-                  "Teléfono aún sin publicar",
-                )}
+                {t("Phone line not published yet", "Ligne téléphonique pas encore publiée")}
               </p>
             )}
           </address>
 
           <p className="mt-2 flex items-center gap-2 text-sm text-muted-foreground">
             <Clock className="h-4 w-4 shrink-0 text-primary" />
-            {store.statusNote ??
-              t(
-                "Call to confirm hours",
-                "Appelez pour confirmer les heures",
-                "Llame para confirmar el horario",
-              )}
+            {locationHoursText(store, lang) ?? locationLabel(store, lang)}
           </p>
           {googleProfile.priceRange && (
             <p className="mt-1 text-xs uppercase tracking-widest text-muted-foreground">
-              {t("Typically", "Environ", "Normalmente")} {googleProfile.priceRange}{" "}
-              {t("per person", "par personne", "por persona")} · {t("Google", "Google")}
+              {t("Typically", "Environ")} {googleProfile.priceRange}{" "}
+              {t("per person", "par personne")} · {t("Google", "Google")}
             </p>
           )}
 
@@ -183,23 +180,11 @@ export function LocationsSection() {
                 className="cta-motion bg-primary px-5 py-3.5 font-display text-lg uppercase leading-none text-primary-foreground focus-ppp"
                 style={{ boxShadow: "var(--shadow-glow)" }}
               >
-                {t("Order", "Commander", "Pedir")}
+                {t("Order", "Commander")}
               </button>
             ) : (
               <p className="flex items-center justify-center border border-dashed border-border px-5 py-3.5 text-center text-[0.65rem] font-bold uppercase tracking-widest text-muted-foreground">
-                {store.lifecycleStatus === "coming_soon"
-                  ? t("Opening soon", "Ouverture bientôt", "Próxima apertura")
-                  : store.lifecycleStatus === "open"
-                    ? t(
-                        "Online ordering unavailable",
-                        "Commande en ligne indisponible",
-                        "Pedidos en línea no disponibles",
-                      )
-                    : t(
-                        "This location is closed",
-                        "Cet emplacement est fermé",
-                        "Esta sucursal está cerrada",
-                      )}
+                {locationLabel(store, lang)}
               </p>
             )}
             <a
@@ -208,7 +193,7 @@ export function LocationsSection() {
               rel="noreferrer"
               className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
             >
-              {t("Directions", "Itinéraire", "Cómo llegar")}
+              {t("Directions", "Itinéraire")}
               <ExternalLink className="h-3.5 w-3.5" />
             </a>
             {store.phone && (
@@ -217,7 +202,7 @@ export function LocationsSection() {
                 className="flex items-center justify-center gap-2 border border-border px-5 py-3.5 font-display text-lg uppercase leading-none focus-ppp hover:border-primary"
               >
                 <Phone className="h-4 w-4 text-primary" />
-                {t("Call", "Appeler", "Llamar")}
+                {t("Call", "Appeler")}
               </a>
             )}
           </div>
@@ -226,7 +211,7 @@ export function LocationsSection() {
           {google.embedUrl && (
             <details className="mt-4 border border-border lg:hidden">
               <summary className="cursor-pointer list-none px-4 py-3 text-[0.65rem] font-bold uppercase tracking-[0.25em] text-muted-foreground focus-ppp">
-                {t("Show map", "Voir la carte", "Ver mapa")}
+                {t("Show map", "Voir la carte")}
               </summary>
               <iframe
                 title={t(

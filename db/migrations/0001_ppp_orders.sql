@@ -91,7 +91,7 @@ CREATE INDEX IF NOT EXISTS ppp_fulfillment_due_idx
   ON ppp.fulfillment_outbox (next_attempt_at, created_at)
   WHERE state IN ('PENDING', 'RETRY');
 
--- Tenant scope is enforced at the database boundary in addition to O’oeuf server auth.
+-- Tenant scope is enforced at the database boundary in addition to PPP server auth.
 -- The application must establish SET LOCAL ppp.tenant_id from VERIFIED TAKATAK
 -- entitlements inside every DB transaction. Never accept tenant_id from browser payload.
 ALTER TABLE ppp.orders ENABLE ROW LEVEL SECURITY;

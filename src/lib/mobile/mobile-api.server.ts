@@ -16,17 +16,18 @@
 import { menuRepository } from "@/lib/menu-repository";
 import {
   BRANDS,
-  DEFAULT_BRAND_ID,
-  brandOrigin,
-  getBrand,
   GROUP_PHONE,
+  getBrand,
+  mobileBrandDescription,
   KITCHENS,
   PLATFORM_NAMES,
   brandPhone,
   liveLinks,
   orderLinkUrl,
   type Brand,
+  DEFAULT_BRAND_ID,
 } from "@/config/brands";
+import { directoryBrand, directoryKitchens } from "@/lib/brand/directory";
 import { itemForClover, kitchenAddress } from "@/lib/brand/facts";
 import { brandMarkSvg } from "@/components/brand/brand-mark";
 import {
@@ -60,8 +61,8 @@ function thumbOf(src: string): string {
 export interface MobileItem {
   id: string;
   categoryId: string;
-  name: { en: string; fr: string };
-  description: { en: string; fr: string };
+  name: { en: string; fr: string; es?: string };
+  description: { en: string; fr: string; es?: string };
   /** CAD dollars, as on the website menu (the server prices the order again from Clover). */
   price: number | null;
   compareAtPrice: number | null;
@@ -78,8 +79,12 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
   return {
     id: item.id,
     categoryId: item.categoryId,
-    name: { en: item.nameEn, fr: item.nameFr },
-    description: { en: item.descriptionEn, fr: item.descriptionFr },
+    name: { en: item.nameEn, fr: item.nameFr, ...(item.nameEs ? { es: item.nameEs } : {}) },
+    description: {
+      en: item.descriptionEn,
+      fr: item.descriptionFr,
+      ...(item.descriptionEs ? { es: item.descriptionEs } : {}),
+    },
     price: item.price,
     compareAtPrice: item.compareAtPrice ?? null,
     image: abs(origin, item.image),
@@ -87,7 +92,7 @@ function toMobileItem(item: MenuItem, origin: string): MobileItem {
     badges: item.badges,
     orderable: item.isAvailable && item.price !== null && item.cloverItemId !== null,
     modifierGroups: item.modifierGroups ?? [],
-    search: [item.nameEn, item.nameFr, ...item.aliasesEn, ...item.aliasesFr]
+    search: [item.nameEn, item.nameFr, item.nameEs ?? "", ...item.aliasesEn, ...item.aliasesFr]
       .join(" ")
       .toLowerCase(),
   };
@@ -99,11 +104,11 @@ function brandView(brand: Brand, origin: string) {
     id: brand.id,
     name: brand.name,
     domain: brand.domain,
-    url: `https://${brand.domain}`,
+    url: brand.publicListingUrl ?? `https://${brand.domain}`,
     icon: brand.icon,
-    // No official artwork yet: every brand uses its text-logo mark (the same SVG the website shows).
-    logo: null,
-    markSvg: brandMarkSvg(brand),
+    // PPP keeps its own artwork; the other brands use their text-logo mark (the same SVG the website shows).
+    logo: brand.id === "ppp" ? abs(origin, "/brand/ppp-pizzeria-logo.png") : null,
+    markSvg: brand.id === "ppp" ? null : brandMarkSvg(brand),
     colors: {
       primary: brand.primary || "#d61f1f",
       accent: brand.accent || "#ffc93c",
@@ -111,7 +116,7 @@ function brandView(brand: Brand, origin: string) {
     },
     cuisine: brand.cuisine,
     hook: brand.hook,
-    description: brand.description,
+    description: mobileBrandDescription(brand),
     phone,
     heroItemIds: brand.heroItems
       .map((id) => itemForClover(id)?.id)
@@ -145,6 +150,7 @@ export function mobileCatalog(
   origin: string,
   flags: { onlineOrdering: boolean; interac: boolean },
 ) {
+  const directory = getBrand("ppp");
   const items = menuRepository
     .getItems(null)
     .filter((i) => i.isAvailable)
@@ -155,8 +161,12 @@ export function mobileCatalog(
     .map((c) => ({
       id: c.id,
       slug: c.slug,
-      name: { en: c.nameEn, fr: c.nameFr },
-      description: { en: c.descriptionEn, fr: c.descriptionFr },
+      name: { en: c.nameEn, fr: c.nameFr, ...(c.nameEs ? { es: c.nameEs } : {}) },
+      description: {
+        en: c.descriptionEn,
+        fr: c.descriptionFr,
+        ...(c.descriptionEs ? { es: c.descriptionEs } : {}),
+      },
       image: abs(origin, c.image),
       sortOrder: c.sortOrder,
       count: items.filter((i) => i.categoryId === c.id).length,
@@ -204,18 +214,20 @@ export function mobileCatalog(
       compareAtPrice: o.compareAtPrice ?? null,
     })),
     locations,
-    kitchens: Object.values(KITCHENS).map((k) => ({
-      id: k.id,
-      label: { en: k.labelEn, fr: k.labelFr },
-      area: k.area,
-      address: kitchenAddress(k),
-      hours: k.hours,
-    })),
+    kitchens: directoryKitchens(directory)
+      .map((id) => KITCHENS[id])
+      .map((k) => ({
+        id: k.id,
+        label: { en: k.labelEn, fr: k.labelFr },
+        area: k.area,
+        address: kitchenAddress(k),
+        hours: k.hours,
+      })),
     brands: [...BRANDS]
       .sort((a, b) =>
-        a.id === "ppp" ? -1 : b.id === "ppp" ? 1 : a.name.localeCompare(b.name, "fr"),
+        a.id === DEFAULT_BRAND_ID ? -1 : b.id === DEFAULT_BRAND_ID ? 1 : a.name.localeCompare(b.name, "fr"),
       )
-      .map((b) => brandView(b, origin))
+      .map((b) => brandView(directoryBrand(directory, b), origin))
       .map((b) => ({
         ...b,
         heroItemIds: b.heroItemIds.filter((id) => known.has(id)),
@@ -297,74 +309,15 @@ export function errorBody(error: OrderError | null) {
   return { ok: false as const, order: null, token: null, error };
 }
 
-/** Parse a single forwarded host as a host only; reject URLs, credentials and path fragments. */
-function parseRequestHost(raw: string | null): { hostname: string; port: string } | null {
-  const candidate = (raw ?? "").split(",")[0]?.trim() ?? "";
-  if (!candidate || /[\\/?#@\s]/.test(candidate)) return null;
-
-  try {
-    const parsed = new URL("http://" + candidate);
-    if (parsed.username || parsed.password || parsed.pathname !== "/" || parsed.search || parsed.hash)
-      return null;
-    return {
-      hostname: parsed.hostname.toLowerCase().replace(/\.$/, ""),
-      port: parsed.port,
-    };
-  } catch {
-    return null;
-  }
-}
-
-/** Resolve only known brand hosts or known project preview hosts to an absolute public origin. */
-function approvedRequestOrigin(raw: string | null): string | null {
-  const parsed = parseRequestHost(raw);
-  if (!parsed) return null;
-  const { hostname, port } = parsed;
-  const suffix = port ? ":" + port : "";
-  const brandHost = hostname.replace(/^(www|preview)\./, "");
-  const brand = BRANDS.find((entry) => entry.domain === brandHost);
-
-  if (brand) {
-    // Production brand domains are canonical HTTPS origins; never trust X-Forwarded-Proto.
-    return hostname.startsWith("preview.")
-      ? "https://" + hostname + suffix
-      : brandOrigin(brand);
-  }
-
-  const firstLabel = hostname.split(".")[0] ?? "";
-  const previewBrand = BRANDS.find(
-    (entry) => entry.domain.replace(/\./g, "-") === firstLabel || entry.id === firstLabel,
-  );
-  const isProjectPreview =
-    hostname.endsWith(".sslip.io") ||
-    hostname.endsWith(".nip.io") ||
-    hostname.endsWith(".localhost");
-
-  if (isProjectPreview && previewBrand) return "http://" + hostname + suffix;
-
-  // Plain loopback hosts are useful in local development, but never accepted in production.
-  if (
-    process.env["NODE_ENV"] !== "production" &&
-    (hostname === "localhost" || hostname === "127.0.0.1" || hostname === "[::1]")
-  ) {
-    return "http://" + hostname + suffix;
-  }
-
-  return null;
-}
-
-/** The public origin of this request, constrained to configured brand and preview hosts. */
+/** The public origin of this request (the brand domain the app talks to). */
 export function requestOrigin(request: Request): string {
-  const fallback = brandOrigin(getBrand(DEFAULT_BRAND_ID));
   try {
     const url = new URL(request.url);
-    return (
-      approvedRequestOrigin(request.headers.get("x-forwarded-host")) ??
-      approvedRequestOrigin(url.host) ??
-      fallback
-    );
+    const host = request.headers.get("x-forwarded-host") ?? url.host;
+    const proto = request.headers.get("x-forwarded-proto") ?? url.protocol.replace(":", "");
+    return `${proto === "http" && !/^(localhost|127\.)/.test(host) ? "https" : proto}://${host}`;
   } catch {
-    return fallback;
+    return "https://pppmtl.com";
   }
 }
 

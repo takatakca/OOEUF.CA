@@ -1,5 +1,5 @@
 /**
- * Multi-location registry for the O’oeuf déjeuner platform.
+ * Multi-location registry for the PPP Pizzeria platform.
  *
  * Rules enforced here:
  * - `lifecycleStatus` (store lifecycle) is NOT the same as "open right now".
@@ -16,7 +16,7 @@ import { externalPresence } from "@/config/external-presence";
 export type LocationLifecycle = "open" | "coming_soon" | "closed" | "temporarily_closed";
 
 export interface LocationOrdering {
-  /** O’oeuf Direct in-app ordering is available for this store. */
+  /** PPP Direct in-app ordering is available for this store. */
   direct: boolean;
   uberEats: string | null;
   doorDash: string | null;
@@ -111,7 +111,7 @@ export const restaurantLocations: RestaurantLocation[] = [
   {
     id: NDG_LOCATION_ID,
     slug: "ndg",
-    displayName: "O’oeuf déjeuner — Notre-Dame-de-Grâce",
+    displayName: "PPP Pizzeria — Notre-Dame-de-Grâce",
     neighborhood: "Notre-Dame-de-Grâce",
     address: pppBusiness.address.line1,
     city: pppBusiness.address.city,
@@ -119,16 +119,8 @@ export const restaurantLocations: RestaurantLocation[] = [
     postalCode: pppBusiness.address.postalCode,
     phone: { display: pppBusiness.phone.display, e164: pppBusiness.phone.e164 },
     lifecycleStatus: "open",
-    statusNote: pppBusiness.hours.currentStatusNote,
-    openingHours: {
-      monday: [{ opens: "11:00", closes: "23:00" }],
-      tuesday: [{ opens: "11:00", closes: "23:00" }],
-      wednesday: [{ opens: "11:00", closes: "23:00" }],
-      thursday: [{ opens: "11:00", closes: "23:00" }],
-      friday: [{ opens: "11:00", closes: "23:00" }],
-      saturday: [{ opens: "11:00", closes: "23:00" }],
-      sunday: [{ opens: "11:00", closes: "23:00" }],
-    },
+    statusNote: null,
+    openingHours: null,
     specialHours: null,
     google: {
       listingUrl: pppBusiness.google.listingUrl,
@@ -166,20 +158,111 @@ export const restaurantLocations: RestaurantLocation[] = [
     },
     menuScope: "verified",
     seo: {
-      titleEn: "O’oeuf déjeuner NDG — 6280 Av. Somerled, Montréal",
-      titleFr: "O’oeuf déjeuner NDG — 6280 av. Somerled, Montréal",
+      titleEn: "PPP Pizzeria NDG — 6280 Av. Somerled, Montréal",
+      titleFr: "PPP Pizzeria NDG — 6280 av. Somerled, Montréal",
       descriptionEn:
-        "Order burgers, hot dogs and poutine for pickup or delivery from O’oeuf déjeuner in Notre-Dame-de-Grâce.",
+        "Order pizza, rotisserie and fried chicken, poutine and subs for pickup or delivery from PPP Pizzeria in Notre-Dame-de-Grâce.",
       descriptionFr:
-        "Commandez burgers, hot-dogs et poutine pour emporter ou en livraison chez O’oeuf déjeuner à Notre-Dame-de-Grâce.",
+        "Commandez pizza, poulet rôti et frit, poutine et sous-marins pour emporter ou en livraison chez PPP Pizzeria à Notre-Dame-de-Grâce.",
     },
-    storyEn: null,
-    storyFr: null,
+    storyEn: "The flagship PPP kitchen and the store the whole menu is built around.",
+    storyFr: "La cuisine phare de PPP, celle autour de laquelle tout le menu est bâti.",
+  },
+  {
+    id: "loc-sainte-catherine-e",
+    slug: "sainte-catherine",
+    displayName: "PPP Pizzeria — Sainte-Catherine E",
+    neighborhood: "Hochelaga",
+    address: "3583 Rue Sainte-Catherine E",
+    city: "Montréal",
+    province: "QC",
+    postalCode: "H1W 2E6",
+    phone: null,
+    lifecycleStatus: "temporarily_closed",
+    statusNote: null,
+    openingHours: null,
+    specialHours: null,
+    google: {
+      listingUrl: null,
+      reviewsUrl: null,
+      ...mapsFor("PPP Pizzeria, 3583 Rue Sainte-Catherine E, Montréal, QC H1W 2E6"),
+      rating: null,
+      reviewCount: null,
+      lastSyncedAt: null,
+    },
+    social: emptySocial,
+    ordering: emptyOrdering,
+    discovery: { birdeye: null, restoEnLigne: null },
+    legacy: { orderOnlineHochelaga: externalPresence.legacy.orderOnlineHochelaga },
+    support: {
+      directPhone: null,
+      directPhoneDisplay: null,
+      email: null,
+      marketplaceNote: false,
+    },
+    menuScope: "not-published",
+    seo: {
+      titleEn: "PPP Pizzeria Sainte-Catherine E — Montréal",
+      titleFr: "PPP Pizzeria Sainte-Catherine E — Montréal",
+      descriptionEn:
+        "PPP Pizzeria on Rue Sainte-Catherine E is temporarily closed. Find another PPP location in Montréal.",
+      descriptionFr:
+        "PPP Pizzeria de la rue Sainte-Catherine E est temporairement fermée. Trouvez une autre succursale à Montréal.",
+    },
+    storyEn: "PPP's Sainte-Catherine E kitchen — temporarily paused.",
+    storyFr: "La cuisine PPP de Sainte-Catherine E — en pause temporaire.",
+  },
+  {
+    id: "loc-montreal-nord",
+    slug: "montreal-nord",
+    displayName: "PPP Pizzeria — Montréal-Nord",
+    neighborhood: "Montréal-Nord",
+    address: "6241 Rue Léger",
+    city: "Montréal",
+    province: "QC",
+    postalCode: null,
+    phone: null,
+    lifecycleStatus: "closed",
+    statusNote: null,
+    openingHours: null,
+    specialHours: null,
+    google: {
+      listingUrl: null,
+      reviewsUrl: null,
+      directionsUrl: null,
+      embedUrl: null,
+      rating: null,
+      reviewCount: null,
+      lastSyncedAt: null,
+    },
+    social: emptySocial,
+    ordering: emptyOrdering,
+    discovery: { birdeye: null, restoEnLigne: null },
+    legacy: {
+      yelp: externalPresence.legacy.yelpMontrealNord,
+      trustindex: externalPresence.legacy.trustindexMontrealNord,
+      tripadvisor: externalPresence.legacy.tripadvisorLegacy,
+      tooGoodToGo: externalPresence.legacy.tooGoodToGoMontrealNord,
+      setmore: externalPresence.legacy.setmoreMontrealNord,
+      linktree: pppBusiness.legacyExternalMenuUrl,
+    },
+    support: { directPhone: null, directPhoneDisplay: null, email: null, marketplaceNote: false },
+    menuScope: "not-published",
+    seo: {
+      titleEn: "PPP Pizzeria Montréal-Nord — Closed Location",
+      titleFr: "PPP Pizzeria Montréal-Nord — Emplacement fermé",
+      descriptionEn:
+        "The original PPP Pizzeria in Montréal-Nord is closed. Find the PPP kitchens serving Montréal today.",
+      descriptionFr:
+        "Le PPP Pizzeria d'origine à Montréal-Nord est fermé. Trouvez les cuisines PPP qui servent Montréal aujourd'hui.",
+    },
+    storyEn: "Where PPP started. This kitchen is closed, but the recipes moved with us.",
+    storyFr: "Là où PPP a commencé. Cette cuisine est fermée, mais les recettes nous ont suivis.",
   },
   {
     id: "loc-saint-leonard",
     slug: "saint-leonard",
-    displayName: "O’oeuf déjeuner — Saint-Léonard",
+    displayName: "PPP Pizzeria — Saint-Léonard",
     neighborhood: "Saint-Léonard",
     address: "5839 Rue Jean-Talon E",
     city: "Saint-Léonard",
@@ -201,13 +284,20 @@ export const restaurantLocations: RestaurantLocation[] = [
     google: {
       listingUrl: null,
       reviewsUrl: null,
-      ...mapsFor("O’oeuf déjeuner, 5839 Rue Jean-Talon E, Saint-Léonard, QC H1S 1M4"),
+      ...mapsFor("5839 Rue Jean-Talon E, Saint-Léonard, QC H1S 1M4"),
       rating: null,
       reviewCount: null,
       lastSyncedAt: null,
     },
     social: emptySocial,
-    ordering: emptyOrdering,
+    // PPP's own Saint-Léonard location page links to this exact Uber Eats storefront.
+    // The storefront is address-gated for delivery and also exposes pickup; availability
+    // is controlled by Uber Eats. Do not inherit NDG's DoorDash or Skip destinations.
+    ordering: {
+      ...emptyOrdering,
+      uberEats:
+        "https://www.ubereats.com/ca/store/ppp-pizzeria-saint-leonard/Yn0J8I-0V_KOwWpxmErSZw",
+    },
     discovery: { birdeye: null, restoEnLigne: null },
     legacy: {},
     support: {
@@ -218,12 +308,86 @@ export const restaurantLocations: RestaurantLocation[] = [
     },
     menuScope: "not-published",
     seo: {
-      titleEn: "O’oeuf déjeuner Saint-Léonard — 5839 Rue Jean-Talon E, Montréal",
-      titleFr: "O’oeuf déjeuner Saint-Léonard — 5839 rue Jean-Talon E, Montréal",
+      titleEn: "PPP Pizzeria Saint-Léonard — 5839 Rue Jean-Talon E, Montréal",
+      titleFr: "PPP Pizzeria Saint-Léonard — 5839 rue Jean-Talon E, Montréal",
       descriptionEn:
-        "Burgers, hot dogs and poutine from O’oeuf déjeuner in Saint-Léonard. Call (450) 999-4999.",
+        "Find PPP Pizzeria on Jean-Talon East in Saint-Léonard. See regular hours, phone number and directions.",
       descriptionFr:
-        "Burgers, hot-dogs et poutine chez O’oeuf déjeuner à Saint-Léonard. Appelez le (450) 999-4999.",
+        "Consultez les heures habituelles, le numéro de téléphone et l’itinéraire du PPP Pizzeria de Saint-Léonard.",
+    },
+    storyEn: null,
+    storyFr: null,
+  },
+  {
+    id: "loc-chambly",
+    slug: "chambly",
+    displayName: "PPP Pizzeria — Chambly",
+    neighborhood: "Chambly",
+    address: "616 Rue Saint-Pierre",
+    city: "Chambly",
+    province: "QC",
+    postalCode: "J3L 1L9",
+    phone: null,
+    lifecycleStatus: "coming_soon",
+    statusNote: null,
+    openingHours: null,
+    specialHours: null,
+    google: {
+      listingUrl: null,
+      reviewsUrl: null,
+      ...mapsFor("616 Rue Saint-Pierre, Chambly, QC J3L 1L9"),
+      rating: null,
+      reviewCount: null,
+      lastSyncedAt: null,
+    },
+    social: emptySocial,
+    ordering: emptyOrdering,
+    discovery: { birdeye: null, restoEnLigne: null },
+    legacy: {},
+    support: { directPhone: null, directPhoneDisplay: null, email: null, marketplaceNote: false },
+    menuScope: "not-published",
+    seo: {
+      titleEn: "PPP Pizzeria Chambly — Coming Soon",
+      titleFr: "PPP Pizzeria Chambly — Bientôt ouvert",
+      descriptionEn: "PPP Pizzeria is coming to Rue Saint-Pierre in Chambly.",
+      descriptionFr: "PPP Pizzeria arrive rue Saint-Pierre à Chambly.",
+    },
+    storyEn: null,
+    storyFr: null,
+  },
+  {
+    id: "loc-brossard",
+    slug: "brossard",
+    displayName: "PPP Pizzeria — Brossard",
+    neighborhood: "Brossard",
+    address: "Bd Taschereau",
+    city: "Brossard",
+    province: "QC",
+    postalCode: "J4Y 1A4",
+    phone: null,
+    lifecycleStatus: "coming_soon",
+    statusNote: null,
+    openingHours: null,
+    specialHours: null,
+    google: {
+      listingUrl: null,
+      reviewsUrl: null,
+      ...mapsFor("Bd Taschereau, Brossard, QC J4Y 1A4"),
+      rating: null,
+      reviewCount: null,
+      lastSyncedAt: null,
+    },
+    social: emptySocial,
+    ordering: emptyOrdering,
+    discovery: { birdeye: null, restoEnLigne: null },
+    legacy: {},
+    support: { directPhone: null, directPhoneDisplay: null, email: null, marketplaceNote: false },
+    menuScope: "not-published",
+    seo: {
+      titleEn: "PPP Pizzeria Brossard — Coming Soon",
+      titleFr: "PPP Pizzeria Brossard — Bientôt ouvert",
+      descriptionEn: "PPP Pizzeria is coming to Bd Taschereau in Brossard.",
+      descriptionFr: "PPP Pizzeria arrive sur le boul. Taschereau à Brossard.",
     },
     storyEn: null,
     storyFr: null,
@@ -246,9 +410,9 @@ export function locationById(id: string) {
   return restaurantLocations.find((l) => l.id === id);
 }
 
-/** A direct order requires an open store and a published menu. */
+/** Only OPEN stores with PPP Direct enabled can start an in-app order. */
 export function canOrder(loc: RestaurantLocation) {
-  return loc.lifecycleStatus === "open" && loc.menuScope === "verified" && loc.ordering.direct;
+  return loc.lifecycleStatus === "open" && loc.ordering.direct;
 }
 
 export function locationSocial(loc: RestaurantLocation) {

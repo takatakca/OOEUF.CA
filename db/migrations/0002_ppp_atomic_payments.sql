@@ -173,7 +173,7 @@ END;
 $$;
 
 -- Do not allow unscoped roles to call the routines merely because PostgreSQL
--- defaults to PUBLIC EXECUTE for functions. Grant to a dedicated O’oeuf app role
+-- defaults to PUBLIC EXECUTE for functions. Grant to a dedicated PPP app role
 -- after deployment; CI explicitly grants its disposable test role access.
 REVOKE ALL ON FUNCTION ppp.create_order_once(text,text,text,text,jsonb,text) FROM PUBLIC;
 REVOKE ALL ON FUNCTION ppp.record_verified_clover_payment(text,text,text,text,text) FROM PUBLIC;

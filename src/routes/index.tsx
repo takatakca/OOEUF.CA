@@ -13,7 +13,7 @@ import { Rewards } from "@/components/home/rewards";
 import { DealBanner } from "@/components/marketing/deal-banner";
 import { StickyOrderCTA } from "@/components/layout/sticky-order-cta";
 import { AccountModule } from "@/components/home/account-module";
-import { AppPreview } from "@/components/home/app-preview";
+import { AppMenu } from "@/components/home/app-preview";
 import { GiftCardBlock } from "@/components/home/gift-card-block";
 import { OrderYourWay } from "@/components/home/order-your-way";
 import { FreshFromPPP } from "@/components/home/fresh-from-ppp";
@@ -66,17 +66,17 @@ export const Route = createFileRoute("/")({
 function pppHomeHead() {
   return {
     meta: [
-      { title: "O’oeuf déjeuner | Burgers, Hot Dogs & Poutine in NDG" },
+      { title: "PPP Pizzeria Montreal | Pizza, Chicken & Poutine in NDG" },
       {
         name: "description",
         content:
-          "Explore the O’oeuf déjeuner menu and available ordering options in Notre-Dame-de-Grâce, 6280 Av. Somerled. Call (450) 999-4999.",
+          "Order pickup or delivery from PPP Pizzeria Montreal in Notre-Dame-de-Grâce, 6280 Av. Somerled. Pizza, rotisserie chicken, poutine, shawarma and combo deals.",
       },
-      { property: "og:title", content: "O’oeuf déjeuner NDG | Burgers · Hot-dogs · Poutine" },
+      { property: "og:title", content: "PPP Pizzeria NDG | Poulet · Pizza · Poutine" },
       {
         property: "og:description",
         content:
-          "Browse the O’oeuf menu, search for dishes and check available ordering options — 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Explore the PPP Pizzeria menu, prices and pickup or delivery options at 6280 Av. Somerled, Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -113,7 +113,7 @@ function PPPIndex() {
         <OrderYourWay />
         <Rewards />
         <AccountModule />
-        <AppPreview />
+        <AppMenu />
         <GiftCardBlock />
         <LocationsSection />
         <LocationStrip />

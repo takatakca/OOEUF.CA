@@ -1,6 +1,7 @@
 import { MapPin, Phone } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 import { usePPP, useSelectedRestaurantLocation } from "@/context/ppp-store";
+import { pppBusiness } from "@/config/business";
 import { orderingChannels } from "@/config/external-presence";
 import { canOrder, locationSocial, type RestaurantLocation } from "@/config/locations";
 import { trackExternalOrder, trackSocialLink } from "@/lib/analytics";
@@ -37,18 +38,18 @@ const helpLinks: Array<{ key: TranslationKey; href: string }> = [
   { key: "navigation.myOrders", href: "/orders" },
 ];
 
-type FooterProps = { pageLocation?: RestaurantLocation };
+/** PPP's footer on pppmtl.com; the franchise footer (its own kitchens and links) on a brand domain. */
+type FooterProps = { pageLocation?: RestaurantLocation | undefined };
 
-/** Use the location being viewed on detail pages, without changing the customer's cart. */
-export function PPPFooter(props: FooterProps) {
+export function PPPFooter({ pageLocation }: FooterProps) {
   const brand = useBrand();
-  return brand.id === "ppp" ? <PPPOwnFooter {...props} /> : <BrandFooter />;
+  return brand.id === "ppp" ? <PPPOwnFooter pageLocation={pageLocation} /> : <BrandFooter />;
 }
 
 function PPPOwnFooter({ pageLocation }: FooterProps) {
   const { t, tr, openOrderSheet } = usePPP();
-  const selected = useSelectedRestaurantLocation();
-  const location = pageLocation ?? selected;
+  const selectedLocation = useSelectedRestaurantLocation();
+  const location = pageLocation ?? selectedLocation;
   const social = locationSocial(location);
   const orderable = canOrder(location);
 
@@ -70,7 +71,7 @@ function PPPOwnFooter({ pageLocation }: FooterProps) {
           <div>
             <p className="text-[0.55rem] font-bold uppercase tracking-[0.3em] text-muted-foreground">
               {pageLocation
-                ? t("Location", "Emplacement", "Sucursal")
+                ? t("Restaurant", "Restaurant", "Restaurante")
                 : t("Selected location", "Emplacement sélectionné", "Sucursal seleccionada")}
             </p>
             <p className="mt-1 font-display text-2xl uppercase leading-none">
@@ -101,40 +102,32 @@ function PPPOwnFooter({ pageLocation }: FooterProps) {
               )}
             </address>
 
-            {orderable ? (
-              <button
-                onClick={openOrderSheet}
-                className="mt-4 bg-primary px-6 py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
-              >
-                {tr("navigation.orderNow")}
-              </button>
-            ) : (
-              <Link
-                to="/locations/$slug"
-                params={{ slug: location.slug }}
-                className="mt-4 inline-block border border-border px-6 py-3 font-display text-xl uppercase leading-none focus-ppp hover:border-primary"
-              >
-                {location.lifecycleStatus === "coming_soon"
-                  ? t("Ordering coming soon", "Commande bientôt disponible", "Pedidos muy pronto")
-                  : t("View location", "Voir l'emplacement", "Ver sucursal")}
-              </Link>
-            )}
-
-            <form
-              className="mt-6 flex max-w-sm border border-border"
-              onSubmit={(e) => e.preventDefault()}
-            >
-              <input
-                type="email"
-                required
-                placeholder={t("Get our offers", "Recevez nos offres", "Recibe nuestras ofertas")}
-                aria-label={t("Email address", "Adresse courriel", "Correo electrónico")}
-                className="w-full bg-secondary px-3 py-3 text-sm outline-none placeholder:text-muted-foreground"
-              />
-              <button className="bg-primary px-5 text-xs font-bold uppercase tracking-widest text-primary-foreground focus-ppp">
-                {t("Subscribe", "S'abonner", "Suscribirse")}
-              </button>
-            </form>
+            {!pageLocation &&
+              (orderable ? (
+                <button
+                  onClick={openOrderSheet}
+                  className="mt-4 bg-primary px-6 py-3 font-display text-xl uppercase leading-none text-primary-foreground focus-ppp"
+                >
+                  {tr("navigation.orderNow")}
+                </button>
+              ) : (
+                <Link
+                  to="/locations/$slug"
+                  params={{ slug: location.slug }}
+                  className="mt-4 inline-block border border-border px-6 py-3 font-display text-xl uppercase leading-none focus-ppp hover:border-primary"
+                >
+                  {location.lifecycleStatus === "coming_soon"
+                    ? t("Ordering coming soon", "Commande bientôt disponible", "Pedidos muy pronto")
+                    : t("View location", "Voir l'emplacement", "Ver sucursal")}
+                </Link>
+              ))}
+            <p className="mt-6 max-w-sm text-xs leading-relaxed text-muted-foreground">
+              {t(
+                "Email offers are not available yet.",
+                "Les offres par courriel ne sont pas encore disponibles.",
+                "Las ofertas por correo electrónico aún no están disponibles.",
+              )}
+            </p>
 
             <ul className="mt-6 flex flex-wrap gap-2">
               {pppSocials
@@ -146,7 +139,7 @@ function PPPOwnFooter({ pageLocation }: FooterProps) {
                       target="_blank"
                       rel="noopener noreferrer"
                       onClick={() => trackSocialLink(s.id)}
-                      aria-label={`Visit O’oeuf déjeuner on ${s.name}`}
+                      aria-label={`Visit PPP Pizzeria on ${s.name}`}
                       className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.08] hover:text-foreground focus-ppp"
                     >
                       <s.Icon className="h-3.5 w-3.5 text-primary" aria-hidden />
@@ -161,7 +154,7 @@ function PPPOwnFooter({ pageLocation }: FooterProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     onClick={() => trackSocialLink("google")}
-                    aria-label="View O’oeuf déjeuner on Google"
+                    aria-label="View PPP Pizzeria on Google"
                     className="inline-flex items-center gap-1.5 border border-border px-3 py-2 text-[0.6rem] font-bold uppercase tracking-widest text-muted-foreground transition-transform duration-200 hover:scale-[1.08] hover:text-foreground focus-ppp"
                   >
                     <GoogleGlyph className="h-3.5 w-3.5 text-primary" />
@@ -184,11 +177,11 @@ function PPPOwnFooter({ pageLocation }: FooterProps) {
                       to="/order"
                       className="text-sm text-muted-foreground transition-colors hover:text-foreground focus-ppp"
                     >
-                      {t("O’oeuf Direct", "O’oeuf Direct")}
+                      {t("PPP Direct", "PPP Direct")}
                     </Link>
                   </li>
                 )}
-                {locationChannels.length > 0 ? (
+                {locationChannels.length > 0 && location.lifecycleStatus === "open" ? (
                   locationChannels.map((c) => {
                     const meta = channelMeta[c.id];
                     return (
@@ -205,17 +198,15 @@ function PPPOwnFooter({ pageLocation }: FooterProps) {
                       </li>
                     );
                   })
-                ) : (
+                ) : !orderable ? (
                   <li className="text-sm text-muted-foreground">
-                    {orderable
-                      ? t("O’oeuf Direct only", "O’oeuf Direct seulement", "Solo O’oeuf Direct")
-                      : t(
-                          "Online ordering unavailable",
-                          "Commande en ligne indisponible",
-                          "Pedidos en línea no disponibles",
-                        )}
+                    {t(
+                      "Online ordering unavailable here",
+                      "Commande en ligne indisponible ici",
+                      "Pedidos en línea no disponibles aquí",
+                    )}
                   </li>
-                )}
+                ) : null}
               </ul>
             </div>
 
@@ -278,17 +269,18 @@ function PPPOwnFooter({ pageLocation }: FooterProps) {
         <div className="mt-10 flex items-center gap-3">
           <PPPLogo variant="footer" />
           <span className="font-display text-sm uppercase tracking-[0.3em] text-muted-foreground">
-            {location.neighborhood} · Montréal
+            {location.neighborhood}
+            {location.neighborhood !== location.city ? ` · ${location.city}` : ""}
           </span>
         </div>
-        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-foreground/8 lg:text-[13vw]">
-          O’oeuf déjeuner
+        <p className="mt-4 select-none font-display text-[18vw] uppercase leading-[0.75] text-muted-foreground lg:text-[13vw]">
+          PPP Pizzeria
         </p>
         <div className="mt-4 flex justify-start">
           <LanguageSwitcher variant="compact" />
         </div>
         <p className="border-t border-border py-5 text-[0.65rem] uppercase tracking-[0.25em] text-muted-foreground">
-          © {new Date().getFullYear()} {location.displayName}
+          © {new Date().getFullYear()} {pppBusiness.displayName}
         </p>
       </div>
     </footer>

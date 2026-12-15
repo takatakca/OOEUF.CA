@@ -9,9 +9,8 @@
  * item: the id is the last part of the page address) and `cloverName` with its exact Clover name, then run
  * `npm run clover:snapshot -- --api` and `npx vitest run` (the test says if an id is wrong or used twice).
  *
- * Reconciled 2026-12-14 against the owner-approved shared menu and deployed shared Clover snapshot.
- * The 196-row crosswalk contains 174 unique Clover IDs; repeated 7/14-inch size rows reuse an ID.
- * Eleven no-standalone/partial rows and three phone-only rows are not invented as separate online items.
+ * Generated on 2026-10-08 from the real Clover menu: 175 of 175 site items matched (names compared without accents
+ * and without Clover's staff hints such as "(P. FRITS)").
  */
 export interface CloverSlot {
   /** Site item id (stable: used in links, favourites and order history). */
@@ -404,6 +403,11 @@ export const cloverItemMap: CloverSlot[] = [
   { site: "gateau-red-velvet", clover: "Z68DXWMMA7B6W", cloverName: "Gâteau Red Velvet" },
   { site: "cheesecake-fraise", clover: "7BD48QYNE30F6", cloverName: "Cheesecake Fraise" },
   { site: "cheesecake-oreo", clover: "9BH4C37D32D98", cloverName: "Cheesecake Oreo" },
+  {
+    site: "cheesecake-chocolat-chips",
+    clover: "XKXMJ1EQ0XT9T",
+    cloverName: "Cheesecake CHOCOLAT CHIPS",
+  },
   { site: "cheesecake-amaretto", clover: "CN917JJCM514Y", cloverName: "Cheesecake Amaretto" },
   { site: "cheesecake-pistache", clover: "6JV0JDXBMS79A", cloverName: "Cheesecake Pistache" },
   { site: "crepe", clover: "FM3GRQBRXJT5M", cloverName: "Crêpe" },
@@ -421,6 +425,11 @@ export const cloverItemMap: CloverSlot[] = [
   { site: "1-pilon-de-poulet", clover: "DMC178ED7GTPC", cloverName: "(1) PILON DE POULET" },
   { site: "1-ail-de-poulet", clover: "9YX4SG4B5KGPC", cloverName: "(1) AIL DE POULET" },
   { site: "salade-de-choux", clover: "YR956YC5NHQQG", cloverName: "SALADE DE CHOUX" },
+  { site: "clean-water", clover: "6W5G1JHJB5P8P", cloverName: "CLEAN WATER" },
   { site: "2-fromage-feta", clover: "SH6288Z189A7W", cloverName: "(2) FROMAGE FETA" },
-  { site: "service-traiteur-noel", clover: "7X4NWSHNHSJTM", cloverName: "service traiteur NOEL" },
+  {
+    site: "service-traiteur-noel",
+    clover: "7X4NWSHNHSJTM",
+    cloverName: "service traiteur NOEL",
+  },
 ];

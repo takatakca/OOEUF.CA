@@ -1,5 +1,5 @@
 /**
- * Editorial directory of every place O’oeuf can be found online.
+ * Editorial directory of every place PPP can be found online.
  *
  * Strictly derived from `external-presence.ts` and `locations.ts` — no URL,
  * rating or review text is invented here. Records tied to the old
@@ -58,8 +58,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.social.facebook,
     locationScope: "brand",
     status: "active",
-    blurbEn: "O’oeuf's main Facebook page — announcements, promos and kitchen updates.",
-    blurbFr: "La page Facebook principale de O’oeuf — annonces, promos et nouvelles de la cuisine.",
+    blurbEn: "PPP's main Facebook page — announcements, promos and kitchen updates.",
+    blurbFr: "La page Facebook principale de PPP — annonces, promos et nouvelles de la cuisine.",
     iconKey: "facebook",
   },
   {
@@ -80,8 +80,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.social.instagram,
     locationScope: "brand",
     status: "active",
-    blurbEn: "Food photos, drops and behind-the-counter moments from O’oeuf.",
-    blurbFr: "Photos de plats, nouveautés et coulisses du comptoir O’oeuf.",
+    blurbEn: "Food photos, drops and behind-the-counter moments from PPP.",
+    blurbFr: "Photos de plats, nouveautés et coulisses du comptoir PPP.",
     iconKey: "instagram",
   },
   {
@@ -92,9 +92,9 @@ export const presenceDirectory: PresenceRecord[] = [
     locationScope: "brand",
     status: "active",
     blurbEn:
-      "Short clips from the O’oeuf kitchen — historically posted under the Montréal-Nord handle.",
+      "Short clips from the PPP kitchen — historically posted under the Montréal-Nord handle.",
     blurbFr:
-      "Courtes vidéos de la cuisine O’oeuf — publiées historiquement sous le compte Montréal-Nord.",
+      "Courtes vidéos de la cuisine PPP — publiées historiquement sous le compte Montréal-Nord.",
     iconKey: "tiktok",
   },
   {
@@ -116,9 +116,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: pppBusiness.google.listingUrl,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Read and leave a Google review for the NDG location — O’oeuf's primary listing.",
-    blurbFr:
-      "Lisez et laissez un avis Google pour l'emplacement NDG — la fiche principale de O’oeuf.",
+    blurbEn: "Read and leave a Google review for the NDG location — PPP's primary listing.",
+    blurbFr: "Lisez et laissez un avis Google pour l'emplacement NDG — la fiche principale de PPP.",
     iconKey: "google",
   },
   {
@@ -176,8 +175,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.discovery.restoEnLigne,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "O’oeuf's directory entry on RestoEnLigne for the NDG location.",
-    blurbFr: "La fiche de O’oeuf sur RestoEnLigne pour l'emplacement NDG.",
+    blurbEn: "PPP's directory entry on RestoEnLigne for the NDG location.",
+    blurbFr: "La fiche de PPP sur RestoEnLigne pour l'emplacement NDG.",
     iconKey: "resto-en-ligne",
   },
   {
@@ -200,8 +199,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.ordering.uberEats,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Order O’oeuf NDG for delivery or pickup through Uber Eats.",
-    blurbFr: "Commandez O’oeuf NDG en livraison ou cueillette sur Uber Eats.",
+    blurbEn: "Order PPP NDG for delivery or pickup through Uber Eats.",
+    blurbFr: "Commandez PPP NDG en livraison ou cueillette sur Uber Eats.",
     iconKey: "uber-eats",
   },
   {
@@ -211,8 +210,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.ordering.doorDash,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Order O’oeuf NDG for delivery or pickup through DoorDash.",
-    blurbFr: "Commandez O’oeuf NDG en livraison ou cueillette sur DoorDash.",
+    blurbEn: "Order PPP NDG for delivery or pickup through DoorDash.",
+    blurbFr: "Commandez PPP NDG en livraison ou cueillette sur DoorDash.",
     iconKey: "doordash",
   },
   {
@@ -222,8 +221,8 @@ export const presenceDirectory: PresenceRecord[] = [
     url: externalPresence.ordering.skip,
     locationScope: NDG_LOCATION_ID,
     status: "active",
-    blurbEn: "Order O’oeuf NDG for delivery or pickup through Skip.",
-    blurbFr: "Commandez O’oeuf NDG en livraison ou cueillette sur Skip.",
+    blurbEn: "Order PPP NDG for delivery or pickup through Skip.",
+    blurbFr: "Commandez PPP NDG en livraison ou cueillette sur Skip.",
     iconKey: "skip",
   },
   {

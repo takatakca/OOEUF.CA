@@ -1,3 +1,4 @@
+import { itemCopy, categoryCopy } from "./menu-copy";
 import foodPizza from "@/assets/food-pizza.jpg";
 import foodChicken from "@/assets/food-chicken.jpg";
 import foodPoutine from "@/assets/food-poutine.jpg";
@@ -73,7 +74,6 @@ export interface MenuItem {
 
 export interface Offer {
   id: string;
-  itemId: string;
   titleEn: string;
   titleFr: string;
   descriptionEn: string;
@@ -120,12 +120,12 @@ export interface Location {
 
 const NDG = "loc-ndg-somerled";
 
-export const categories: MenuCategory[] = generatedCategories.map((c) => ({ ...c }));
+export const categories: MenuCategory[] = generatedCategories.map(categoryCopy);
 
 /**
- * 174 unique Clover-mapped products from the owner-approved shared menu across 17 categories.
- * The 196-row crosswalk also includes size variants, modifier-only/partial rows and phone-only placements;
- * these are not fabricated as additional standalone products.
+ * NDG menu items across 17 categories, generated from the restaurant's
+ * live ordering menu. Facts (names, prices, promos, option groups) are real;
+ * customer-facing wording is PPP's own.
  */
 const popularSet = new Set(mostOrderedItemIds);
 
@@ -134,7 +134,7 @@ const popularSet = new Set(mostOrderedItemIds);
  * names, categories and placement stay the site's own.
  */
 export const menuItems: MenuItem[] = generatedItems.map((generated) => {
-  const i = withClover(generated);
+  const i = itemCopy(withClover(generated));
   return {
     ...i,
     badges: [
@@ -148,7 +148,7 @@ export const menuItems: MenuItem[] = generatedItems.map((generated) => {
 /** Offer cards show the real Clover price and photo of the item they promote. */
 function fromItem(itemId: string, fallbackImage: string) {
   const item = menuItems.find((i) => i.id === itemId);
-  return { itemId, price: item?.price ?? null, image: item?.image ?? fallbackImage };
+  return { price: item?.price ?? null, image: item?.image ?? fallbackImage };
 }
 
 export const offers: Offer[] = [
@@ -197,7 +197,7 @@ export const locations: Location[] = [
   {
     id: NDG,
     slug: "notre-dame-de-grace",
-    name: `O’oeuf ${pppBusiness.shortLocationName}`,
+    name: `PPP ${pppBusiness.shortLocationName}`,
     address: pppBusiness.address.line1,
     city: pppBusiness.address.city,
     province: pppBusiness.address.province,
@@ -206,7 +206,7 @@ export const locations: Location[] = [
     hours: null,
     services: ["Pickup", "Delivery", "Live music", "Sports", "Wi-Fi"],
     channels: [
-      { id: "direct", label: "O’oeuf Direct", kind: "direct" },
+      { id: "direct", label: "PPP Direct", kind: "direct" },
       { id: "ubereats", label: "Uber Eats", kind: "marketplace" },
       { id: "doordash", label: "DoorDash", kind: "marketplace" },
       { id: "skip", label: "SkipTheDishes", kind: "marketplace" },

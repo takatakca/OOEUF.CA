@@ -14,6 +14,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { PPPProvider, usePPP } from "../context/ppp-store";
 import { CustomerSessionProvider } from "../lib/customer/session";
 import { AcquisitionPopup } from "../components/acquisition/acquisition-popup";
+import { SupportBubble } from "../components/support/support-bubble";
 import { htmlLangFor } from "../i18n/types";
 import { BrandProvider } from "../context/brand";
 import { currentBrand, currentBrandId, currentIsPreview } from "../lib/brand/current";
@@ -81,7 +82,7 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
   );
 }
 
-/** Brand colours over the O’oeuf theme (styles.css): buttons, focus ring, gradient words. */
+/** Brand colours over the PPP theme (styles.css): buttons, focus ring, gradient words. */
 function brandCss(brand: Brand): string {
   return (
     `:root{--primary:${brand.primary};--ring:${brand.primary};--accent:${brand.accent};` +
@@ -90,7 +91,7 @@ function brandCss(brand: Brand): string {
   );
 }
 
-/** Head of a franchise brand (O’oeuf keeps its own head, pppHead below). */
+/** Head of a franchise brand (PPP keeps its own head, pppHead below). */
 function franchiseHead(brand: Brand, preview: boolean) {
   const { title, description } = brandSeo(brand);
   return {
@@ -147,24 +148,24 @@ function pppHead() {
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "O’oeuf déjeuner NDG | Burgers, Hot-dogs & Poutine" },
+      { title: "PPP Pizzeria Montreal NDG | Poulet, Pizza & Poutine" },
       {
         name: "description",
         content:
-          "Explore O’oeuf déjeuner in Notre-Dame-de-Grâce: menu, restaurant details and available ordering options.",
+          "Order PPP Pizzeria Montreal (Notre-Dame-de-Grâce) for pickup or delivery. Rotisserie chicken, pizza, poutine, shawarma combos, PPP Rewards and gift cards.",
       },
-      { name: "author", content: "O’oeuf déjeuner" },
-      { property: "og:title", content: "O’oeuf déjeuner NDG | Burgers, Hot-dogs & Poutine" },
+      { name: "author", content: "PPP Pizzeria Montreal" },
+      { property: "og:title", content: "PPP Pizzeria Montreal NDG | Poulet, Pizza & Poutine" },
       {
         property: "og:description",
         content:
-          "Explore the O’oeuf menu and check available ordering options at 6280 Av. Somerled, Notre-Dame-de-Grâce.",
+          "Explore the PPP menu, pickup and delivery options at 6280 Av. Somerled in Notre-Dame-de-Grâce.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "theme-color", content: "#0a0a0a" },
       { name: "apple-mobile-web-app-capable", content: "yes" },
-      { name: "apple-mobile-web-app-title", content: "O’oeuf NDG" },
+      { name: "apple-mobile-web-app-title", content: "PPP NDG" },
       { name: "apple-mobile-web-app-status-bar-style", content: "black-translucent" },
     ],
     links: [
@@ -179,14 +180,14 @@ function pppHead() {
         href: appCss,
       },
       { rel: "icon", type: "image/png", href: "/favicon.png" },
-      { rel: "apple-touch-icon", href: "/icons/ooeuf-512.png" },
+      { rel: "apple-touch-icon", href: "/icons/ppp-512.png" },
       { rel: "manifest", href: "/manifest.webmanifest" },
     ],
   };
 }
 
 function RootShell({ children }: { children: ReactNode }) {
-  // French first on the franchise domains (Québec); O’oeuf's site keeps English first.
+  // French first on the franchise domains (Québec); PPP's site keeps English first.
   const { brandId } = Route.useRouteContext();
   return (
     <html lang={brandId && brandId !== "ppp" ? "fr-CA" : "en"} suppressHydrationWarning>
@@ -212,7 +213,8 @@ function RootComponent() {
             <HtmlLangSync />
             {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
             <Outlet />
-            {/* O’oeuf's own sign-up offer: only on O’oeuf's domain. */}
+            {(brandId ?? "ppp") === "ppp" && <SupportBubble />}
+            {/* PPP's own sign-up offer: only on PPP's domain. */}
             {(brandId ?? "ppp") === "ppp" && <AcquisitionPopup />}
           </CustomerSessionProvider>
         </PPPProvider>
