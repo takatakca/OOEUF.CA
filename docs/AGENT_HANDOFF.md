@@ -1,3 +1,6 @@
+## 2026-12-25 — KLEAN
+Regenerated `src/routeTree.gen.ts` with the build (no hand edit): `/rewards` was missing. Local build, typecheck, test, lint pass. Not deployed; LIVE not re-verified.
+
 ## 2026-12-16 ~08:35 HNE — Claude (Opus 5.5) — relance CONTINUE/FINALISATION : vérification LIVE à frais + aperçus locaux (NON FINALISÉ)
 
 - **Relu / verrous.** GitHub : `main` = `378da71` (PR #4 « Clone pppmtl exact OOeuf + 72 adresses », fusionnée par `takatakca` le 2026-12-15 03:48 UTC avec la mention « Merge seulement CI verte. Matt 2026-12-14 » ; PR #2 marquée fusionnée par la même opération ; PR #3 fermée sans merge) ; PR #5 (notes Taktak du 15 déc., ligne « done ») ; aucune ligne `active` hormis l'ancienne ligne GPT-6 « triage CI 49277526083 », dont l'objet est réglé. Drive : journal OOEUF (dernière entrée : ma clôture du 14 déc. ~15:19 HNE) et journaux Taktak des 15 et 16 déc. (fil OOEUF ChatGPT relancé le 15 déc. 18:07–18:13 HNE, réponse « finie non lue », aucun écrit GitHub de ce fil). Aucun verrou actif : claim `bd06d1f` sur la branche de la PR #5, poursuivie plutôt qu'une nouvelle PR pour éviter un conflit sur WORKLOG et cette relève.
