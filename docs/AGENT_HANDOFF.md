@@ -1,4 +1,8 @@
 ## 2026-12-25 — KLEAN
+
+## 2026-12-25 — KLEAN
+
+Branch klean/xss-qx66-20261225: XSS fix GHSA-qx66-fv34-fjm8. Local build, typecheck, lint, 359 tests pass. Not merged, not deployed, live version not verified.
 Regenerated `src/routeTree.gen.ts` with the build (no hand edit): `/rewards` was missing. Local build, typecheck, test, lint pass. Not deployed; LIVE not re-verified.
 
 ## 2026-12-16 ~08:35 HNE — Claude (Opus 5.5) — relance CONTINUE/FINALISATION : vérification LIVE à frais + aperçus locaux (NON FINALISÉ)
